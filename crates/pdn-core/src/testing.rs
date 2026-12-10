@@ -3,8 +3,9 @@
 //! The M3 tool-driving harness (plan M3): documents, events, layer bytes and the selection mask.
 use crate::app::AppWorkspace;
 use crate::pixel::{IntRect, mask::SelectionQuality};
-use crate::tool::{KeyPress, MouseButton, PointerInput, PointerSample, PointerType, ToolType};
 use std::path::PathBuf;
+
+pub use crate::automation::{Ev, PenPhase, drive_tool};
 
 #[derive(Clone, Copy, Debug)]
 pub enum Tolerance {
@@ -73,93 +74,6 @@ pub fn fresh_doc(w: u32, h: u32, seed: Option<u32>) -> AppWorkspace {
     ws.view.zoom_to_window = false;
     ws.view.center_view();
     app
-}
-
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum PenPhase {
-    Down,
-    Move,
-    Up,
-}
-
-/// One harness input. Coordinates are raw canvas pointer positions (a device pixel's top-left at
-/// zoom 100 %); each tool applies its own Paint.NET pointer rule.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Ev {
-    Down(f64, f64, MouseButton),
-    /// A press with `"Ctrl"`, `"Shift"` or `"Alt"` held until the next `Up`.
-    DownMods(f64, f64, MouseButton, &'static str),
-    Move(f64, f64),
-    Up(f64, f64, MouseButton),
-    /// A pen sample (left button) with this pressure.
-    Pen(PenPhase, f64, f64, f64),
-    /// A key press: `"Enter"`, `"Escape"`, `"Shift+Enter"` …
-    Key(&'static str),
-    /// Only advances the clock by this many ms.
-    Wait(f64),
-    /// `Tool::commit_pending`.
-    Commit,
-}
-
-/// Activates `t` if needed, then delivers each event, advancing `app.now_ms` by 16 ms per event
-/// (plus `Wait`'s amount) and running `Tool::on_frame` after each.
-pub fn drive_tool(app: &mut AppWorkspace, t: ToolType, events: &[Ev]) {
-    if app.tool_type != Some(t) {
-        app.set_active_tool_from_type(t);
-    }
-    let input = |kind, x, y, pressure, time_ms| PointerInput {
-        pointer_type: kind,
-        samples: vec![PointerSample {
-            x,
-            y,
-            pressure,
-            time_ms,
-        }],
-    };
-    for &ev in events {
-        let now = app.now_ms + 16.0 + if let Ev::Wait(ms) = ev { ms } else { 0.0 };
-        app.now_ms = now;
-        match ev {
-            Ev::Down(x, y, b) => {
-                app.on_mouse_down(x, y, b, &input(PointerType::Mouse, x, y, None, now));
-            }
-            Ev::DownMods(x, y, b, m) => {
-                app.set_modifier_keys(m == "Ctrl", m == "Shift", m == "Alt");
-                app.on_mouse_down(x, y, b, &input(PointerType::Mouse, x, y, None, now));
-            }
-            Ev::Move(x, y) => {
-                app.on_mouse_move(x, y, &input(PointerType::Mouse, x, y, None, now));
-            }
-            Ev::Up(x, y, b) => {
-                app.on_mouse_up(x, y, b, &input(PointerType::Mouse, x, y, None, now));
-                app.set_modifier_keys(false, false, false);
-            }
-            Ev::Pen(phase, x, y, p) => {
-                let i = input(PointerType::Pen, x, y, Some(p), now);
-                match phase {
-                    PenPhase::Down => app.on_mouse_down(x, y, MouseButton::Left, &i),
-                    PenPhase::Move => app.on_mouse_move(x, y, &i),
-                    PenPhase::Up => app.on_mouse_up(x, y, MouseButton::Left, &i),
-                };
-            }
-            Ev::Key(k) => {
-                let parts: Vec<&str> = k.split('+').collect();
-                let (key, mods) = parts.split_last().expect("a key");
-                app.on_key_press(&KeyPress {
-                    key: key.to_string(),
-                    shift: mods.contains(&"Shift"),
-                    ctrl: mods.contains(&"Ctrl"),
-                    alt: mods.contains(&"Alt"),
-                    meta: false,
-                });
-            }
-            Ev::Wait(_) => {}
-            Ev::Commit => {
-                app.with_tool(|t, app| t.commit_pending(app));
-            }
-        }
-        app.on_frame(now);
-    }
 }
 
 /// Runs `f` on the active tool downcast to `T` (through `as_any_mut`).
@@ -308,6 +222,7 @@ pub fn js_num(x: f64) -> serde_json::Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tool::{KeyPress, MouseButton, PointerInput, ToolType};
 
     /// Logs the hooks the harness and the app drive.
     #[derive(Default)]
