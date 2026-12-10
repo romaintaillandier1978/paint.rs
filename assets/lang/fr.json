@@ -1,0 +1,4101 @@
+{
+    "aboutDialog": {
+        "contributionsLabel": {
+            "text": "Bibliothèques logicielles et contributions :"
+        },
+        "text": {
+            "format": "À propos de {0}"
+        },
+        "translationCredit": {
+            "text": "Traduction française fournie par la communauté paint.rs",
+            "visible": "1"
+        }
+    },
+    "acquireImageAction": {
+        "name": "Acquérir une image"
+    },
+    "addNewBlankLayer": {
+        "historyMementoName": "Nouveau calque",
+        "layerName": {
+            "format": "Calque {0}"
+        }
+    },
+    "addNoiseEffect": {
+        "amount1Label": "Intensité",
+        "amount2Label": "Saturation des couleurs",
+        "coverage": "Couverture",
+        "name": "Ajouter du bruit",
+        "randomize": "Aléatoire"
+    },
+    "alphaBlending": {
+        "false": "Écraser",
+        "true": "Fusion normale"
+    },
+    "anchorEdge": {
+        "bottom": "Bas",
+        "bottomLeft": "Bas gauche",
+        "bottomRight": "Bas droite",
+        "left": "Gauche",
+        "middle": "Centre",
+        "right": "Droite",
+        "top": "Haut",
+        "topLeft": "Haut gauche",
+        "topRight": "Haut droite"
+    },
+    "angleChooserConfigDialog": {
+        "angleHeader": {
+            "text": "Angle"
+        },
+        "degreeLabel": {
+            "text": "°"
+        }
+    },
+    "antiAliasing": {
+        "false": "Rendu crénelé",
+        "true": "Rendu avec anticrénelage"
+    },
+    "application": {
+        "copyright": {
+            "allRightsReserved": "Tous droits réservés."
+        },
+        "productName": {
+            "format": "{0} {1}{2}",
+            "tag": {
+                "format": " {0}"
+            }
+        }
+    },
+    "applyRendererToBitmapLayerHistoryFunction": {
+        "progressDialog": {
+            "headerText": {
+                "text": "Application des modifications...",
+                "format": "Application des modifications... {0} %"
+            }
+        }
+    },
+    "autoLevel": {
+        "name": "Niveaux automatiques"
+    },
+    "avifFileType": {
+        "chromaSubsampling_420_DisplayName": "4:2:0 (meilleure compression)",
+        "chromaSubsampling_422_DisplayName": "4:2:2",
+        "chromaSubsampling_444_DisplayName": "4:4:4 (meilleure qualité)",
+        "chromaSubsampling_DisplayName": "Sous-échantillonnage de la chrominance",
+        "encoderPreset_DisplayName": "Préréglage de l'encodeur",
+        "encoderPreset_Fast_DisplayName": "Rapide",
+        "encoderPreset_Medium_DisplayName": "Moyen",
+        "encoderPreset_Slow_DisplayName": "Lent",
+        "encoderPreset_VerySlow_DisplayName": "Très lent",
+        "forumLink_Description": "Discussion sur le forum",
+        "forumLink_DisplayName": "Plus d'informations",
+        "lossless_Description": "Sans perte",
+        "losslessAlphaCompression_Description": "Compression alpha sans perte",
+        "premultipliedAlpha_Description": "Alpha prémultiplié",
+        "preserveExistingTileSize_Description": "Conserver la taille de tuile existante",
+        "quality_DisplayName": "Qualité"
+    },
+    "bitmapLayerPropertiesDialog": {
+        "blendModeHeader": {
+            "text": "Mode de fusion :"
+        },
+        "opacityLabel": {
+            "text": "Opacité"
+        }
+    },
+    "blockArrowShape": {
+        "name": "Flèche"
+    },
+    "blurEffect": {
+        "configDialog": {
+            "gammaBoost": {
+                "displayName": "Renforcement gamma"
+            },
+            "quality": {
+                "description": "Qualité"
+            },
+            "sliderLabel": "Rayon",
+            "sliderUnitsName": "pixels"
+        },
+        "name": "Flou gaussien"
+    },
+    "bmpFileType": {
+        "configUI": {
+            "bitDepth": {
+                "autoDetect": {
+                    "displayName": "Détection automatique"
+                },
+                "bpp1": {
+                    "displayName": "1 bit"
+                },
+                "bpp24": {
+                    "displayName": "24 bits"
+                },
+                "bpp32": {
+                    "displayName": "32 bits"
+                },
+                "bpp4": {
+                    "displayName": "4 bits"
+                },
+                "bpp8": {
+                    "displayName": "8 bits"
+                },
+                "displayName": "Profondeur de bits"
+            },
+            "convertToSrgb": {
+                "description": "Convertir en sRGB"
+            },
+            "ditherLevel": {
+                "displayName": "Niveau de tramage"
+            },
+            "quantizationAlgorithm": {
+                "displayName": "Algorithme de quantification"
+            }
+        },
+        "name": "Bitmap (BMP)"
+    },
+    "bokehEffect": {
+        "gammaBoost": {
+            "displayName": "Renforcement gamma"
+        },
+        "name": "Flou bokeh",
+        "quality": {
+            "displayName": "Qualité"
+        },
+        "radius": {
+            "displayName": "Rayon"
+        }
+    },
+    "brightnessAndContrastAdjustment": {
+        "brightness": "Luminosité",
+        "contrast": "Contraste",
+        "name": "Luminosité / Contraste"
+    },
+    "brushCategory": {
+        "basic": "De base"
+    },
+    "brushConfigWidget": {
+        "brushSizeLabel": "Taille du pinceau :",
+        "error": {
+            "invalidNumber": "Nombre non valide",
+            "tooLarge": {
+                "text": "La taille est supérieure à 500",
+                "format": "La taille est supérieure à {0}"
+            },
+            "tooSmall": {
+                "text": "La taille est inférieure à 1",
+                "format": "La taille est inférieure à {0}"
+            }
+        },
+        "fillStyleLabel": {
+            "text": "Remplissage :"
+        },
+        "solidBrush": {
+            "text": "Couleur unie"
+        }
+    },
+    "bulgeEffect": {
+        "bulgeAmount": {
+            "text": "Renflement"
+        },
+        "name": "Renflement",
+        "offset": {
+            "text": "Centre"
+        }
+    },
+    "canvasSizeAction": {
+        "name": "Taille du canevas"
+    },
+    "canvasSizeDialog": {
+        "anchorEdgeLabel": {
+            "text": "Ancrage :"
+        },
+        "anchorHeader": {
+            "text": "Ancrage"
+        },
+        "fillColorLabel": {
+            "text": "Remplissage :"
+        },
+        "newSpaceLabel": {
+            "text": "Le nouvel espace sera rempli avec la couleur secondaire."
+        },
+        "text": "Taille du canevas"
+    },
+    "canvasSizeFillColor": {
+        "black": "Noir",
+        "primaryColor": "Couleur principale",
+        "secondaryColor": "Couleur secondaire",
+        "transparent": "Transparent",
+        "white": "Blanc"
+    },
+    "checkMarkShape": {
+        "name": "Coche"
+    },
+    "chevronArrowShape": {
+        "name": "Flèche en chevron"
+    },
+    "clearOpenRecentList": {
+        "dialog": {
+            "text": "Voulez-vous vraiment vider la liste des fichiers récents ?"
+        }
+    },
+    "cloneStampTool": {
+        "error": {
+            "triedToDrawWithoutAnchor": {
+                "text": "Impossible d'utiliser le Tampon de duplication car la zone à dupliquer n'a pas été définie.\r\n    \r\nUtilisez Ctrl+clic pour définir le point d'ancrage."
+            }
+        },
+        "helpText": "Ctrl+clic pour définir le point d'ancrage. Ensuite, cliquez avec le bouton gauche et dessinez pour copier à partir de ce point.",
+        "name": "Tampon de duplication"
+    },
+    "closeWorkspaceAction": {
+        "cancelButton": {
+            "actionText": "Annuler",
+            "explanationText": "Revenir à Paint.NET."
+        },
+        "dontSaveButton": {
+            "actionText": "Ne pas enregistrer",
+            "explanationText": "Abandonner les modifications non enregistrées."
+        },
+        "introText": {
+            "format": "{0} contient des modifications non enregistrées. Que souhaitez-vous faire ?"
+        },
+        "saveButton": {
+            "actionText": "Enregistrer",
+            "explanationText": "Enregistrer l'image, puis la fermer."
+        },
+        "title": "Modifications non enregistrées"
+    },
+    "cloudCalloutShape": {
+        "name": "Bulle en nuage"
+    },
+    "cloudsEffect": {
+        "configDialog": {
+            "blendModeHeader": {
+                "text": "Mode de fusion :"
+            },
+            "color1Label": "Couleur 1",
+            "color2Label": "Couleur 2",
+            "colorTabLabel": "Couleurs",
+            "reseedButton": {
+                "text": "Aléatoire"
+            },
+            "roughnessLabel": "Rugosité",
+            "scaleLabel": "Échelle",
+            "usageLabel": "Pour modifier la couleur des nuages, définissez les couleurs principale et secondaire dans la fenêtre Couleurs."
+        },
+        "name": "Nuages"
+    },
+    "colorDisplayWidget": {
+        "swapIconBox": {
+            "toolTipText": "Permuter les couleurs\r\nRaccourci clavier : X"
+        }
+    },
+    "colorPalette": {
+        "saveHeader": "; Fichier de palette Paint.NET\r\n; Les lignes commençant par un point-virgule sont des commentaires\r\n; Les couleurs sont écrites sous forme de nombres hexadécimaux à 8 chiffres : aarrggbb\r\n; Par exemple, ceci définirait le vert : FF00FF00\r\n; La valeur alpha (« aa ») indique le degré de transparence d'une couleur. FF correspond à une opacité totale, 00 à une transparence totale.\r\n; Une palette doit comporter quatre-vingt-seize (96) couleurs. S'il y en a moins, les emplacements\r\n; restants seront définis sur blanc (FFFFFFFF). S'il y en a davantage, les couleurs en trop seront ignorées."
+    },
+    "colorPalettes": {
+        "userDataSubDirName": "Palettes"
+    },
+    "colorPickerClickBehavior": {
+        "noToolSwitch": "Ne pas changer d'outil",
+        "switchToLastTool": "Revenir à l'outil précédent",
+        "switchToPencilTool": "Passer à l'outil Crayon"
+    },
+    "colorPickerTool": {
+        "helpText": "Clic gauche pour définir la couleur principale, clic droit pour définir la couleur secondaire. Maintenez Ctrl enfoncée pour échantillonner tous les calques (fusionnés).",
+        "name": "Sélecteur de couleur"
+    },
+    "colorProfileAction": {
+        "assign": {
+            "displayName": "Assigner un profil de couleur"
+        },
+        "convert": {
+            "invalidProfileError": {
+                "text": "Le profil de couleur choisi ne peut pas être utilisé pour la conversion."
+            },
+            "name": "Convertir le profil de couleur"
+        }
+    },
+    "colorProfileDialog": {
+        "assignButton": {
+            "text": "Assigner"
+        },
+        "convertButton": {
+            "text": "Convertir"
+        },
+        "currentProfileLabel": {
+            "text": "Actuel :"
+        },
+        "exportButton": {
+            "toolTipText": "Exporter"
+        },
+        "fileDialog": {
+            "colorProfileFilterEntry": {
+                "description": "Profil de couleur"
+            }
+        },
+        "importButton": {
+            "toolTipText": "Importer"
+        },
+        "newProfileLabel": {
+            "text": "Nouveau :"
+        },
+        "text": "Profil de couleur"
+    },
+    "colorsForm": {
+        "alphaHeader": {
+            "text": "Opacité - Alpha"
+        },
+        "alphaLabel": {
+            "text": "A :"
+        },
+        "blueLabel": {
+            "text": "B :"
+        },
+        "colorDeleteButton": {
+            "toolTipText": "Supprimer la couleur de la palette"
+        },
+        "colorPalettesButton": {
+            "openPalettesFolder": {
+                "text": "Ouvrir le dossier des palettes"
+            },
+            "resetToDefaultPalette": {
+                "text": "Rétablir la palette par défaut"
+            },
+            "saveCurrentPaletteAs": {
+                "text": "Enregistrer la palette actuelle sous..."
+            }
+        },
+        "greenLabel": {
+            "text": "V :"
+        },
+        "hexLabel": {
+            "text": "Hex :"
+        },
+        "hsvHeader": {
+            "text": "TSV"
+        },
+        "hueLabel": {
+            "text": "T :"
+        },
+        "moreLessButton": {
+            "text": {
+                "less": "Moins",
+                "more": "Plus"
+            }
+        },
+        "redLabel": {
+            "text": "R :"
+        },
+        "rgbHeader": {
+            "text": "RVB"
+        },
+        "saturationLabel": {
+            "text": "S :"
+        },
+        "text": "Couleurs",
+        "valueLabel": {
+            "text": "V :"
+        }
+    },
+    "colorTransferMode": {
+        "luminosity": "Luminosité",
+        "rgb": "RVB"
+    },
+    "commonAction": {
+        "copy": "Copier",
+        "cropToSelection": "Rogner selon la sélection",
+        "cut": "Couper",
+        "deselect": "Désélectionner",
+        "new": "Nouveau",
+        "open": "Ouvrir",
+        "paste": "Coller",
+        "print": "Imprimer",
+        "redo": "Rétablir",
+        "save": "Enregistrer",
+        "saveAll": "Tout enregistrer",
+        "undo": "Annuler",
+        "zoomIn": "Zoom avant",
+        "zoomOut": "Zoom arrière"
+    },
+    "confirmLanguageDialog": {
+        "cancelTB": {
+            "actionText": "Annuler",
+            "explanationText": "Ne ferme pas Paint.NET. Le choix de la langue sera annulé."
+        },
+        "introText": "Le changement de langue nécessite le redémarrage de Paint.NET.",
+        "restartTB": {
+            "actionText": "Redémarrer Paint.NET",
+            "explanationText": {
+                "format": "Ferme Paint.NET puis le redémarre en {0}. Il vous sera demandé d'enregistrer vos modifications si nécessaire."
+            }
+        },
+        "title": "Confirmation du choix de la langue"
+    },
+    "contentBlendMode": {
+        "additive": "Additif",
+        "colorBurn": "Densité couleur +",
+        "colorDodge": "Densité couleur -",
+        "darken": "Obscurcir",
+        "difference": "Différence",
+        "glow": "Lueur",
+        "lighten": "Éclaircir",
+        "multiply": "Multiplier",
+        "negation": "Négation",
+        "normal": "Normal",
+        "overlay": "Incrustation",
+        "overwrite": "Écraser",
+        "reflect": "Réflexion",
+        "screen": "Superposition",
+        "xor": "OU exclusif"
+    },
+    "copyAction": {
+        "error": {
+            "generic": "Une erreur s'est produite lors de la copie dans le presse-papiers.",
+            "outOfMemory": "La mémoire est insuffisante pour terminer l'opération sur le presse-papiers."
+        }
+    },
+    "crashLog": {
+        "headerText": {
+            "format": "Ce fichier texte a été créé parce que Paint.NET a planté. Veuillez l'envoyer par e-mail à {0} afin que nous puissions diagnostiquer et corriger le problème.\r\n"
+        }
+    },
+    "crashLogDialog": {
+        "mayBeCausedBy": {
+            "dieboldWarsaw": "Diebold Warsaw",
+            "eVGAPrecisionX": "EVGA Precision X",
+            "macType": "MacType",
+            "mirillisAction": "Mirillis Action!"
+        },
+        "message": {
+            "text": "Désolé, mais Paint.NET a rencontré une exception non gérée et doit se fermer.",
+            "causedBy": {
+                "noHardwareDeviceException": {
+                    "nVIDIA": "Paint.NET ne peut pas démarrer en raison d'un bogue dans le pilote GPU NVIDIA actuellement installé.\r\n\r\nPour corriger ce problème :\r\n\r\n1) Ouvrez le Panneau de configuration NVIDIA, en faisant un clic droit sur le Bureau puis en choisissant « Panneau de configuration NVIDIA »\r\n\r\n2) Accédez à « Gérer les paramètres 3D »\r\n\r\n3) Dans l'onglet « Paramètres globaux », repérez « Processeur graphique préféré » en haut et assurez-vous qu'il est défini sur « Sélection automatique »\r\n\r\nVous pouvez également le configurer pour chaque application en utilisant l'onglet « Paramètres de programme » au lieu de « Paramètres globaux » à l'étape 3."
+                }
+            },
+            "mayBeCausedBy": {
+                "disableOrRemove": {
+                    "format": "REMARQUE : Ceci peut être causé par « {0} ». Si vous le désactivez ou le supprimez, Paint.NET devrait fonctionner à nouveau. Nous vous recommandons de contacter l'éditeur de « {0} » pour obtenir un correctif."
+                },
+                "discordOverlay": "REMARQUE : Ce plantage est causé par un bogue de la superposition Discord. Il peut être corrigé en excluant ou en supprimant Paint.NET de la superposition dans les paramètres de Discord."
+            }
+        },
+        "quitButton": {
+            "text": "Quitter"
+        },
+        "restartButton": {
+            "text": "Redémarrer Paint.NET"
+        },
+        "title": {
+            "text": "Plantage de Paint.NET"
+        }
+    },
+    "cropAction": {
+        "name": "Rogner selon la sélection"
+    },
+    "crystalizeEffect": {
+        "configUI": {
+            "quality": {
+                "displayName": "Qualité"
+            },
+            "seed": {
+                "buttonText": "Aléatoire"
+            },
+            "size": {
+                "displayName": "Taille des cellules"
+            }
+        },
+        "name": "Cristalliser"
+    },
+    "curveControlLuminosity": {
+        "luminosity": "Luminosité"
+    },
+    "curveControlRgb": {
+        "blue": "Bleu",
+        "green": "Vert",
+        "red": "Rouge"
+    },
+    "curvesEffect": {
+        "name": "Courbes"
+    },
+    "curvesEffectConfigDialog": {
+        "coordinates": {
+            "format": "({0}, {1})"
+        },
+        "helpText": {
+            "text": "Astuce : faites un clic droit pour supprimer des points de contrôle."
+        },
+        "inputHeader": {
+            "text": "Histogramme d'entrée"
+        },
+        "outputHeader": {
+            "text": "Histogramme de sortie"
+        },
+        "resetButton": {
+            "text": "Réinitialiser"
+        },
+        "text": "Courbes",
+        "transferHeader": {
+            "text": "Table de correspondance"
+        }
+    },
+    "curveType": {
+        "bezier": "Bézier",
+        "spline": "Spline",
+        "straight": "Droite"
+    },
+    "cutAction": {
+        "name": "Couper"
+    },
+    "dashStyle": {
+        "custom": "Custom_NotUsed",
+        "dash": "Tirets",
+        "dashDot": "Tiret, point",
+        "dashDotDot": "Tiret, point, point",
+        "dot": "Pointillés",
+        "solid": "Continu"
+    },
+    "ddsFileType": {
+        "name": "DirectDraw Surface (DDS)"
+    },
+    "ddsFileTypePlus": {
+        "bC7CompressionSpeed_DisplayName": "Vitesse de compression BC6H / BC7",
+        "bC7CompressionSpeed_Fast": "Rapide",
+        "bC7CompressionSpeed_Medium": "Moyenne",
+        "bC7CompressionSpeed_Slow": "Lente",
+        "cubeMap_Description": "Cube map à partir d'une image en croix",
+        "ddsFileFormat_B4G4R4A4": "B4G4R4A4 (Linéaire, A4R4G4B4)",
+        "ddsFileFormat_B5G5R5A1": "B5G5R5A1 (Linéaire, A1R5G5B5)",
+        "ddsFileFormat_B5G6R5": "B5G6R5 (Linéaire, R5G6B5)",
+        "ddsFileFormat_B8G8R8": "B8G8R8 (Linéaire, R8G8B8)",
+        "ddsFileFormat_B8G8R8A8": "B8G8R8A8 (Linéaire, A8R8G8B8)",
+        "ddsFileFormat_B8G8R8A8Srgb": "B8G8R8A8 (sRGB, DX 10+)",
+        "ddsFileFormat_B8G8R8X8": "B8G8R8X8 (Linéaire, X8R8G8B8)",
+        "ddsFileFormat_B8G8R8X8Srgb": "B8G8R8X8 (sRGB, DX 10+)",
+        "ddsFileFormat_BC1": "BC1 (Linéaire, DXT1)",
+        "ddsFileFormat_BC1Srgb": "BC1 (sRGB, DX 10+)",
+        "ddsFileFormat_BC2": "BC2 (Linéaire, DXT3)",
+        "ddsFileFormat_BC2Srgb": "BC2 (sRGB, DX 10+)",
+        "ddsFileFormat_BC3": "BC3 (Linéaire, DXT5)",
+        "ddsFileFormat_BC3Rxgb": "BC3 (Linéaire, RXGB)",
+        "ddsFileFormat_BC3Srgb": "BC3 (sRGB, DX 10+)",
+        "ddsFileFormat_BC4ATI1": "BC4 (Linéaire, non signé, ATI1)",
+        "ddsFileFormat_BC4Unsigned": "BC4 (Linéaire, non signé)",
+        "ddsFileFormat_BC5ATI2": "BC5 (Linéaire, non signé, ATI2)",
+        "ddsFileFormat_BC5Signed": "BC5 (Linéaire, signé)",
+        "ddsFileFormat_BC5Unsigned": "BC5 (Linéaire, non signé)",
+        "ddsFileFormat_BC6HUnsigned": "BC6H (Linéaire, non signé, DX 11+)",
+        "ddsFileFormat_BC7": "BC7 (Linéaire, DX 11+)",
+        "ddsFileFormat_BC7Srgb": "BC7 (sRGB, DX 11+)",
+        "ddsFileFormat_R32Float": "R32 (Linéaire, flottant)",
+        "ddsFileFormat_R8G8B8A8": "R8G8B8A8 (Linéaire, A8B8G8R8)",
+        "ddsFileFormat_R8G8B8A8Srgb": "R8G8B8A8 (sRGB, DX 10+)",
+        "ddsFileFormat_R8G8B8X8": "R8G8B8X8 (Linéaire, X8B8G8R8)",
+        "ddsFileFormat_R8G8Signed": "R8G8 (Linéaire, signé, V8U8)",
+        "ddsFileFormat_R8G8Unsigned": "R8G8 (Linéaire, non signé, A8L8)",
+        "ddsFileFormat_R8Unsigned": "R8 (Linéaire, non signé, L8)",
+        "errorDiffusionDithering_Description": "Tramage par diffusion d'erreur",
+        "errorMetric_DisplayName": "Métrique d'erreur",
+        "errorMetric_Perceptual": "Perceptuelle",
+        "errorMetric_Uniform": "Uniforme",
+        "fileType_Name": "DirectDraw Surface (DDS)",
+        "forumLink_Description": "Discussion sur le forum",
+        "forumLink_DisplayName": "Plus d'informations",
+        "generateMipMaps_Description": "Générer des mipmaps",
+        "resamplingAlgorithm_AdaptiveHighQuality": "Adaptatif (net)",
+        "resamplingAlgorithm_Cubic": "Bicubique",
+        "resamplingAlgorithm_CubicSmooth": "Bicubique (lisse)",
+        "resamplingAlgorithm_Fant": "Fant",
+        "resamplingAlgorithm_Lanczos3": "Lanczos",
+        "resamplingAlgorithm_Linear": "Bilinéaire",
+        "resamplingAlgorithm_LinearLowQuality": "Bilinéaire (basse qualité)",
+        "resamplingAlgorithm_NearestNeighbor": "Plus proche voisin",
+        "useGammaCorrection_Description": "Utiliser la correction gamma"
+    },
+    "deleteLayer": {
+        "historyMementoName": "Supprimer le calque"
+    },
+    "dentsEffect": {
+        "configDialog": {
+            "angleLabel": "Angle",
+            "detailLabel": "Détail",
+            "qualityLabel": "Qualité",
+            "refractionLabel": "Réfraction",
+            "scaleLabel": "Échelle",
+            "seedButtonText": "Aléatoire",
+            "turbulenceLabel": "Turbulence"
+        },
+        "name": "Bosselage"
+    },
+    "desaturateEffect": {
+        "name": "Noir et blanc"
+    },
+    "deselectAction": {
+        "name": "Désélectionner"
+    },
+    "diamondShape": {
+        "name": "Losange"
+    },
+    "documentWorkspace": {
+        "deleteLayerButtonClicked": {
+            "confirmation": "Supprimer le calque ?",
+            "mustHaveOneLayer": "Une image doit contenir au moins un calque."
+        },
+        "initializeEffects": {
+            "dllLoadFailed": {
+                "format": "Une erreur s'est produite lors du chargement de {0}. Il est peut-être corrompu ou doit être recompilé."
+            }
+        },
+        "showFileDialog": {
+            "cancelTB": {
+                "actionText": "Annuler",
+                "explanationText": "Annule le transfert et permet de sélectionner à nouveau les images à ouvrir."
+            },
+            "itemFailureDialog": {
+                "introText": {
+                    "format": "Une erreur s'est produite lors du transfert de l'image :\r\n\r\n{0}"
+                },
+                "title": "Erreur de transfert"
+            },
+            "itemText": {
+                "canceling": "Annulation...",
+                "initializing": "Initialisation..."
+            },
+            "progressText": {
+                "format": "{0} sur {1}"
+            },
+            "retryTB": {
+                "actionText": "Réessayer",
+                "explanationText": "Réessaie de transférer l'image."
+            },
+            "skipTB": {
+                "actionText": "Ignorer",
+                "explanationText": "Ignore cette image et passe à la suivante."
+            },
+            "transferProgress": {
+                "title": "Transfert en cours..."
+            }
+        }
+    },
+    "downloadAndUnzipUpdateDialog": {
+        "description": {
+            "downloading": "Téléchargement...",
+            "extracting": "Extraction..."
+        },
+        "error": {
+            "generic": "Une erreur s'est produite lors du téléchargement et de l'installation de la nouvelle version. Veuillez réessayer ultérieurement via Paramètres → Mises à jour → Vérifier maintenant."
+        },
+        "text": "Mises à jour de Paint.NET"
+    },
+    "dragDrop": {
+        "openOrImport": {
+            "importLayers": {
+                "actionText": {
+                    "plural": "Ajouter des calques",
+                    "singular": "Ajouter un calque"
+                },
+                "explanationText": {
+                    "noImagesYet": {
+                        "plural": "Charge les images et les ajoute comme nouveaux calques dans une nouvelle image."
+                    },
+                    "plural": "Charge les images et les ajoute comme nouveaux calques dans l'image active.",
+                    "singular": "Charge l'image et l'ajoute comme nouveau calque dans l'image active."
+                }
+            },
+            "infoText": {
+                "plural": "Que souhaitez-vous faire de ces fichiers ?",
+                "singular": "Que souhaitez-vous faire de ce fichier ?"
+            },
+            "openButton": {
+                "actionText": "Ouvrir",
+                "explanationText": {
+                    "plural": "Ouvre chaque image.",
+                    "singular": "Ouvre l'image."
+                }
+            },
+            "title": "Glisser-déposer"
+        }
+    },
+    "dropShadowEffect": {
+        "angle": {
+            "displayName": "Angle"
+        },
+        "blurRadius": {
+            "displayName": "Rayon de l'ombre"
+        },
+        "color": {
+            "displayName": "Couleur"
+        },
+        "distance": {
+            "displayName": "Distance"
+        },
+        "footnote": "Cet effet nécessite un calque avec de la transparence. Assurez-vous que l'objet auquel vous souhaitez ajouter une ombre portée se trouve sur son propre calque.",
+        "name": "Ombre portée",
+        "opacity": {
+            "displayName": "Opacité"
+        },
+        "shadowOnly": {
+            "displayName": "Dessiner uniquement l'ombre"
+        }
+    },
+    "duplicateLayer": {
+        "historyMementoName": "Dupliquer le calque"
+    },
+    "dxgiAdapterIdentity": {
+        "displayName": {
+            "format": "{0} ({1})"
+        }
+    },
+    "edgeDetectEffect": {
+        "algorithm": {
+            "displayName": "Algorithme :",
+            "prewitt": {
+                "displayName": "Prewitt"
+            },
+            "sobel": {
+                "displayName": "Sobel"
+            }
+        },
+        "blurRadius": {
+            "displayName": "Flou"
+        },
+        "name": "Détection des contours",
+        "overlayEdges": {
+            "displayName": "Superposer les contours"
+        },
+        "strength": {
+            "displayName": "Intensité"
+        }
+    },
+    "effect": {
+        "pluginErrorDialog": {
+            "auxButton1": {
+                "text": "Détails de l'erreur"
+            },
+            "doNotRestartTB": {
+                "actionText": "Ne pas redémarrer Paint.NET (déconseillé)",
+                "explanationText": "Ferme le module externe, mais ne ferme pas et ne redémarre pas Paint.NET."
+            },
+            "introText": "Ce module externe a rencontré une erreur et doit être fermé.\r\n\r\nEn raison de la nature imprévisible de ce type d'erreur, il est fortement recommandé de redémarrer Paint.NET avant de continuer. Dans le cas contraire, des problèmes de stabilité supplémentaires ou une corruption des données pourraient survenir.",
+            "restartTB": {
+                "actionText": "Redémarrer Paint.NET (recommandé)",
+                "explanationText": "Ferme le module externe, puis ferme vos images ouvertes et redémarre Paint.NET. Il vous sera demandé d'enregistrer vos modifications si nécessaire."
+            },
+            "title": "Erreur de module externe"
+        },
+        "pluginToolTip": {
+            "author": {
+                "format": "Auteur : {0}"
+            },
+            "displayName": {
+                "format": "Module externe : {0}"
+            },
+            "displayNameAndVersion": {
+                "format": "Module externe : {0}, v{1}"
+            },
+            "location": {
+                "format": "Emplacement : {0}"
+            },
+            "version": {
+                "format": "Module externe v{0}"
+            }
+        }
+    },
+    "effectErrorMessage": {
+        "fullFormat": "Fichier : {0}\r\nNom : {1}\r\nVersion : {2}\r\nAuteur : {3}\r\nCopyright : {4}\r\nSite web : {5}\r\nMessage d'erreur complet : {6}\r\n",
+        "headerFormat": "{0} sur {1}\r\n--------------",
+        "infoNotSupplied": "(Non fourni)",
+        "shortFormat": "Fichier : {0}\r\nNom de l'effet : {1}\r\nMessage d'erreur complet : {2}\r\n"
+    },
+    "effects": {
+        "applyingDialog": {
+            "description": {
+                "text": "Rendu en cours...",
+                "withPercent": {
+                    "format": "Rendu en cours... {0} %"
+                }
+            }
+        },
+        "artistic": {
+            "submenu": {
+                "name": "Artistiques"
+            }
+        },
+        "blurring": {
+            "submenu": {
+                "name": "Flous"
+            }
+        },
+        "color": {
+            "submenu": {
+                "name": "Couleur"
+            }
+        },
+        "distort": {
+            "submenu": {
+                "name": "Déformation"
+            }
+        },
+        "name": {
+            "format": {
+                "configurable": "{0}..."
+            }
+        },
+        "noise": {
+            "submenu": {
+                "name": "Bruit"
+            }
+        },
+        "object": {
+            "submenu": {
+                "name": "Objet"
+            }
+        },
+        "photo": {
+            "submenu": {
+                "name": "Photo"
+            }
+        },
+        "pluginLoadErrorsDialog": {
+            "message": {
+                "text": "Les modules externes suivants n'ont pas été chargés. Ils ont peut-être été conçus pour une version plus ancienne ou plus récente de Paint.NET, ou présentent des problèmes connus de stabilité ou de compatibilité. Si vous disposez déjà de la version la plus récente de Paint.NET, vérifiez s'il existe une version mise à jour de chaque module externe."
+            },
+            "text": "Erreurs de chargement des modules externes"
+        },
+        "render": {
+            "submenu": {
+                "name": "Rendu"
+            }
+        },
+        "repeatMenuItem": {
+            "format": "Répéter {0}"
+        },
+        "stylize": {
+            "submenu": {
+                "name": "Stylisation"
+            }
+        }
+    },
+    "ellipseSelectTool": {
+        "helpText": "Cliquez et faites glisser pour dessiner une sélection elliptique. Maintenez Maj enfoncée pour obtenir un cercle.",
+        "name": "Sélection elliptique"
+    },
+    "ellipseShape": {
+        "name": "Ellipse"
+    },
+    "ellipseTool": {
+        "helpText": "Cliquez et faites glisser pour dessiner une ellipse (clic droit pour la couleur secondaire). Maintenez Maj enfoncée pour obtenir un cercle.",
+        "name": "Ellipse",
+        "statusText": {
+            "format": "Taille : {0}{1} × {2}{3}, Aire : {4} {5}"
+        }
+    },
+    "ellipticalCalloutShape": {
+        "name": "Bulle elliptique"
+    },
+    "embossEffect": {
+        "height": {
+            "displayName": "Hauteur"
+        },
+        "name": "Relief"
+    },
+    "eraserTool": {
+        "helpText": "Cliquez et faites glisser pour effacer une partie de l'image",
+        "name": "Gomme"
+    },
+    "eraseSelectionAction": {
+        "name": "Effacer la sélection"
+    },
+    "error": {
+        "cantQueue2ndRestart": "Paint.NET ne peut pas être redémarré car une autre action a déjà été planifiée à sa fermeture.",
+        "fXRequirement": ".NET Framework 4.7 est requis.",
+        "memoryRequirement": {
+            "mB": {
+                "format": "Un minimum de {0} Mo de mémoire (RAM) est requis."
+            }
+        },
+        "oSRequirement": "Paint.NET nécessite Windows 10 (version 21H2), Windows 11 ou une version plus récente.",
+        "sSERequirement": "Un processeur (CPU) prenant en charge SSE2 est requis."
+    },
+    "exceptionDialog": {
+        "copyToClipboardButton": {
+            "text": "Copier dans le presse-papiers"
+        },
+        "detailsButton": {
+            "hide": {
+                "text": "Masquer les détails"
+            },
+            "show": {
+                "text": "Afficher les détails"
+            }
+        },
+        "genericErrorMessage": "Une erreur s'est produite lors de l'exécution de l'action.",
+        "openFolderLink": {
+            "text": "Ouvrir le dossier des rapports de plantage"
+        }
+    },
+    "executeFunction": {
+        "genericError": "Une erreur s'est produite lors de l'exécution de l'action.",
+        "genericOutOfMemory": "La mémoire est insuffisante pour exécuter l'action.",
+        "progressDialog": {
+            "description": {
+                "text": "Veuillez patienter..."
+            }
+        }
+    },
+    "expandCanvasQuestion": {
+        "cancelTB": {
+            "actionText": "Annuler",
+            "explanationText": "Annule l'opération de collage."
+        },
+        "introText": "L'image à coller est plus grande que le canevas. Que souhaitez-vous faire ?",
+        "noTB": {
+            "actionText": "Conserver la taille du canevas",
+            "explanationText": "N'agrandit pas le canevas. Vous devrez déplacer l'image collée pour vous assurer que la partie souhaitée se trouve dans les limites du canevas."
+        },
+        "title": "Coller",
+        "yesTB": {
+            "actionText": "Agrandir le canevas",
+            "explanationText": "Agrandit automatiquement le canevas pour qu'il contienne l'image collée."
+        }
+    },
+    "expiredDialog": {
+        "message": "Cette version préliminaire de Paint.NET a expiré.\r\n\r\nCliquez sur OK pour accéder au site web de Paint.NET où vous pourrez télécharger une version plus récente."
+    },
+    "expiredTaskDialog": {
+        "checkForUpdatesTB": {
+            "actionText": "Rechercher une mise à jour",
+            "explanationText": "Vérifie si une mise à jour est disponible, puis l'installe."
+        },
+        "doNotCheckForUpdatesTB": {
+            "actionText": "Quitter",
+            "explanationText": "Quitte Paint.NET sans rechercher de mises à jour."
+        },
+        "goToWebSiteTB": {
+            "actionText": "Accéder au site web de Paint.NET",
+            "explanationText": "Si la recherche de mises à jour ne fonctionne pas, vous pouvez essayer de consulter le site web pour trouver une mise à jour manuellement."
+        },
+        "infoText": "Cette version préliminaire de Paint.NET a expiré. Pour continuer à utiliser Paint.NET, vous devez effectuer la mise à jour vers la dernière version."
+    },
+    "exposureEffect": {
+        "name": "Exposition"
+    },
+    "fileChooserControl": {
+        "allFiles": "Tous les fichiers",
+        "allSupportedFiles": "Tous les fichiers pris en charge",
+        "selectFile": "Sélectionner un fichier"
+    },
+    "fileDialog": {
+        "pathTooLongException": {
+            "message": "Le nom du fichier est trop long. Veuillez essayer un nom plus court."
+        },
+        "types": {
+            "allImages": "Tous les types d'images"
+        }
+    },
+    "fillSelectionAction": {
+        "name": "Remplir la sélection"
+    },
+    "flattenAction": {
+        "question": {
+            "discardHiddenLayers": "Supprimer les calques masqués ?"
+        }
+    },
+    "flattenFunction": {
+        "name": "Aplatir"
+    },
+    "flipDocumentHorizontalAction": {
+        "name": "Retourner horizontalement (tout)"
+    },
+    "flipDocumentVerticalAction": {
+        "name": "Retourner verticalement (tout)"
+    },
+    "flipLayerHorizontalAction": {
+        "name": "Retourner horizontalement"
+    },
+    "flipLayerVerticalAction": {
+        "name": "Retourner verticalement"
+    },
+    "floodFillToolBase": {
+        "changed": {
+            "originPoint": {
+                "historyMementoName": "Déplacer l'origine"
+            }
+        }
+    },
+    "floodMode": {
+        "global": "Global",
+        "local": "Contigu"
+    },
+    "folderChooserControl": {
+        "selectFolder": "Sélectionner un dossier"
+    },
+    "fontSizeMetric": {
+        "fixed96Dpi": "Fixe (96 ppp)\r\nLa conversion de la taille de police en pixels utilise une résolution fixe de 96 ppp.",
+        "points": "Points (ppp de l'image)\r\nLa conversion de la taille de police en pixels utilise les points standard de l'industrie, définis par les métadonnées de résolution de l'image (ppp)."
+    },
+    "fontSmoothing": {
+        "none": "Aucun",
+        "sharp": "Net",
+        "smooth": "Lissé"
+    },
+    "fontStyle": {
+        "bold": "Gras",
+        "italic": "Italique",
+        "strikeout": "Barré",
+        "underline": "Souligné"
+    },
+    "form": {
+        "cancelButton": {
+            "text": "Annuler"
+        },
+        "closeButton": {
+            "text": "Fermer"
+        },
+        "okButton": {
+            "text": "OK"
+        },
+        "resetButton": {
+            "text": "Réinitialiser"
+        },
+        "saveButton": {
+            "text": "Enregistrer"
+        }
+    },
+    "fragmentEffect": {
+        "configDialog": {
+            "distance": {
+                "displayName": "Distance"
+            },
+            "fragments": {
+                "displayName": "Nombre de fragments"
+            },
+            "rotation": {
+                "displayName": "Rotation"
+            }
+        },
+        "name": "Flou fragmenté"
+    },
+    "frostedGlassEffect": {
+        "configDialog": {
+            "diffusionExponent": {
+                "displayName": "Diffusion"
+            },
+            "maxScatterRadius": {
+                "displayName": "Rayon de dispersion maximal"
+            },
+            "minScatterRadius": {
+                "displayName": "Rayon de dispersion minimal"
+            },
+            "numSamples": {
+                "displayName": "Lissage"
+            },
+            "randomize": {
+                "buttonText": "Aléatoire"
+            }
+        },
+        "name": "Verre dépoli"
+    },
+    "gearShape": {
+        "name": "Engrenage"
+    },
+    "generic": {
+        "outOfMemory": "La mémoire est insuffisante pour terminer l'opération."
+    },
+    "gifFileType": {
+        "configUI": {
+            "convertToSrgb": {
+                "description": "Convertir en sRGB"
+            },
+            "ditherLevel": {
+                "displayName": "Niveau de tramage"
+            },
+            "quantizationAlgorithm": {
+                "displayName": "Algorithme de quantification"
+            },
+            "threshold": {
+                "description": "Les pixels dont la valeur alpha est inférieure au seuil seront entièrement transparents.",
+                "displayName": "Seuil de transparence"
+            }
+        }
+    },
+    "glowEffect": {
+        "amount1": {
+            "name": "Rayon"
+        },
+        "amount2": {
+            "name": "Luminosité"
+        },
+        "amount3": {
+            "name": "Contraste"
+        },
+        "name": "Lueur"
+    },
+    "gpuChoice": {
+        "default": {
+            "text": "⚙️ Valeur par défaut de Windows",
+            "format": "⚙️ Valeur par défaut de Windows ({0})"
+        },
+        "highPerformance": {
+            "text": "🚀 Performances",
+            "format": "🚀 Performances ({0})"
+        },
+        "minimumPower": {
+            "text": "🔋 Économie d'énergie",
+            "format": "🔋 Économie d'énergie ({0})"
+        },
+        "software": {
+            "text": "🐌 Processeur (CPU)",
+            "format": "🐌 Processeur (CPU) ({0})"
+        }
+    },
+    "gradientIsAlphaOnly": {
+        "false": "Mode couleur",
+        "true": "Mode transparence"
+    },
+    "gradientRepeatType": {
+        "noRepeat": "Aucune répétition",
+        "repeatReflected": "Répétition en miroir",
+        "repeatWrapped": "Répétition en boucle"
+    },
+    "gradientTool": {
+        "changed": {
+            "generic": {
+                "historyMementoName": "Modifier le dégradé"
+            },
+            "gradientRepeatType": {
+                "historyMementoName": "Modifier le type de répétition"
+            },
+            "gradientType": {
+                "historyMementoName": "Modifier le type de dégradé"
+            },
+            "isAlphaOnly": {
+                "historyMementoName": "Basculer le mode alpha"
+            },
+            "moved": {
+                "historyMementoName": "Déplacer le dégradé"
+            },
+            "reverseColors": {
+                "historyMementoName": "Inverser les couleurs"
+            }
+        },
+        "commitChanges": {
+            "historyMementoName": "Terminer le dégradé"
+        },
+        "endDrawing": {
+            "historyMementoName": "Dégradé"
+        },
+        "helpText": {
+            "text": "Cliquez et faites glisser pour commencer à dessiner. Maintenez Maj enfoncée pendant le tracé pour contraindre l'angle.",
+            "adjustable": {
+                "format": "Décalage : {0}{1} × {2}{3}, Diagonale : {4} {5}, Angle : {6}°. Faites un clic droit sur une poignée pour permuter les couleurs. Appuyez sur Entrée pour terminer."
+            },
+            "whileAdjusting": {
+                "format": "Décalage : {0}{1} × {2}{3}, Diagonale : {4} {5}, Angle : {6}°. Maintenez Maj enfoncée pour contraindre l'angle."
+            }
+        },
+        "name": "Dégradé"
+    },
+    "gradientType": {
+        "conical": "Conique",
+        "linearClamped": "Linéaire",
+        "linearDiamond": "Losange",
+        "linearReflected": "Linéaire (en miroir)",
+        "radial": "Radial",
+        "spiral": "Spirale (sens horaire)",
+        "spiralCounterClockwise": "Spirale (sens antihoraire)"
+    },
+    "hatchStyle": {
+        "backwardDiagonal": "Diagonale arrière",
+        "cross": "Croix",
+        "darkDownwardDiagonal": "Diagonale descendante foncée",
+        "darkHorizontal": "Horizontale foncée",
+        "darkUpwardDiagonal": "Diagonale ascendante foncée",
+        "darkVertical": "Verticale foncée",
+        "dashedDownwardDiagonal": "Diagonale descendante en tirets",
+        "dashedHorizontal": "Horizontale en tirets",
+        "dashedUpwardDiagonal": "Diagonale ascendante en tirets",
+        "dashedVertical": "Verticale en tirets",
+        "diagonalBrick": "Brique diagonale",
+        "diagonalCross": "Croix diagonale",
+        "divot": "Motte de gazon",
+        "dottedDiamond": "Losange pointillé",
+        "dottedGrid": "Grille pointillée",
+        "forwardDiagonal": "Diagonale avant",
+        "horizontal": "Horizontale",
+        "horizontalBrick": "Brique horizontale",
+        "largeCheckerBoard": "Grand damier",
+        "largeConfetti": "Gros confettis",
+        "largeGrid": "Grande grille",
+        "lightDownwardDiagonal": "Diagonale descendante claire",
+        "lightHorizontal": "Horizontale claire",
+        "lightUpwardDiagonal": "Diagonale ascendante claire",
+        "lightVertical": "Verticale claire",
+        "max": "Max",
+        "min": "Min",
+        "narrowHorizontal": "Horizontale étroite",
+        "narrowVertical": "Verticale étroite",
+        "outlinedDiamond": "Losange contouré",
+        "percent05": "5 %",
+        "percent10": "10 %",
+        "percent20": "20 %",
+        "percent25": "25 %",
+        "percent30": "30 %",
+        "percent40": "40 %",
+        "percent50": "50 %",
+        "percent60": "60 %",
+        "percent70": "70 %",
+        "percent75": "75 %",
+        "percent80": "80 %",
+        "percent90": "90 %",
+        "plaid": "Tartan",
+        "shingle": "Bardeaux",
+        "smallCheckerBoard": "Petit damier",
+        "smallConfetti": "Petits confettis",
+        "smallGrid": "Petite grille",
+        "solidDiamond": "Losange plein",
+        "sphere": "Sphère",
+        "trellis": "Treillis",
+        "vertical": "Verticale",
+        "wave": "Vague",
+        "weave": "Tissage",
+        "wideDownwardDiagonal": "Diagonale descendante large",
+        "wideUpwardDiagonal": "Diagonale ascendante large",
+        "zigZag": "Zigzag"
+    },
+    "healingBrushTool": {
+        "helpText": "Ctrl+clic pour définir la source, puis peignez pour réparer.",
+        "name": "Pinceau correcteur"
+    },
+    "heartShape": {
+        "name": "Cœur"
+    },
+    "heifFileType": {
+        "codecRequiredFromStoreError": {
+            "format": "L'utilisation de ce type de fichier nécessite l'installation d'un codec depuis le Microsoft Store : {0}"
+        },
+        "configUI": {
+            "quality": {
+                "displayName": "Qualité"
+            }
+        }
+    },
+    "heptagonShape": {
+        "name": "Heptagone"
+    },
+    "hexagonShape": {
+        "name": "Hexagone"
+    },
+    "highlightsAndShadowsEffect": {
+        "clarity": {
+            "displayName": "Clarté"
+        },
+        "highlights": {
+            "displayName": "Hautes lumières"
+        },
+        "name": "Hautes lumières / Ombres",
+        "radius": {
+            "displayName": "Rayon"
+        },
+        "shadows": {
+            "displayName": "Ombres"
+        }
+    },
+    "highlightsAndShadowsInputGamma": {
+        "linear": "Linéaire",
+        "srgb": "sRGB"
+    },
+    "historyForm": {
+        "fastForwardButton": {
+            "toolTipText": "Tout rétablir (avance rapide)"
+        },
+        "redoButton": {
+            "toolTipText": "Rétablir (pas en avant)\r\nRaccourci clavier : Ctrl+Y"
+        },
+        "rewindButton": {
+            "toolTipText": "Tout annuler (retour arrière)"
+        },
+        "text": "Historique",
+        "undoButton": {
+            "toolTipText": "Annuler (pas en arrière)\r\nRaccourci clavier : Ctrl+Z"
+        }
+    },
+    "hueAndSaturationAdjustment": {
+        "amount1Label": "Teinte",
+        "amount2Label": "Saturation",
+        "amount3Label": "Luminosité",
+        "name": "Teinte / Saturation"
+    },
+    "importFromFileAction": {
+        "askForCanvasResize": {
+            "outOfMemory": "La mémoire est insuffisante pour redimensionner l'image."
+        },
+        "importOneFile": {
+            "newLayer": {
+                "format": "{0}: {1}"
+            }
+        },
+        "importOneLayer": {
+            "outOfMemory": "La mémoire est insuffisante pour redimensionner le calque."
+        },
+        "name": "Importer à partir d'un fichier"
+    },
+    "inkSketchEffect": {
+        "configDialog": {
+            "coloringLabel": "Coloration",
+            "inkOutlineLabel": "Contour à l'encre"
+        },
+        "name": "Croquis à l'encre"
+    },
+    "inputPathSmoothing": {
+        "disabled": "Tracé non lissé\r\nLe trait de pinceau utilisera les données brutes provenant du périphérique d'entrée.",
+        "enabled": "Tracé lissé\r\nLe trait de pinceau sera lissé à l'aide d'une spline de Catmull-Rom centripète."
+    },
+    "interpolationMode": {
+        "anisotropic": "Anisotrope",
+        "cubic": "Bicubique",
+        "fant": "Fant",
+        "highQualityCubic": "Bicubique (haute qualité)",
+        "linear": "Bilinéaire",
+        "mipmapLinear": "Mipmap linéaire",
+        "multisampleLinear": "Bilinéaire multi-échantillon",
+        "nearestNeighbor": "Plus proche voisin"
+    },
+    "invertAlphaEffect": {
+        "name": "Inverser l'alpha"
+    },
+    "invertColorsEffect": {
+        "name": "Inverser les couleurs"
+    },
+    "invertSelectionAction": {
+        "name": "Inverser la sélection"
+    },
+    "isoscelesTriangleShape": {
+        "name": "Triangle"
+    },
+    "jpegFileType": {
+        "configUI": {
+            "quality": {
+                "displayName": "Qualité"
+            },
+            "yCrCbSubsampling": {
+                "displayName": "Sous-échantillonnage de la chrominance",
+                "subsample420": {
+                    "displayName": "4:2:0 (meilleure compression)"
+                },
+                "subsample422": {
+                    "displayName": "4:2:2"
+                },
+                "subsample440": {
+                    "displayName": "4:4:0"
+                },
+                "subsample444": {
+                    "displayName": "4:4:4 (meilleure qualité)"
+                }
+            }
+        }
+    },
+    "jpegXLFileType": {
+        "effort_Description": "Des valeurs plus faibles sont plus rapides, mais peuvent réduire la qualité de l'image.",
+        "effort_DisplayName": "Effort",
+        "forumLink_Description": "Discussion sur le forum",
+        "forumLink_DisplayName": "Plus d'informations",
+        "lossless_Description": "Sans perte",
+        "quality_DisplayName": "Qualité"
+    },
+    "juliaFractalEffect": {
+        "configDialog": {
+            "angle": {
+                "displayName": "Angle"
+            },
+            "blendMode": {
+                "displayName": "Mode de fusion :"
+            },
+            "factor": {
+                "displayName": "Facteur"
+            },
+            "quality": {
+                "displayName": "Qualité"
+            },
+            "zoom": {
+                "displayName": "Zoom"
+            }
+        },
+        "name": "Fractale de Julia"
+    },
+    "lassoSelectTool": {
+        "clickPointsHelpText": "Cliquez pour placer des points, ou faites glisser pour dessiner à main levée. Cliquez sur le premier point, double-cliquez ou appuyez sur Entrée pour sélectionner. Retour arrière supprime le dernier point.",
+        "helpText": "Cliquez et faites glisser pour dessiner le contour d'une zone de sélection.",
+        "name": "Sélection au lasso"
+    },
+    "launchLink": {
+        "error": {
+            "text": "Une erreur s'est produite lors de l'ouverture du lien.",
+            "format": "Une erreur s'est produite lors de l'ouverture du lien : {0}"
+        }
+    },
+    "layer": {
+        "backgroundLayer": {
+            "defaultName": "Arrière-plan"
+        },
+        "properties": {
+            "blendMode": {
+                "name": "Mode de fusion"
+            },
+            "isBackground": {
+                "name": "Arrière-plan"
+            },
+            "name": {
+                "name": "Nom"
+            },
+            "opacity": {
+                "name": "Opacité"
+            },
+            "visible": {
+                "name": "Visibilité"
+            }
+        }
+    },
+    "layerBlendMode": {
+        "additive": "Additif",
+        "colorBurn": "Densité couleur +",
+        "colorDodge": "Densité couleur -",
+        "darken": "Obscurcir",
+        "difference": "Différence",
+        "glow": "Lueur",
+        "lighten": "Éclaircir",
+        "multiply": "Multiplier",
+        "negation": "Négation",
+        "normal": "Normal",
+        "overlay": "Incrustation",
+        "reflect": "Réflexion",
+        "screen": "Superposition",
+        "xor": "OU exclusif"
+    },
+    "layerForm": {
+        "addNewLayerButton": {
+            "toolTipText": "Ajouter un nouveau calque\r\nRaccourci clavier : Ctrl+Maj+N"
+        },
+        "deleteLayerButton": {
+            "toolTipText": "Supprimer le calque\r\nRaccourci clavier : Ctrl+Maj+Suppr"
+        },
+        "duplicateLayerButton": {
+            "toolTipText": "Dupliquer le calque\r\nRaccourci clavier : Ctrl+Maj+D"
+        },
+        "mergeLayerDownButton": {
+            "toolTipText": "Fusionner avec le calque inférieur\r\nRaccourci clavier : Ctrl+M"
+        },
+        "moveLayerDownButton": {
+            "toolTipText": "Descendre le calque\r\nCtrl+clic : placer le calque tout en bas"
+        },
+        "moveLayerUpButton": {
+            "toolTipText": "Monter le calque\r\nCtrl+clic : placer le calque tout en haut"
+        },
+        "propertiesButton": {
+            "toolTipText": "Propriétés\r\nRaccourci clavier : F4"
+        },
+        "text": "Calques"
+    },
+    "layerPropertiesDialog": {
+        "generalHeader": {
+            "text": "Général"
+        },
+        "nameLabel": {
+            "text": "Nom"
+        },
+        "text": "Propriétés du calque",
+        "visibleCheckBox": {
+            "text": "Visible"
+        }
+    },
+    "layerPropertyChanging": {
+        "historyMementoNameFormat": "Calque {0}"
+    },
+    "levelsEffect": {
+        "name": "Niveaux"
+    },
+    "levelsEffectConfigDialog": {
+        "autoButton": {
+            "text": "Auto",
+            "toolTipText": "Ajuste automatiquement le point blanc d'entrée, le point noir et le gamma de sortie pour égaliser l'image"
+        },
+        "blueMaskCheckBox": {
+            "text": "B",
+            "toolTipText": "Activer ou désactiver la manipulation du canal bleu"
+        },
+        "greenMaskCheckBox": {
+            "text": "V",
+            "toolTipText": "Activer ou désactiver la manipulation du canal vert"
+        },
+        "histogramInput": {
+            "toolTipText": "Cet histogramme montre la répartition des couleurs dans l'image d'origine."
+        },
+        "histogramOutput": {
+            "toolTipText": "Cet histogramme montre un aperçu de la répartition des couleurs dans l'image résultante"
+        },
+        "inputGroupBox": {
+            "text": "Entrée"
+        },
+        "inputHistogramGroupBox": {
+            "text": "Histogramme d'entrée"
+        },
+        "outputGammaUpDown": {
+            "toolTipText": "Gamma de sortie"
+        },
+        "outputGroupBox": {
+            "text": "Sortie"
+        },
+        "outputHistogramGroupBox": {
+            "text": "Histogramme de sortie"
+        },
+        "redMaskCheckBox": {
+            "text": "R",
+            "toolTipText": "Activer ou désactiver la manipulation du canal rouge"
+        },
+        "resetButton": {
+            "text": "Réinitialiser"
+        },
+        "swatchInHigh": {
+            "toolTipText": "Point blanc d'entrée (double-cliquez pour choisir)"
+        },
+        "swatchInLow": {
+            "toolTipText": "Point noir d'entrée (double-cliquez pour choisir)"
+        },
+        "swatchOutHigh": {
+            "toolTipText": "Point blanc de sortie (double-cliquez pour choisir)"
+        },
+        "swatchOutLow": {
+            "toolTipText": "Point noir de sortie (double-cliquez pour choisir)"
+        },
+        "text": "Réglage des niveaux"
+    },
+    "lightningBoltShape": {
+        "name": "Éclair"
+    },
+    "lineCurveCap": {
+        "arrow": "Flèche",
+        "arrowFilled": "Flèche pleine",
+        "flat": "Plat",
+        "rounded": "Arrondi"
+    },
+    "lineTool": {
+        "curvingHelpText": "Appuyez sur Entrée pour terminer la courbe, ou dessinez ailleurs pour une nouvelle ligne. Appuyez sur Ctrl pour afficher ou masquer les poignées.",
+        "helpText": "Clic gauche pour dessiner avec la couleur principale, clic droit pour utiliser la couleur secondaire. Maintenez Maj enfoncée pour contraindre. Maintenez Alt enfoncée pour dessiner à partir du centre.",
+        "name": "Ligne / Courbe",
+        "preCurveHelpText": "Faites glisser les poignées pour courber la ligne (bouton droit pour une courbe de Bézier), ou appuyez sur Entrée pour terminer la ligne, ou dessinez ailleurs pour une nouvelle ligne.",
+        "statusText": {
+            "format": "Décalage : {0}{1} × {2}{3}, Longueur : {4} {5}, Angle : {6}°",
+            "notAdjusting": {
+                "format": "Décalage : {0}{1} × {2}{3}, Longueur : {4} {5}, Angle : {6}°. Appuyez sur Entrée pour terminer, ou dessinez ailleurs pour une nouvelle ligne ou courbe."
+            }
+        }
+    },
+    "liveSession": {
+        "historyMementoName": "Session en direct",
+        "notShared": {
+            "format": "Cette image n'est pas partagée en direct : sa résolution ou un calque de texte dépasse ce que prend en charge une session en direct (de 0,01 à 100 000 pixels par pouce, texte jusqu'à 65 536 caractères, dans des tailles allant jusqu'à 2 000).",
+            "full": "Cette image n'est pas partagée en direct : elle ferait dépasser à la session ses limites (64 images, 512 Mio de pixels et 128 Mio une fois compressés, en comptant les images qui y ont été fermées). Fermer les images que vous avez ouvertes et que personne d'autre n'a modifiées libère de la place.",
+            "layers": "Cette image n'est pas partagée en direct : elle comporte plus de 1 000 calques, le maximum partagé par une session en direct.",
+            "left": "Vos modifications de cette image ne sont pas partagées en direct : elles ont dépassé les limites d'une session en direct. Les autres participants conservent la version antérieure. Dès que l'image respecte à nouveau les limites, elle rejoint la session, sauf si quelqu'un a modifié sa version entre-temps.",
+            "removed": "Cette image a quitté la session en direct : votre annulation a supprimé son ajout. Votre travail reste ici, et l'image rejoindra la session dès que vous la modifierez.",
+            "size": "Cette image n'est pas partagée en direct : elle dépasse la taille qu'une session en direct peut partager (512 Mio de pixels, ou 128 Mio une fois compressés).",
+            "undone": "Votre annulation a supprimé le partage de vos modifications de cette image. Elles restent ici et seront à nouveau partagées lors de votre prochaine modification, sauf si quelqu'un modifie sa version avant."
+        },
+        "waiting": "Les modifications des autres arrivent lorsque vous avez terminé"
+    },
+    "loadImage": {
+        "error": {
+            "argumentException": "Une erreur s'est produite lors de l'ouverture du fichier.",
+            "blankFileName": "Le nom du fichier est vide.",
+            "directoryNotFoundException": "Le dossier est introuvable.",
+            "exception": "Une erreur s'est produite lors de l'ouverture du fichier.",
+            "fileNotFoundException": "Le fichier est introuvable.",
+            "imageTypeNotRecognized": "Le type d'image n'est pas reconnu et ne peut pas être ouvert.",
+            "invalidFileName": "Le nom du fichier n'est pas valide.",
+            "iOException": "Une erreur s'est produite lors de la lecture du fichier depuis le support.",
+            "outOfMemoryException": "La mémoire est insuffisante pour charger l'image.",
+            "pathTooLongException": "Le nom du fichier est trop long.",
+            "securityException": "L'accès au fichier demandé a été refusé (exception de sécurité).",
+            "serializationException": "Le fichier est corrompu ou a été enregistré avec une version plus récente de Paint.NET.",
+            "unauthorizedAccessException": "L'accès au fichier demandé a été refusé (accès non autorisé).",
+            "unsupportedPdnFileVersionException": "L'image a été enregistrée avec une version plus récente de Paint.NET. Vous devez installer la dernière mise à jour pour ouvrir cette image."
+        }
+    },
+    "magicWandTool": {
+        "changed": {
+            "generic": {
+                "historyMementoName": "Modifier la sélection"
+            }
+        },
+        "commitChanges": {
+            "historyMementoName": "Terminer la baguette magique"
+        },
+        "endDrawing": {
+            "historyMementoName": "Baguette magique"
+        },
+        "helpText": "Cliquez pour sélectionner une zone de couleur similaire. Maintenez Maj enfoncée pour le mode global.",
+        "name": "Baguette magique"
+    },
+    "magneticLassoTool": {
+        "helpText": "Cliquez pour commencer, puis suivez un contour. Cliquez pour fixer un point ; double-cliquez ou appuyez sur Entrée pour fermer.",
+        "name": "Lasso magnétique"
+    },
+    "mainForm": {
+        "title": {
+            "format": "{0} - {1}"
+        }
+    },
+    "mainToolBarForm": {
+        "text": "Outils"
+    },
+    "mandelbrotFractalEffect": {
+        "configDialog": {
+            "angle": {
+                "displayName": "Angle"
+            },
+            "blendMode": {
+                "displayName": "Mode de fusion :"
+            },
+            "factor": {
+                "displayName": "Facteur"
+            },
+            "invertColors": {
+                "description": "Inverser les couleurs"
+            },
+            "offset": {
+                "displayName": "Décalage"
+            },
+            "quality": {
+                "displayName": "Qualité"
+            },
+            "zoom": {
+                "displayName": "Zoom"
+            }
+        },
+        "name": "Fractale de Mandelbrot"
+    },
+    "measurementUnit": {
+        "centimeter": {
+            "text": "Centimètre",
+            "abbreviation": "cm",
+            "plural": "Centimètres",
+            "ratio": "pixels/cm"
+        },
+        "inch": {
+            "text": "Pouce",
+            "abbreviation": "po",
+            "plural": "Pouces",
+            "ratio": "pixels/pouce"
+        },
+        "pixel": {
+            "text": "Pixel",
+            "abbreviation": "px",
+            "plural": "Pixels",
+            "ratio": "pixels"
+        }
+    },
+    "medianBlurEffect": {
+        "name": "Flou médian",
+        "quality": {
+            "displayName": "Qualité"
+        }
+    },
+    "medianEffect": {
+        "configDialog": {
+            "percentileLabel": "Centile",
+            "radiusLabel": "Rayon"
+        },
+        "name": "Médian"
+    },
+    "menu": {
+        "edit": {
+            "copy": {
+                "text": "Copier"
+            },
+            "copyMerged": {
+                "text": "Copier avec fusion"
+            },
+            "copySelection": {
+                "text": "Copier la sélection"
+            },
+            "cut": {
+                "text": "Couper"
+            },
+            "deselect": {
+                "text": "Désélectionner"
+            },
+            "eraseSelection": {
+                "text": "Effacer la sélection"
+            },
+            "fillSelection": {
+                "shortcutKeysDisplayString": "Retour arrière",
+                "text": "Remplir la sélection"
+            },
+            "fillSelectionSecondary": {
+                "text": "Remplir la sélection (couleur secondaire)"
+            },
+            "invertSelection": {
+                "text": "Inverser la sélection"
+            },
+            "paste": {
+                "text": "Coller"
+            },
+            "pasteInToNewImage": {
+                "text": "Coller dans une nouvelle image"
+            },
+            "pasteInToNewLayer": {
+                "text": "Coller dans un nouveau calque"
+            },
+            "pasteSelection": {
+                "exclude": {
+                    "text": "Exclure"
+                },
+                "intersect": {
+                    "text": "Intersection"
+                },
+                "replace": {
+                    "text": "Remplacer"
+                },
+                "text": "Coller la sélection",
+                "union": {
+                    "text": "Ajouter (union)"
+                },
+                "xor": {
+                    "text": "Inverser (« xor »)"
+                }
+            },
+            "redo": {
+                "text": "Rétablir"
+            },
+            "selectAll": {
+                "text": "Tout sélectionner"
+            },
+            "text": "Édition",
+            "undo": {
+                "text": "Annuler"
+            }
+        },
+        "effects": {
+            "pluginErrors": {
+                "text": "Erreurs de modules externes..."
+            },
+            "text": "Effets"
+        },
+        "file": {
+            "acquire": {
+                "fromScannerOrCamera": {
+                    "text": "À partir d'un scanner..."
+                },
+                "text": "Acquérir"
+            },
+            "close": {
+                "text": "Fermer"
+            },
+            "exit": {
+                "text": "Quitter"
+            },
+            "new": {
+                "text": "Nouveau..."
+            },
+            "open": {
+                "text": "Ouvrir..."
+            },
+            "openRecent": {
+                "clearThisList": "Vider cette liste",
+                "none": "(aucun)",
+                "text": "Ouvrir un fichier récent"
+            },
+            "print": {
+                "text": "Imprimer..."
+            },
+            "save": {
+                "text": "Enregistrer"
+            },
+            "saveAll": {
+                "text": "Tout enregistrer"
+            },
+            "saveAs": {
+                "text": "Enregistrer sous..."
+            },
+            "text": "Fichier"
+        },
+        "help": {
+            "about": {
+                "text": "À propos"
+            },
+            "donate": {
+                "text": "Faire un don"
+            },
+            "forum": {
+                "text": "Forum"
+            },
+            "helpTopics": {
+                "text": "Documentation"
+            },
+            "pdnSearch": {
+                "text": "Recherche Paint.NET..."
+            },
+            "pdnWebsite": {
+                "text": "Site web de Paint.NET"
+            },
+            "plugins": {
+                "text": "Modules externes"
+            },
+            "sendFeedback": {
+                "text": "Envoyer des commentaires ou un rapport de bogue..."
+            },
+            "text": "Aide (Alt+H)",
+            "tutorials": {
+                "text": "Didacticiels"
+            }
+        },
+        "image": {
+            "canvasSize": {
+                "text": "Taille du canevas..."
+            },
+            "colorProfile": {
+                "text": "Profil de couleur..."
+            },
+            "crop": {
+                "text": "Rogner selon la sélection"
+            },
+            "flatten": {
+                "text": "Aplatir"
+            },
+            "flipHorizontal": {
+                "text": "Retourner horizontalement"
+            },
+            "flipVertical": {
+                "text": "Retourner verticalement"
+            },
+            "resize": {
+                "text": "Redimensionner..."
+            },
+            "rotate180": {
+                "text": "Rotation de 180°"
+            },
+            "rotate90CCW": {
+                "text": "Rotation de 90° vers la gauche"
+            },
+            "rotate90CW": {
+                "text": "Rotation de 90° vers la droite"
+            },
+            "text": "Image"
+        },
+        "layers": {
+            "addNewLayer": {
+                "text": "Ajouter un nouveau calque"
+            },
+            "adjustments": {
+                "text": "Réglages"
+            },
+            "deleteLayer": {
+                "text": "Supprimer le calque"
+            },
+            "duplicateLayer": {
+                "text": "Dupliquer le calque"
+            },
+            "flipHorizontal": {
+                "text": "Retourner horizontalement"
+            },
+            "flipVertical": {
+                "text": "Retourner verticalement"
+            },
+            "goToBottomLayer": {
+                "text": "Aller au calque du bas"
+            },
+            "goToLayerAbove": {
+                "text": "Aller au calque supérieur"
+            },
+            "goToLayerBelow": {
+                "text": "Aller au calque inférieur"
+            },
+            "goToTopLayer": {
+                "text": "Aller au calque du haut"
+            },
+            "importFromFile": {
+                "text": "Importer à partir d'un fichier..."
+            },
+            "layerProperties": {
+                "text": "Propriétés du calque..."
+            },
+            "mergeLayerDown": {
+                "text": "Fusionner avec le calque inférieur"
+            },
+            "moveLayerDown": {
+                "text": "Descendre le calque"
+            },
+            "moveLayerToBottom": {
+                "text": "Placer le calque tout en bas"
+            },
+            "moveLayerToTop": {
+                "text": "Placer le calque tout en haut"
+            },
+            "moveLayerUp": {
+                "text": "Monter le calque"
+            },
+            "rotate180": {
+                "text": "Rotation de 180°"
+            },
+            "text": "Calques",
+            "toggleLayerVisibility": {
+                "shortcutKeyDisplayString": "Ctrl+,",
+                "text": "Afficher / masquer le calque"
+            }
+        },
+        "settings": {
+            "text": "Paramètres (Alt+X)"
+        },
+        "tab": {
+            "copyPath": {
+                "text": "Copier le chemin"
+            },
+            "openContainingFolder": {
+                "text": "Ouvrir le dossier contenant le fichier"
+            }
+        },
+        "view": {
+            "actualSize": {
+                "text": "Taille réelle"
+            },
+            "centimeters": {
+                "text": "Centimètres"
+            },
+            "grid": {
+                "text": "Grille de pixels"
+            },
+            "inches": {
+                "text": "Pouces"
+            },
+            "pixels": {
+                "text": "Pixels"
+            },
+            "rulers": {
+                "text": "Règles"
+            },
+            "text": "Affichage",
+            "zoomIn": {
+                "shortcutKeyDisplayString": "Ctrl++",
+                "text": "Zoom avant"
+            },
+            "zoomOut": {
+                "shortcutKeyDisplayString": "Ctrl+-",
+                "text": "Zoom arrière"
+            },
+            "zoomToSelection": {
+                "text": "Zoom sur la sélection"
+            },
+            "zoomToWindow": {
+                "text": "Zoom adapté à la fenêtre"
+            }
+        },
+        "window": {
+            "colors": {
+                "text": "Couleurs (F8)\r\nCtrl+Maj+F8 ou Ctrl+Maj+clic pour réinitialiser"
+            },
+            "glassDialogButtons": {
+                "text": "Boutons de dialogue en verre"
+            },
+            "history": {
+                "text": "Historique (F6)\r\nCtrl+Maj+F6 ou Ctrl+Maj+clic pour réinitialiser"
+            },
+            "layers": {
+                "text": "Calques (F7)\r\nCtrl+Maj+F7 ou Ctrl+Maj+clic pour réinitialiser"
+            },
+            "nextTab": {
+                "text": "Image suivante"
+            },
+            "openMdiList": {
+                "text": "Afficher la liste des images"
+            },
+            "previousTab": {
+                "text": "Image précédente"
+            },
+            "resetWindowLocations": {
+                "text": "Réinitialiser la position des fenêtres"
+            },
+            "text": "Fenêtre (Alt+W)",
+            "tools": {
+                "text": "Outils (F5)\r\nCtrl+Maj+F5 ou Ctrl+Maj+clic pour réinitialiser"
+            },
+            "translucent": {
+                "text": "Translucide"
+            }
+        }
+    },
+    "mergeLayerDown": {
+        "historyMementoName": "Fusionner avec le calque inférieur"
+    },
+    "messageConsoleDialog": {
+        "text": "Console de messages"
+    },
+    "mixMode": {
+        "alphaMask": "Masque alpha",
+        "blend2Additive": "Additif",
+        "blend2Glow": "Lueur",
+        "blend2Max": "Max",
+        "blend2Min": "Min",
+        "blend2Negation": "Négation",
+        "blend2Reflect": "Réflexion",
+        "blend2XorInt16": "OU exclusif (16 bits)",
+        "blend2XorInt8": "OU exclusif (8 bits)",
+        "blendColor": "Couleur",
+        "blendColorBurn": "Densité couleur +",
+        "blendColorDodge": "Densité couleur -",
+        "blendDarken": "Obscurcir",
+        "blendDarkerColor": "Couleur plus sombre",
+        "blendDifference": "Différence",
+        "blendDissolve": "Dissolution",
+        "blendDivision": "Division",
+        "blendExclusion": "Exclusion",
+        "blendHardLight": "Lumière crue",
+        "blendHardMix": "Mélange dur",
+        "blendHue": "Teinte",
+        "blendLighten": "Éclaircir",
+        "blendLighterColor": "Couleur plus claire",
+        "blendLinearBurn": "Densité linéaire +",
+        "blendLinearDodge": "Densité linéaire -",
+        "blendLinearLight": "Lumière linéaire",
+        "blendLuminosity": "Luminosité",
+        "blendMultiply": "Multiplier",
+        "blendOverlay": "Incrustation",
+        "blendPinLight": "Lumière ponctuelle",
+        "blendSaturation": "Saturation",
+        "blendScreen": "Superposition",
+        "blendSoftLight": "Lumière tamisée",
+        "blendSubtract": "Soustraction",
+        "blendVividLight": "Lumière vive",
+        "compositeBoundedSourceCopy": "Copie bornée",
+        "compositeDestinationAtop": "Destination au-dessus",
+        "compositeDestinationIn": "Destination dans",
+        "compositeDestinationOut": "Destination hors de",
+        "compositeDestinationOver": "Dessous",
+        "compositeMaskInvert": "Inversion du masque",
+        "compositePlus": "Plus",
+        "compositeSourceAtop": "Au-dessus",
+        "compositeSourceCopy": "Écraser",
+        "compositeSourceIn": "Dans",
+        "compositeSourceOut": "Hors de",
+        "compositeSourceOver": "Dessus (normal)",
+        "compositeXor": "OU exclusif (composite)"
+    },
+    "morphologyEffect": {
+        "height": {
+            "displayName": "Hauteur"
+        },
+        "linked": {
+            "description": "Lié"
+        },
+        "mode": {
+            "displayName": "Mode :"
+        },
+        "name": "Morphologie",
+        "width": {
+            "displayName": "Largeur"
+        }
+    },
+    "morphologyMode": {
+        "dilate": "Dilatation",
+        "erode": "Érosion"
+    },
+    "motionBlurEffect": {
+        "name": "Flou de mouvement"
+    },
+    "motionBlurEffectConfigDialog": {
+        "angleHeader": {
+            "text": "Angle"
+        },
+        "centeredCheckBox": {
+            "text": "Centré"
+        },
+        "distanceHeader": {
+            "text": "Distance"
+        },
+        "edgeMode": {
+            "clamp": {
+                "text": "Étirer"
+            },
+            "mirror": {
+                "text": "Miroir"
+            },
+            "text": "Comportement des bords :",
+            "transparent": {
+                "text": "Transparent"
+            },
+            "wrap": {
+                "text": "Répéter"
+            }
+        },
+        "text": "Flou de mouvement"
+    },
+    "moveLayerDown": {
+        "historyMementoName": "Descendre le calque"
+    },
+    "moveLayerFunction": {
+        "name": "Déplacer le calque"
+    },
+    "moveLayerToBottom": {
+        "historyMementoName": "Placer le calque tout en bas"
+    },
+    "moveLayerToTop": {
+        "historyMementoName": "Placer le calque tout en haut"
+    },
+    "moveLayerUp": {
+        "historyMementoName": "Monter le calque"
+    },
+    "moveSelectionTool": {
+        "helpText": "Faites glisser la sélection pour la déplacer. Faites glisser les poignées pour la redimensionner ou la faire pivoter. Maintenez Maj enfoncée pour contraindre pendant le redimensionnement ou la rotation. Maintenez Alt enfoncée pour redimensionner de manière uniforme.",
+        "historyMemento": {
+            "dropSelection": "Terminer la sélection",
+            "moveRotationAnchor": "Déplacer l'ancrage de rotation",
+            "rotate": "Faire pivoter la sélection",
+            "scale": "Redimensionner la sélection",
+            "translate": "Déplacer la sélection"
+        },
+        "name": "Déplacer la sélection"
+    },
+    "moveTool": {
+        "helpText": "Faites glisser la sélection pour la déplacer. Faites glisser les poignées pour la redimensionner. Faites glisser avec le bouton droit de la souris pour la faire pivoter.",
+        "historyMemento": {
+            "distort": "Déformer les pixels",
+            "dropPixels": "Terminer les pixels",
+            "rotate": "Faire pivoter les pixels",
+            "scale": "Redimensionner les pixels",
+            "translate": "Déplacer les pixels"
+        },
+        "name": "Déplacer les pixels sélectionnés"
+    },
+    "moveToolInterpolationMode": {
+        "anisotropic": "Anisotrope",
+        "highQualityCubic": "Bicubique",
+        "linear": "Bilinéaire",
+        "multisampleLinear": "Bilinéaire multi-échantillon",
+        "nearestNeighbor": "Plus proche voisin"
+    },
+    "multiplyShape": {
+        "name": "Multiplication"
+    },
+    "newFileDialog": {
+        "text": "Nouveau"
+    },
+    "newImageAction": {
+        "error": {
+            "outOfMemory": "La mémoire est insuffisante pour créer une nouvelle image."
+        },
+        "name": "Nouvelle image"
+    },
+    "newLayerAction": {
+        "error": {
+            "outOfMemory": "La mémoire est insuffisante pour créer un nouveau calque."
+        }
+    },
+    "nonAdminErrorBox": {
+        "message": "Vous devez être administrateur du système pour effectuer cette action."
+    },
+    "notchedArrowShape": {
+        "name": "Flèche à encoche"
+    },
+    "objectSelectionTool": {
+        "helpText": "Faites glisser un rectangle autour d'un objet, ou cliquez sur un objet en surbrillance, pour le sélectionner.",
+        "name": "Sélection d'objet"
+    },
+    "octagonShape": {
+        "name": "Octogone"
+    },
+    "oilPaintingEffect": {
+        "configDialog": {
+            "amount1Label": "Taille du pinceau",
+            "amount2Label": "Grossièreté",
+            "granularity": {
+                "displayName": "Granularité"
+            },
+            "kernelShape": {
+                "circle": {
+                    "displayName": "Cercle"
+                },
+                "displayName": "Forme du noyau :",
+                "square": {
+                    "displayName": "Carré"
+                }
+            }
+        },
+        "name": "Peinture à l'huile"
+    },
+    "openImageAction": {
+        "name": "Ouvrir une image"
+    },
+    "outlineEffect": {
+        "configDialog": {
+            "intensityLabel": "Intensité",
+            "thicknessLabel": "Épaisseur"
+        },
+        "name": "Contour"
+    },
+    "paintBrushTool": {
+        "helpText": "Clic gauche pour dessiner avec la couleur principale, clic droit pour dessiner avec la couleur secondaire.",
+        "name": "Pinceau"
+    },
+    "paintBucketTool": {
+        "changed": {
+            "generic": {
+                "historyMementoName": "Modifier le pot de peinture"
+            }
+        },
+        "commitChanges": {
+            "historyMementoName": "Terminer le pot de peinture"
+        },
+        "endDrawing": {
+            "historyMementoName": "Pot de peinture"
+        },
+        "helpText": "Clic gauche pour remplir une région avec la couleur principale, clic droit pour la remplir avec la couleur secondaire. Maintenez Maj enfoncée pour le mode global.",
+        "name": "Pot de peinture"
+    },
+    "panTool": {
+        "helpText": "Lorsque le zoom est élevé, cliquez et faites glisser pour naviguer dans l'image",
+        "name": "Main"
+    },
+    "parallelogramShape": {
+        "name": "Parallélogramme"
+    },
+    "pasteAction": {
+        "error": {
+            "noImage": "Le presse-papiers ne contient pas d'image.",
+            "transferFromClipboard": "Une erreur s'est produite lors de la récupération de l'image depuis le presse-papiers."
+        },
+        "question": {
+            "expandCanvas": "L'image à coller est plus grande que le canevas de l'image.\r\nAgrandir le canevas pour l'adapter à l'image collée ?"
+        }
+    },
+    "pasteInToNewImageAction": {
+        "error": {
+            "noClipboardImage": "Le presse-papiers ne contient aucune image utilisable."
+        }
+    },
+    "pasteSelectionAction": {
+        "error": {
+            "noSelection": "Le presse-papiers ne contient ni sélection ni image.",
+            "transferFromClipboard": "Une erreur s'est produite lors de la récupération de la sélection depuis le presse-papiers."
+        }
+    },
+    "pasteSelectionFromClipboardAction": {
+        "historyMemento": {
+            "exclude": {
+                "text": "Coller la sélection : soustraction"
+            },
+            "intersect": {
+                "text": "Coller la sélection : intersection"
+            },
+            "replace": {
+                "text": "Coller la sélection"
+            },
+            "union": {
+                "text": "Coller la sélection : ajout (union)"
+            },
+            "xor": {
+                "text": "Coller la sélection : inversion (« xor »)"
+            }
+        }
+    },
+    "patchTool": {
+        "clickPointsHelpText": "Cliquez pour placer des points autour d'une zone (faites glisser pour dessiner à main levée), puis cliquez sur le premier point, double-cliquez ou appuyez sur Entrée pour la sélectionner. Faites glisser la sélection vers la zone à échantillonner.",
+        "helpText": "Sélectionnez une zone, puis faites-la glisser vers la zone à échantillonner.",
+        "name": "Correction par pièce"
+    },
+    "pdnDistortionSamplingMode": {
+        "linear": "Bilinéaire",
+        "point": "Plus proche voisin"
+    },
+    "pdnInfo": {
+        "friendlyVersionString": {
+            "configWithSpace": {
+                "format": " {0}"
+            },
+            "format": "version {0}{1}"
+        },
+        "fullAppName": {
+            "format": "{0} ({1})"
+        },
+        "versionString": {
+            "debug": {
+                "format": "{0} Débogage {1}"
+            },
+            "release": {
+                "format": "{0} {1}"
+            }
+        }
+    },
+    "pencilSketchEffect": {
+        "configDialog": {
+            "pencilTipSizeLabel": "Taille de la mine du crayon",
+            "rangeLabel": "Plage"
+        },
+        "name": "Croquis au crayon"
+    },
+    "pencilTool": {
+        "helpText": "Clic gauche pour dessiner à main levée des lignes d'un pixel de large avec la couleur principale, clic droit pour utiliser la couleur secondaire",
+        "name": "Crayon"
+    },
+    "pentagonArrowShape": {
+        "name": "Flèche pentagonale"
+    },
+    "pentagonShape": {
+        "name": "Pentagone"
+    },
+    "pixelateEffect": {
+        "configDialog": {
+            "anchor": {
+                "displayName": "Ancrage"
+            },
+            "scaleDownMode": {
+                "displayName": "Réduction :"
+            },
+            "scaleUpMode": {
+                "displayName": "Agrandissement :"
+            },
+            "sliderLabel": "Taille des cellules",
+            "sliderUnitsName": "pixels"
+        },
+        "name": "Pixellisation"
+    },
+    "pixelSampleMode": {
+        "average11x11": "11 × 11 pixels",
+        "average31x31": "31 × 31 pixels",
+        "average3x3": "3 × 3 pixels",
+        "average51x51": "51 × 51 pixels",
+        "average5x5": "5 × 5 pixels",
+        "pointSample": "Un seul pixel"
+    },
+    "pluginBlockReason": {
+        "incompatible": "Ce module externe est incompatible avec cette version de Paint.NET.",
+        "notBlocked": "Ce module externe n'est pas bloqué.",
+        "nowBuiltIn": "Ce module externe est désormais intégré à Paint.NET.",
+        "unstable": "Ce module externe est connu pour provoquer des problèmes de stabilité.",
+        "unsupportedOS": "Ce module externe ne peut pas être chargé sous Windows 10 S.",
+        "updateRequired": "Une mise à jour requise est disponible."
+    },
+    "pngFileType": {
+        "configUI": {
+            "bitDepth": {
+                "autoDetect": {
+                    "displayName": "Détection automatique"
+                },
+                "bpp1": {
+                    "displayName": "1 bit"
+                },
+                "bpp2": {
+                    "displayName": "2 bits"
+                },
+                "bpp24": {
+                    "displayName": "24 bits"
+                },
+                "bpp32": {
+                    "displayName": "32 bits"
+                },
+                "bpp4": {
+                    "displayName": "4 bits"
+                },
+                "bpp8": {
+                    "displayName": "8 bits"
+                },
+                "displayName": "Profondeur de bits"
+            },
+            "ditherLevel": {
+                "displayName": "Niveau de tramage"
+            },
+            "interlaced": {
+                "description": "Entrelacé"
+            },
+            "otherOptions": {
+                "displayName": "Autres options"
+            },
+            "quantizationAlgorithm": {
+                "displayName": "Algorithme de quantification"
+            },
+            "threshold": {
+                "description": "Les pixels dont la valeur alpha est inférieure au seuil seront entièrement transparents.",
+                "displayName": "Seuil de transparence"
+            }
+        }
+    },
+    "polarInversion": {
+        "configUI": {
+            "edgeBehavior": {
+                "clamp": {
+                    "displayName": "Étirer"
+                },
+                "displayName": "Comportement des bords :",
+                "reflect": {
+                    "displayName": "Réfléchir"
+                },
+                "transparent": {
+                    "displayName": "Transparent"
+                },
+                "wrap": {
+                    "displayName": "Répéter"
+                }
+            },
+            "offset": {
+                "displayName": "Décalage"
+            },
+            "quality": {
+                "displayName": "Qualité"
+            },
+            "scale": {
+                "displayName": "Échelle"
+            }
+        },
+        "name": "Inversion polaire"
+    },
+    "posterizeAdjustment": {
+        "configDialog": {
+            "alphaLevels": {
+                "displayName": "Alpha"
+            },
+            "blueLevels": {
+                "displayName": "Bleu"
+            },
+            "greenLevels": {
+                "displayName": "Vert"
+            },
+            "linkLevels": {
+                "description": "Lié"
+            },
+            "redLevels": {
+                "displayName": "Rouge"
+            }
+        },
+        "name": "Postérisation"
+    },
+    "printAction": {
+        "error": {
+            "outOfMemory": "La mémoire est insuffisante pour terminer l'opération sur le presse-papiers."
+        }
+    },
+    "processorArchitecture": {
+        "x64": "x64",
+        "x86": "x86"
+    },
+    "program": {
+        "showDiagnostics": {
+            "message": "Les informations de diagnostic sont affichées ci-dessous."
+        }
+    },
+    "quantizationAlgorithm": {
+        "medianCut": "Coupe médiane",
+        "octree": "Octree"
+    },
+    "quantizeEffect": {
+        "configDialog": {
+            "algorithm": {
+                "displayName": "Algorithme :"
+            },
+            "colorCount": {
+                "displayName": "Couleurs"
+            }
+        },
+        "name": "Quantification"
+    },
+    "radialBlurEffect": {
+        "configDialog": {
+            "offsetLabel": "Centre",
+            "qualityLabel": "Qualité",
+            "radialLabel": "Angle"
+        },
+        "name": "Flou radial"
+    },
+    "rasterizeTextLayerQuestion": {
+        "text": "Ce calque de texte doit être rastérisé avant de pouvoir être modifié avec cette commande. Le texte ne sera plus modifiable.",
+        "title": "Rastériser le calque de texte ?"
+    },
+    "recolorTool": {
+        "helpText": "Clic gauche pour dessiner avec la couleur principale, clic droit pour dessiner avec la couleur secondaire.",
+        "name": "Recoloration"
+    },
+    "recolorToolSamplingMode": {
+        "once": "Échantillonnage : une fois\r\nUtilise la couleur sur laquelle vous cliquez au début d'un trait de pinceau.",
+        "secondaryColor": "Échantillonnage : couleur secondaire\r\nUtilise la couleur secondaire de la fenêtre Couleurs."
+    },
+    "rectangleSelectTool": {
+        "helpText": "Cliquez et faites glisser pour dessiner une sélection rectangulaire. Maintenez Maj enfoncée pour obtenir un carré.",
+        "name": "Sélection rectangulaire"
+    },
+    "rectangleShape": {
+        "name": "Rectangle"
+    },
+    "rectangleTool": {
+        "helpText": "Cliquez et faites glisser pour dessiner un rectangle (clic droit pour la couleur secondaire). Maintenez Maj enfoncée pour obtenir un carré.",
+        "name": "Rectangle",
+        "statusText": {
+            "format": "Taille : {0}{1} × {2}{3}, aire : {4} {5}"
+        }
+    },
+    "rectangularCalloutShape": {
+        "name": "Bulle rectangulaire"
+    },
+    "redEyeRemoveEffect": {
+        "configDialog": {
+            "strengthLabel": "Intensité",
+            "usageHintLabel": "Pour de meilleurs résultats, utilisez d'abord les outils de sélection pour sélectionner chaque œil."
+        },
+        "name": "Suppression des yeux rouges"
+    },
+    "reduceNoise": {
+        "radius": {
+            "displayName": "Rayon"
+        },
+        "strength": {
+            "displayName": "Intensité"
+        }
+    },
+    "reduceNoiseEffect": {
+        "name": "Réduction du bruit"
+    },
+    "reliefEffect": {
+        "name": "Relief"
+    },
+    "removeTool": {
+        "helpText": "Peignez sur un objet ou entourez-le pour le supprimer.",
+        "name": "Supprimer"
+    },
+    "resizeAction": {
+        "name": "Redimensionner",
+        "performAction": {
+            "outOfMemory": "La mémoire est insuffisante pour redimensionner l'image.",
+            "unspecifiedError": "Une erreur s'est produite lors du redimensionnement de l'image."
+        },
+        "progressDialog": {
+            "description": "Redimensionnement en cours..."
+        }
+    },
+    "resizeDialog": {
+        "absoluteRB": {
+            "text": "Par taille absolue :"
+        },
+        "constrainCheckBox": {
+            "text": "Conserver les proportions"
+        },
+        "currentImageSizeLabel": {
+            "text": "Taille actuelle de l'image :"
+        },
+        "gammaModeCheckBox": {
+            "text": "Utiliser la correction gamma"
+        },
+        "newHeightLabel1": {
+            "text": "Hauteur :"
+        },
+        "newHeightLabel2": {
+            "text": "Hauteur :"
+        },
+        "newWidthLabel1": {
+            "text": "Largeur :"
+        },
+        "newWidthLabel2": {
+            "text": "Largeur :"
+        },
+        "optionsHeader": {
+            "text": "Options"
+        },
+        "percentRB": {
+            "text": "Par pourcentage :"
+        },
+        "percentSignLabel": {
+            "text": "%"
+        },
+        "pixelSizeHeader": {
+            "text": "Taille en pixels"
+        },
+        "pixelsLabel1": {
+            "text": "pixels"
+        },
+        "pixelsLabel2": {
+            "text": "pixels"
+        },
+        "printSizeHeader": {
+            "text": "Taille d'impression"
+        },
+        "resamplingChoice": {
+            "adaptiveHighQuality": "Adaptatif (net)",
+            "cubic": "Bicubique",
+            "cubicSmooth": "Bicubique (lisse)",
+            "fant": "Fant",
+            "lanczos3": "Lanczos",
+            "linear": "Bilinéaire",
+            "linearLowQuality": "Bilinéaire (basse qualité)",
+            "nearestNeighbor": "Plus proche voisin"
+        },
+        "resamplingLabel": {
+            "text": "Rééchantillonnage :"
+        },
+        "resizedImageHeader": {
+            "text": {
+                "format": "Nouvelle taille : {0}"
+            }
+        },
+        "resolutionLabel": {
+            "text": "Résolution :"
+        },
+        "text": "Redimensionner"
+    },
+    "resizeProgressDialog": {
+        "resizing": {
+            "text": "Redimensionnement en cours..."
+        },
+        "resizingWithPercent": {
+            "text": {
+                "format": "Redimensionnement en cours... {0} %"
+            }
+        }
+    },
+    "rightTriangleShape": {
+        "name": "Triangle rectangle"
+    },
+    "rotateAction": {
+        "180": "180° (tout)",
+        "90CCW": "90° vers la gauche",
+        "90CW": "90° vers la droite",
+        "historyMementoName": {
+            "format": "{0} {1}"
+        },
+        "name": "Rotation"
+    },
+    "rotateLayer180Action": {
+        "name": "Rotation de 180°"
+    },
+    "rotateZoomEffect": {
+        "name": "Rotation / Zoom"
+    },
+    "rotateZoomEffectConfigDialog": {
+        "angleLabel": {
+            "text": "Angle :"
+        },
+        "headerPan": {
+            "text": "Panoramique"
+        },
+        "headerRoll": {
+            "text": "Roulis / Rotation"
+        },
+        "headerZoom": {
+            "text": "Zoom"
+        },
+        "keepBackgroundCheckBox": {
+            "text": "Conserver l'arrière-plan"
+        },
+        "quality": {
+            "text": "Qualité"
+        },
+        "samplingMode": {
+            "text": "Échantillonnage :"
+        },
+        "tilingMode": {
+            "mirror": {
+                "text": "Miroir"
+            },
+            "text": "Mode de répétition :",
+            "transparent": {
+                "text": "Aucun"
+            },
+            "wrap": {
+                "text": "Répéter"
+            }
+        }
+    },
+    "roundedRectangleShape": {
+        "name": "Rectangle arrondi"
+    },
+    "roundedRectangleTool": {
+        "helpText": "Cliquez et faites glisser pour dessiner un rectangle arrondi (clic droit pour la couleur secondaire). Maintenez Maj enfoncée pour contraindre.",
+        "name": "Rectangle arrondi",
+        "statusText": {
+            "format": "Taille du rectangle englobant : {0}{1} × {2}{3}, aire : {4} {5}"
+        }
+    },
+    "roundedRectangularCalloutShape": {
+        "name": "Bulle rectangulaire arrondie"
+    },
+    "sampleAllLayers": {
+        "false": "Calque",
+        "true": "Image"
+    },
+    "sampledCircleBrush": {
+        "displayName": "Cercle"
+    },
+    "sampledSquareBrush": {
+        "displayName": "Carré"
+    },
+    "saveAs": {
+        "overwriteConfirmation": {
+            "text": {
+                "format": "{0} existe déjà.\r\nVoulez-vous le remplacer ?"
+            },
+            "title": "Confirmer Enregistrer sous"
+        }
+    },
+    "saveAsDialog": {
+        "title": "Enregistrer sous"
+    },
+    "saveConfigDialog": {
+        "defaultsButton": {
+            "text": "Valeurs par défaut"
+        },
+        "fileSizeText": {
+            "text": {
+                "computing": {
+                    "text": "(calcul en cours)",
+                    "format": "(calcul en cours : {0} %)"
+                },
+                "error": "(erreur)"
+            }
+        },
+        "finishing": {
+            "text": "Finalisation..."
+        },
+        "previewHeader": {
+            "text": {
+                "format": "Aperçu, taille du fichier : {0}"
+            }
+        },
+        "settingsHeader": {
+            "text": "Paramètres"
+        },
+        "text": "Configuration de l'enregistrement"
+    },
+    "savedWithOlderVersion": {
+        "format": "Cette image a été enregistrée avec une version plus ancienne de Paint.NET. Si vous l'enregistrez, elle ne pourra plus être lue par cette ancienne version.\r\n\r\nEnregistrée avec : Paint.NET {0}\r\nVersion actuelle : Paint.NET {1}"
+    },
+    "saveImage": {
+        "error": {
+            "directoryNotFoundException": "Le dossier est introuvable. Utilisez Fichier->Enregistrer sous... pour enregistrer à un autre emplacement.",
+            "exception": "Une erreur s'est produite lors de l'enregistrement du fichier.",
+            "fileNotFoundException": {
+                "controlledFolderAccess": "Le fichier n'a pas pu être enregistré. Cela est probablement dû au fait que le paramètre « Accès contrôlé aux dossiers » de Windows Defender est activé."
+            },
+            "iOException": "Une erreur d'E/S s'est produite lors de l'écriture dans le fichier.",
+            "outOfMemoryException": "La mémoire est insuffisante pour enregistrer l'image.",
+            "securityException": "Accès refusé. Utilisez Fichier->Enregistrer sous... pour enregistrer à un autre emplacement ou sous un autre nom.",
+            "unauthorizedAccessException": "Accès refusé. Utilisez Fichier->Enregistrer sous... pour enregistrer à un autre emplacement ou sous un autre nom."
+        }
+    },
+    "savePaletteDialog": {
+        "palettesLabel": {
+            "text": "Palettes déjà enregistrées :"
+        },
+        "text": "Enregistrer la palette actuelle",
+        "typeANameLabel": {
+            "text": "Saisissez un nom pour la palette :"
+        }
+    },
+    "saveProgressDialog": {
+        "description": "Enregistrement en cours...",
+        "descriptionWithPercent": {
+            "format": "Enregistrement en cours... {0} %"
+        },
+        "title": "Enregistrement"
+    },
+    "scaleFactor": {
+        "percentage": {
+            "format": "{0}%"
+        }
+    },
+    "selectAllAction": {
+        "name": "Tout sélectionner"
+    },
+    "selectionCombineMode": {
+        "exclude": "Soustraction",
+        "intersect": "Intersection",
+        "replace": "Remplacer",
+        "union": "Ajouter (union)",
+        "xor": "Inverser (« xor »)"
+    },
+    "selectionDrawMode": {
+        "fixedRatio": "Proportions fixes",
+        "fixedSize": "Taille fixe",
+        "normal": "Toute taille"
+    },
+    "selectionRenderingQuality": {
+        "aliased": "Qualité de sélection pixellisée",
+        "highQualityAntialiased": "Qualité de sélection avec anticrénelage"
+    },
+    "selectionTool": {
+        "moveSelection": "Déplacer la sélection",
+        "rotateSelection": "Faire pivoter la sélection",
+        "scaleSelection": "Redimensionner la sélection"
+    },
+    "sendFeedback": {
+        "email": {
+            "body": "<< Saisissez ici vos commentaires ou votre rapport de bogue (de préférence en anglais). >>",
+            "subject": {
+                "format": "Commentaires sur : {0} ({1})"
+            }
+        }
+    },
+    "sendFeedbackAction": {
+        "error": "Une erreur s'est produite lors de l'ouverture du lien. Aucun programme de messagerie n'est peut-être installé."
+    },
+    "sepiaEffect": {
+        "intensity": {
+            "displayName": "Intensité"
+        },
+        "name": "Sépia"
+    },
+    "settingsDialog": {
+        "canvas": {
+            "displayName": "Canevas",
+            "enableCustomBorderColor": {
+                "description": "Utiliser une couleur personnalisée pour la bordure du canevas"
+            },
+            "enableDropShadow": {
+                "description": "Dessiner une ombre autour du canevas"
+            }
+        },
+        "colorManagement": {
+            "displayName": "Gestion des couleurs",
+            "enableWindowsAdvancedColor": {
+                "description": "Couleur avancée de Windows",
+                "footnote": "Cette option active la sortie à profondeur de bits élevée et l'utilisation de la gamme de couleurs complète de l'écran. Windows gérera les couleurs de l'écran pour garantir leur exactitude. Un écran configuré pour la haute plage dynamique (HDR) ou la gamme de couleurs étendue (WCG) est requis ; cela peut se faire dans les paramètres d'affichage de Windows."
+            },
+            "openWindowsDisplaySettings": {
+                "buttonText": "⚙️ Ouvrir les paramètres d'affichage de Windows",
+                "footnote": "Pour activer le mode haute plage dynamique (HDR), recherchez le paramètre « Utiliser HDR ».\r\nPour activer le mode gamme de couleurs étendue (WCG), recherchez le paramètre « Gérer automatiquement les couleurs pour les applications » dans la section « Profil de couleur » ou « Affichage avancé »."
+            },
+            "status": {
+                "displayConfiguration": {
+                    "highDynamicRange": "ℹ️ L'écran est configuré en mode haute plage dynamique (HDR).",
+                    "standardDynamicRange": "ℹ️ L'écran est configuré en mode plage dynamique standard (SDR). La couleur avancée de Windows ne peut pas être activée.",
+                    "wideColorGamut": "ℹ️ L'écran est configuré en mode gamme de couleurs étendue (WCG)."
+                },
+                "outcome": {
+                    "fullGamut": "✔️ Paint.NET peut utiliser la gamme de couleurs complète de l'écran.",
+                    "srgb": "ℹ️ Paint.NET fonctionne en mode sRGB.",
+                    "srgbMaybeInaccurate": "ℹ️ Paint.NET fonctionne en mode sRGB. Les couleurs peuvent être inexactes si l'écran n'est pas également configuré en mode sRGB."
+                },
+                "swapchainFormat": {
+                    "format": "ℹ️ Le format de la chaîne d'échange est {0}."
+                },
+                "windowsAdvancedColor": {
+                    "enabled": "✔️ La couleur avancée de Windows est activée.",
+                    "notEnabled": "⚠️ La couleur avancée de Windows n'est pas activée.",
+                    "notEnabledBecauseNoHardwareAcceleration": "⚠️ La couleur avancée de Windows ne peut pas être activée car l'accélération matérielle n'est pas activée."
+                },
+                "windowsIsManagingDisplay": "✔️ Windows gère les couleurs de l'écran."
+            },
+            "statusHeading": {
+                "displayName": "État"
+            }
+        },
+        "diagnostics": {
+            "displayName": "Diagnostics"
+        },
+        "effects": {
+            "defaultQualityLevel": {
+                "description": "Certains effets disposent d'un paramètre de qualité. Les valeurs faibles s'affichent plus rapidement, mais les valeurs élevées donnent un rendu bien meilleur. Régler cette option au maximum n'est recommandé qu'avec un processeur à six cœurs ou plus. Certains effets issus de modules externes peuvent ne pas respecter ce paramètre.",
+                "header": "Niveau de qualité par défaut"
+            },
+            "displayName": "Effets"
+        },
+        "graphics": {
+            "displayName": "Graphismes",
+            "enableHardwareAccelerationForUI": {
+                "description": "Utiliser l'accélération matérielle pour l'interface et le canevas",
+                "footnote": "La désactivation de cette option réduira les performances, mais peut résoudre des problèmes d'affichage ou de stabilité causés par d'anciens pilotes. Avant de la désactiver, assurez-vous que les derniers pilotes GPU sont installés.",
+                "status": {
+                    "enabled": "✔️ L'accélération matérielle a été activée avec succès.",
+                    "notAvailable": "⚠️ L'accélération matérielle n'est pas disponible.",
+                    "notEnabled": "⚠️ L'accélération matérielle n'est pas activée.",
+                    "notSupported": "⚠️ L'accélération matérielle n'est pas prise en charge. Un GPU prenant entièrement en charge DirectX 11 est requis."
+                }
+            },
+            "renderingGpuChoice": {
+                "description": "Cette option sélectionne le GPU utilisé pour les outils, les réglages et les effets. Choisir le processeur (CPU) pour le rendu réduira considérablement les performances et n'est pas recommandé, sauf à des fins de dépannage.",
+                "displayName": "Périphérique de rendu"
+            }
+        },
+        "penAndTablet": {
+            "displayName": "Stylet et tablette",
+            "enablePointerInput": {
+                "description": "Windows Ink",
+                "footnote": "Cette option active la sensibilité à la pression et l'échantillonnage à haute fréquence pour les stylets et les tablettes graphiques. Sa désactivation peut résoudre des problèmes de compatibilité."
+            },
+            "noDevicesDetected": {
+                "text": "⚠️ Aucun stylet ni aucune tablette graphique n'a été détecté."
+            },
+            "openWindowsPenAndInkSettings": {
+                "buttonText": "⚙️ Ouvrir les paramètres du stylet et de Windows Ink"
+            }
+        },
+        "plugins": {
+            "assemblyDetailText": {
+                "name": {
+                    "format": "{0}, version {1}"
+                }
+            },
+            "displayName": "Erreurs de modules externes",
+            "introText": {
+                "haveErrors": "Des erreurs se sont produites lors du chargement des modules externes :",
+                "noErrors": "Aucune erreur n'a été rencontrée lors du chargement des modules externes.",
+                "stillLoading": "Chargement des modules externes en cours..."
+            },
+            "supportInfo": {
+                "author": {
+                    "format": "Auteur : {0}"
+                },
+                "copyright": {
+                    "format": "Copyright : {0}"
+                },
+                "displayName": {
+                    "format": "Nom : {0}"
+                },
+                "type": {
+                    "format": "Type : {0}"
+                },
+                "version": {
+                    "format": "Version : {0}"
+                },
+                "website": {
+                    "format": "Site web : {0}"
+                }
+            }
+        },
+        "text": "Paramètres",
+        "tools": {
+            "defaultToolLabel": {
+                "text": "Outil par défaut :"
+            },
+            "displayName": "Outils",
+            "introText": {
+                "text": "Vous pouvez choisir l'outil actif au démarrage de Paint.NET ainsi que les valeurs par défaut des éléments de la barre d'outils."
+            },
+            "loadFromToolBarButton": {
+                "text": "Charger depuis la barre d'outils"
+            },
+            "resetButton": {
+                "text": "Réinitialiser"
+            },
+            "toolConfigRow": {
+                "antialiasingBlendModeGammaModeInputPathSmoothingSelectionRenderingQuality": {
+                    "headerLabel": {
+                        "text": "Options"
+                    }
+                },
+                "brushFillBrushHardnessBrushPressureBrushSizeBrushSpacingBrushType": {
+                    "headerLabel": {
+                        "text": "Pinceau et remplissage"
+                    }
+                },
+                "colorPickerBehavior": {
+                    "headerLabel": {
+                        "text": "Sélecteur de couleur"
+                    }
+                },
+                "floodModeRecolorToolSamplingModeTolerance": {
+                    "headerLabel": {
+                        "text": "Baguette magique, pot de peinture et recoloration"
+                    }
+                },
+                "gradient": {
+                    "headerLabel": {
+                        "text": "Dégradé"
+                    }
+                },
+                "lineCurveShapeTypePenDashStylePenEndCapPenStartCapRadiusShapeDrawTypeShapeType": {
+                    "headerLabel": {
+                        "text": "Forme et style"
+                    }
+                },
+                "pixelSampleModeSampleImageOrLayer": {
+                    "headerLabel": {
+                        "text": "Échantillonnage"
+                    }
+                },
+                "resampling": {
+                    "headerLabel": {
+                        "text": "Déplacer les pixels sélectionnés"
+                    }
+                },
+                "selectionCombineModeSelectionDrawMode": {
+                    "headerLabel": {
+                        "text": "Sélection"
+                    }
+                },
+                "text": {
+                    "headerLabel": {
+                        "text": "Texte"
+                    }
+                }
+            }
+        },
+        "uI": {
+            "aeroColorScheme": {
+                "description": {
+                    "classicDisabled": "Un modèle de couleurs ne peut pas être défini lorsque Windows est configuré avec un thème classique ou à contraste élevé. Vous pouvez modifier cela dans le Panneau de configuration de personnalisation."
+                },
+                "displayName": "Modèle de couleurs :",
+                "value": {
+                    "blue": "Bleu",
+                    "dark": "Sombre",
+                    "default": "Par défaut",
+                    "light": "Clair"
+                }
+            },
+            "autoScrollWhileDrawing": {
+                "description": "Défilement automatique lors du dessin au bord de la fenêtre"
+            },
+            "checkerboardBrightness": {
+                "displayName": "Luminosité du damier de transparence"
+            },
+            "defaultTextAntialiasMode": {
+                "header": "Texte",
+                "value": {
+                    "aliased": "Crénelé",
+                    "clearType": "ClearType",
+                    "default": "Anticrénelage par défaut",
+                    "grayscale": "Niveaux de gris"
+                }
+            },
+            "defaultTextRenderingMode": {
+                "value": {
+                    "aliased": "Crénelé",
+                    "clearTypeGdiClassic": "GDI classique",
+                    "clearTypeGdiNatural": "GDI naturel",
+                    "clearTypeNatural": "Naturel",
+                    "clearTypeNaturalSymmetric": "Naturel symétrique",
+                    "default": "Rendu par défaut",
+                    "outline": "Contour"
+                }
+            },
+            "displayName": "Interface utilisateur",
+            "enableAnimations": {
+                "description": "Animations"
+            },
+            "enableAntialiasedSelectionOutline": {
+                "description": "Contour de sélection avec anticrénelage",
+                "footnote": "La désactivation de cette option peut améliorer sensiblement les performances sur les systèmes d'entrée de gamme."
+            },
+            "enableAutoSelectNearestVisibleLayerAfterHidingLayer": {
+                "description": "Sélectionner automatiquement le calque visible le plus proche après avoir masqué un calque"
+            },
+            "language": {
+                "description": "Le changement de la langue de l'interface nécessite le redémarrage de Paint.NET.",
+                "displayName": "Langue :"
+            },
+            "overscroll": {
+                "description": "Défilement au-delà du bord de l'image (surdéfilement)"
+            },
+            "showTaskbarPreviews": {
+                "description": "Afficher les aperçus des images dans la barre des tâches de Windows"
+            },
+            "translucentWindows": {
+                "description": "Fenêtres translucides",
+                "footnote": "Lorsqu'une fenêtre flottante se trouve au-dessus du canevas, elle devient partiellement transparente."
+            }
+        },
+        "updates": {
+            "autoCheck": {
+                "description": "Rechercher automatiquement les mises à jour au démarrage de Paint.NET"
+            },
+            "autoCheckForPrelease": {
+                "description": "Rechercher également les versions préliminaires (bêta) de Paint.NET"
+            },
+            "checkNow": {
+                "buttonText": "Vérifier maintenant"
+            },
+            "displayName": "Mises à jour"
+        }
+    },
+    "setup": {
+        "appRegistration": {
+            "friendlyTypeName": "Image Paint.NET"
+        },
+        "defaultPrograms": {
+            "applicationDescription": "Paint.NET vous permet de créer et de retoucher des images et des photographies à l'aide d'un large éventail d'outils, de réglages et d'effets.",
+            "applicationName": "Paint.NET"
+        },
+        "desktopShortcut": {
+            "description": "Créer, retoucher, numériser et imprimer des images et des photographies.",
+            "linkName": "Paint.NET"
+        }
+    },
+    "setupWizard": {
+        "backButton": {
+            "text": "< Précédent"
+        },
+        "cancelButton": {
+            "text": "Annuler"
+        },
+        "cancelDialog": {
+            "message": "L'installation n'est pas terminée. Voulez-vous vraiment quitter ?"
+        },
+        "createMsiDeprecated": {
+            "helpText": {
+                "format": "La commande /createMsi a été supprimée. Vous pouvez télécharger les fichiers MSI à l'adresse {0}"
+            }
+        },
+        "error": {
+            "adminRequired": "Les privilèges d'administrateur sont requis pour installer Paint.NET."
+        },
+        "helpText": "Aide du programme d'installation de Paint.NET\r\n\r\nOptions de ligne de commande :\r\n\r\n/skipConfig  -  Ignore la configuration des options et du dossier d'installation. Utilise les propriétés MSI dans l'ordre de priorité suivant : 1. fournies en ligne de commande, 2. lues depuis HKLM\\Software\\Paint.NET, 3. valeurs par défaut. REMARQUE : l'utilisation de cette option implique l'acceptation du contrat de licence.\r\n/auto  -  Installation automatique. Implique /skipConfig. N'affiche pas la dernière page de l'assistant détaillant le résultat de l'installation.\r\nPROPRIÉTÉ=VALEUR  -  Définit une propriété MSI. Consultez le fichier d'aide après l'installation pour plus d'informations.\r\n\r\nLe code de retour est 0 en cas de réussite, ou différent de zéro en cas d'échec.",
+        "installDirPage": {
+            "badDirError": {
+                "message": "Le dossier spécifié n'a pas pu être créé. Vous devez choisir un autre dossier d'installation."
+            },
+            "browseButton": {
+                "text": "Parcourir..."
+            },
+            "browseForFolder": {
+                "description": "Choisissez un dossier d'installation :"
+            },
+            "defaultTargetSubDir": "Paint.NET",
+            "folderLabel": {
+                "text": "Dossier :"
+            },
+            "introText": {
+                "text": {
+                    "format": "{0} sera installé dans le dossier suivant.\r\n\r\nPour l'installer dans ce dossier, cliquez sur « Suivant ». Pour l'installer dans un autre dossier, saisissez-le ci-dessous ou cliquez sur « Parcourir »."
+                }
+            }
+        },
+        "installingPage": {
+            "infoText": {
+                "text": {
+                    "closeSRPoint": "Finalisation de l'installation...",
+                    "failure": {
+                        "format": "Une erreur s'est produite lors de l'installation de {0}."
+                    },
+                    "initializing": "Initialisation...",
+                    "installing": {
+                        "format": "{0} est en cours d'installation..."
+                    },
+                    "openSRPoint": "Préparation de l'installation...",
+                    "optimizing": "Optimisation des performances de Paint.NET pour votre système. Cela peut prendre une minute.",
+                    "success": {
+                        "format": "{0} a été installé avec succès. Cliquez sur « Terminer » pour fermer cet assistant d'installation.",
+                        "rebootRequired": {
+                            "format": "{0} a été installé avec succès. Cliquez sur « Terminer » pour fermer cet assistant d'installation."
+                        }
+                    },
+                    "uninstalling": "Suppression de la version précédente..."
+                }
+            },
+            "pdnDonateBannerImage": {
+                "text": "Merci d'utiliser Paint.NET. Vous pouvez témoigner votre reconnaissance et soutenir les développements futurs en faisant un don !"
+            },
+            "pdnWindows10StoreBannerImage": {
+                "text": "Vous pouvez également soutenir Paint.NET en l'achetant sur le Microsoft Store. Les mises à jour sont entièrement automatiques : plus aucune invite de mise à niveau, jamais !"
+            },
+            "startPdnOnExitCB": {
+                "text": "Démarrer Paint.NET"
+            }
+        },
+        "introPage": {
+            "customDescription": {
+                "text": "Permet de modifier le dossier d'installation ainsi que les options liées aux associations de types de fichiers et à la recherche de mises à jour."
+            },
+            "customRB": {
+                "text": "Personnalisée"
+            },
+            "introText": {
+                "text": {
+                    "format": "Ce programme d'installation vous aidera à installer {0}.\r\n\r\nChoisissez la méthode d'installation de votre choix, puis cliquez sur Suivant."
+                }
+            },
+            "quickDescription": {
+                "text": "Il s'agit du choix recommandé pour la plupart des utilisateurs. L'installation utilise les options par défaut, ou celles qui ont été spécifiées lors d'une installation précédente."
+            },
+            "quickRB": {
+                "text": "Express"
+            }
+        },
+        "licensePage": {
+            "agreeButton": {
+                "text": "J'accepte"
+            },
+            "dontAgreeButton": {
+                "text": "Je n'accepte pas"
+            },
+            "introText": {
+                "text": "Veuillez prendre un moment pour lire le contrat de licence."
+            }
+        },
+        "mustCloseAppFirst": {
+            "text": "Veuillez vous assurer que Paint.NET est fermé, puis cliquez sur Réessayer."
+        },
+        "nextButton": {
+            "text": {
+                "text": "Suivant >",
+                "finished": "Terminer"
+            }
+        },
+        "optionsPage": {
+            "checkForBetasCheckBox": {
+                "text": "Rechercher également les versions préliminaires (bêta)"
+            },
+            "checkForUpdatesCheckBox": {
+                "text": "Rechercher automatiquement les mises à jour"
+            },
+            "desktopShortcutCheckBox": {
+                "text": "Créer un raccourci sur le Bureau"
+            },
+            "updatesText": {
+                "text": "Paint.NET peut rechercher périodiquement la disponibilité d'une nouvelle version et vous en informer. Aucune information n'est transmise depuis votre ordinateur pendant cette opération. Remarque : vous ne serez informé des nouvelles versions que lorsque Paint.NET est en cours d'exécution."
+            }
+        },
+        "readyToInstallPage": {
+            "introText": {
+                "text": {
+                    "format": "Le programme d'installation est prêt à installer {0} sur votre ordinateur.\r\n\r\nCliquez sur « Suivant » pour démarrer l'installation."
+                }
+            }
+        },
+        "restartError": "Une erreur s'est produite lors de la tentative de redémarrage de l'ordinateur.",
+        "restartTaskDialog": {
+            "doNotRestartTB": {
+                "actionText": "Ne pas redémarrer",
+                "explanationText": "Paint.NET ne fonctionnera pas correctement tant que vous n'aurez pas redémarré votre ordinateur."
+            },
+            "introText": "L'ordinateur doit être redémarré pour terminer l'installation.",
+            "launchAtRestartCB": {
+                "text": "Démarrer Paint.NET après le redémarrage"
+            },
+            "restartTB": {
+                "actionText": "Redémarrer maintenant (recommandé)",
+                "explanationText": "L'installation sera terminée après le redémarrage du système."
+            }
+        },
+        "x86Msi": {
+            "launchCondition": {
+                "notAllowedOn64bitOS": "Le MSI 32 bits ne peut pas être installé sur un système d'exploitation 64 bits."
+            }
+        }
+    },
+    "shapeCategory": {
+        "arrows": "Flèches",
+        "basic": "De base",
+        "callouts": "Bulles",
+        "custom": "Personnalisées",
+        "lines": "Lignes",
+        "polygonsAndStars": "Polygones et étoiles",
+        "symbols": "Symboles"
+    },
+    "shapeDrawType": {
+        "both": "Dessiner une forme remplie avec contour",
+        "interior": "Dessiner une forme remplie",
+        "outline": "Dessiner le contour de la forme"
+    },
+    "shapesTool": {
+        "beginDrawing": {
+            "historyMementoName": {
+                "format": "Dessiner {0}"
+            }
+        },
+        "changed": {
+            "curveType": {
+                "historyMementoName": "Modifier le type de courbe"
+            },
+            "generic": {
+                "historyMementoName": {
+                    "format": "Modifier {0}"
+                }
+            },
+            "rotationAnchorOffset": {
+                "historyMementoName": "Déplacer l'ancrage de rotation"
+            },
+            "shapeDrawType": {
+                "historyMementoName": "Modifier le mode de tracé"
+            },
+            "shapeType": {
+                "historyMementoName": {
+                    "format": "Changer en {0}"
+                }
+            },
+            "transform": {
+                "historyMementoName": {
+                    "format": "Ajuster {0}"
+                }
+            }
+        },
+        "commitChanges": {
+            "historyMementoName": {
+                "format": "Terminer {0}"
+            }
+        },
+        "endDrawing": {
+            "historyMementoName": {
+                "format": "Forme : {0}"
+            }
+        },
+        "helpText": {
+            "text": "Cliquez et faites glisser pour dessiner une forme. Maintenez Maj enfoncée pour contraindre. Maintenez Alt enfoncée pour dessiner à partir du centre.",
+            "adjustable": {
+                "format": "Taille : {0}{1} × {2}{3}, Diagonale : {4} {5}, Angle : {6}°. Appuyez sur Entrée pour terminer.",
+                "noAngle": {
+                    "format": "Taille : {0}{1} × {2}{3}, Diagonale : {4} {5}. Appuyez sur Entrée pour terminer."
+                }
+            },
+            "whileAdjusting": {
+                "format": "Taille : {0}{1} × {2}{3}, Diagonale : {4} {5}, Angle : {6}°",
+                "noAngle": {
+                    "format": "Taille : {0}{1} × {2}{3}, Diagonale : {4} {5}"
+                }
+            }
+        },
+        "name": "Formes"
+    },
+    "sharpenEffect": {
+        "configDialog": {
+            "sliderLabel": "Quantité",
+            "threshold": {
+                "displayName": "Seuil"
+            }
+        },
+        "name": "Netteté"
+    },
+    "sketchBlurEffect": {
+        "name": "Flou croquis",
+        "percentile": {
+            "displayName": "Centile"
+        },
+        "radius": {
+            "displayName": "Rayon"
+        },
+        "smoothness": {
+            "displayName": "Lissage"
+        }
+    },
+    "softenPortraitEffect": {
+        "configDialog": {
+            "lightingLabel": "Éclairage",
+            "softnessLabel": "Douceur",
+            "warmthLabel": "Chaleur"
+        },
+        "name": "Adoucir le portrait"
+    },
+    "spotHealingBrushTool": {
+        "helpText": "Peignez sur une imperfection pour la corriger.",
+        "name": "Pinceau correcteur localisé"
+    },
+    "squareBlurEffect": {
+        "name": "Flou carré"
+    },
+    "star3PointShape": {
+        "name": "Étoile à trois branches"
+    },
+    "star4PointShape": {
+        "name": "Étoile à quatre branches"
+    },
+    "star5PointShape": {
+        "name": "Étoile à cinq branches"
+    },
+    "star6PointShape": {
+        "name": "Étoile à six branches"
+    },
+    "statusBar": {
+        "context": {
+            "help": {
+                "text": {
+                    "format": "{0}: {1}"
+                }
+            },
+            "selectedArea": {
+                "text": {
+                    "format": "Coin supérieur gauche de la sélection : {0}{1}, {2}{3}. Taille du rectangle englobant : {4}{5} × {6}{7}. Aire : {8} {9} carrés",
+                    "withAngle": {
+                        "format": "Coin supérieur gauche de la sélection : {0}{1}, {2}{3}. Taille du rectangle englobant : {4}{5} × {6}{7}. Aire : {8} {9} carrés. Angle : {10}°"
+                    }
+                }
+            }
+        },
+        "cursorInfo": {
+            "format": {
+                "2": "{0}, {1}"
+            }
+        },
+        "progress": {
+            "percentage": {
+                "format": "{0}%"
+            }
+        },
+        "size": {
+            "format": {
+                "2": "{0} × {1}"
+            }
+        }
+    },
+    "straightenEffect": {
+        "angle": {
+            "displayName": "Angle"
+        },
+        "name": "Redressement",
+        "sampling": {
+            "displayName": "Échantillonnage :"
+        }
+    },
+    "straightenScaleMode": {
+        "anisotropic": "Anisotrope",
+        "cubic": "Bicubique",
+        "linear": "Bilinéaire",
+        "multisampleLinear": "Bilinéaire multi-échantillon",
+        "nearestNeighbor": "Plus proche voisin"
+    },
+    "surfaceBlurEffect": {
+        "configDialog": {
+            "radiusLabel": "Rayon",
+            "thresholdLabel": "Seuil"
+        },
+        "name": "Flou de surface"
+    },
+    "swapLayerFunction": {
+        "name": "Permuter les calques"
+    },
+    "systemLayer": {
+        "userDataDirName": "Fichiers utilisateur Paint.NET"
+    },
+    "taskButton": {
+        "cancel": {
+            "actionText": "Annuler",
+            "explanationText": ""
+        }
+    },
+    "taskProgressDialog": {
+        "canceling": {
+            "text": "Annulation..."
+        },
+        "initializing": {
+            "text": "Initialisation..."
+        },
+        "percentText": {
+            "text": {
+                "format": "{0}%"
+            }
+        }
+    },
+    "temperatureAndTintEffect": {
+        "name": "Température / Teinte",
+        "temperature": {
+            "displayName": "Température"
+        },
+        "tint": {
+            "displayName": "Teinte"
+        }
+    },
+    "textAlignment": {
+        "center": "Centré",
+        "left": "Aligné à gauche",
+        "right": "Aligné à droite"
+    },
+    "textConfigWidget": {
+        "error": {
+            "invalidNumber": "Nombre non valide",
+            "tooLarge": {
+                "format": "La taille est supérieure à {0}"
+            },
+            "tooSmall": {
+                "format": "La taille est inférieure à {0}"
+            }
+        },
+        "fontLabel": {
+            "text": "Police :"
+        },
+        "loadingFontsList": {
+            "text": "Chargement de la liste des polices..."
+        }
+    },
+    "textTool": {
+        "helpText": "Clic gauche pour placer le curseur de texte, puis saisissez le texte. Le texte est dessiné avec la couleur principale.",
+        "name": "Texte",
+        "statusText": {
+            "startTyping": "Faites glisser la poignée pour déplacer le texte. Maintenez Ctrl enfoncée pour masquer la poignée et le curseur.",
+            "textInfo": {
+                "format": "Point d'ancrage : {0}{1}, {2}{3}"
+            }
+        }
+    },
+    "textToolRenderingMode": {
+        "classic": "Net (classique)",
+        "sharp": "Net (moderne)",
+        "smooth": "Lissé"
+    },
+    "tgaFileType": {
+        "configUI": {
+            "bitDepth": {
+                "autoDetect": {
+                    "displayName": "Détection automatique"
+                },
+                "bpp24": {
+                    "displayName": "24 bits"
+                },
+                "bpp32": {
+                    "displayName": "32 bits"
+                },
+                "displayName": "Profondeur de bits"
+            },
+            "convertToSrgb": {
+                "description": "Convertir en sRGB"
+            },
+            "rleCompress": {
+                "description": "Compresser (RLE)"
+            }
+        }
+    },
+    "tiffFileType": {
+        "configUI": {
+            "bitDepth": {
+                "autoDetect": {
+                    "displayName": "Détection automatique"
+                },
+                "bpp1": {
+                    "displayName": "1 bit"
+                },
+                "bpp24": {
+                    "displayName": "24 bits"
+                },
+                "bpp32": {
+                    "displayName": "32 bits"
+                },
+                "bpp4": {
+                    "displayName": "4 bits"
+                },
+                "bpp8": {
+                    "displayName": "8 bits"
+                },
+                "displayName": "Profondeur de bits"
+            },
+            "ditherLevel": {
+                "displayName": "Niveau de tramage"
+            },
+            "quantizationAlgorithm": {
+                "displayName": "Algorithme de quantification"
+            }
+        }
+    },
+    "tileEffect": {
+        "intensity": {
+            "text": "Courbure"
+        },
+        "name": "Réflexion en carreaux",
+        "quality": {
+            "text": "Qualité"
+        },
+        "rotation": {
+            "text": "Angle"
+        },
+        "squareSize": {
+            "text": "Taille des carreaux"
+        }
+    },
+    "toleranceAlphaMode": {
+        "premultiplied": "Prémultiplié",
+        "straight": "Direct"
+    },
+    "toleranceConfig": {
+        "toleranceLabel": {
+            "text": "Tolérance :"
+        }
+    },
+    "toleranceSliderControl": {
+        "percentage": {
+            "format": "{0}%"
+        },
+        "tolerance": "Tolérance"
+    },
+    "toolConfigStrip": {
+        "blendModeSplitButton": {
+            "toolTipText": "Mode de fusion"
+        },
+        "brush": {
+            "enablePressureSensitivity": {
+                "false": "Désactiver la sensibilité à la pression",
+                "toolTipText": "Sensibilité à la pression",
+                "true": "Activer la sensibilité à la pression"
+            }
+        },
+        "brushSizeDecButton": {
+            "toolTipText": "Réduire la taille du pinceau\r\nRaccourci clavier : [ (maintenez Ctrl enfoncée pour réduire de 5)"
+        },
+        "brushSizeIncButton": {
+            "toolTipText": "Augmenter la taille du pinceau\r\nRaccourci clavier : ] (maintenez Ctrl enfoncée pour augmenter de 5)"
+        },
+        "colorPickerBehaviorLabel": {
+            "text": "Après le clic :"
+        },
+        "colorPickerSizeLabel": {
+            "text": "Échantillonnage :"
+        },
+        "commitButton": {
+            "text": "Terminer",
+            "toolTipText": "Terminer\r\nValide les modifications de l'outil.\r\nRaccourci clavier : Entrée"
+        },
+        "floodModeLabel": {
+            "text": "Mode de remplissage :"
+        },
+        "fontFamilyComboBox": {
+            "fontSampleText": "Portez ce vieux whisky au juge blond qui fume"
+        },
+        "fontRenderingModeSplitButton": {
+            "toolTipText": "Mode de rendu du texte"
+        },
+        "fontSizeDecButton": {
+            "toolTipText": "Réduire la taille de la police\r\nMaintenez Ctrl enfoncée pour réduire de 5"
+        },
+        "fontSizeIncButton": {
+            "toolTipText": "Augmenter la taille de la police\r\nMaintenez Ctrl enfoncée pour augmenter de 5"
+        },
+        "fontSizeMetricSplitButton": {
+            "toolTipText": "Unité de taille de police"
+        },
+        "fontStyleButtonGroup": {
+            "bold": {
+                "text": "G"
+            },
+            "italic": {
+                "text": "I"
+            },
+            "strikeout": {
+                "text": "abc"
+            },
+            "underline": {
+                "text": "S"
+            }
+        },
+        "gammaModeSplitButton": {
+            "toolTipText": "Mode gamma"
+        },
+        "hardnessSlider": {
+            "decrementButton": {
+                "toolTipText": "Réduire la dureté de 1 %\r\nMaintenez Ctrl enfoncée pour réduire de 5 %"
+            },
+            "incrementButton": {
+                "toolTipText": "Augmenter la dureté de 1 %\r\nMaintenez Ctrl enfoncée pour augmenter de 5 %"
+            }
+        },
+        "inputPathSmoothingSplitButton": {
+            "toolTipText": "Lissage du tracé"
+        },
+        "penDashStyleSplitButton": {
+            "toolTipText": "Changer le type de tirets du style de ligne\r\nRaccourci clavier : ."
+        },
+        "penEndCapSplitButton": {
+            "toolTipText": "Changer l'extrémité de fin du style de ligne\r\nRaccourci clavier : /"
+        },
+        "penHardnessLabel": {
+            "text": "Dureté :"
+        },
+        "penSpacingLabel": {
+            "text": "Espacement :"
+        },
+        "penStartCapSplitButton": {
+            "toolTipText": "Changer l'extrémité de début du style de ligne\r\nRaccourci clavier : ,"
+        },
+        "penStyleLabel": {
+            "text": "Style :"
+        },
+        "radiusDecButton": {
+            "toolTipText": "Réduire la taille des coins\r\nMaintenez Ctrl enfoncée pour réduire de 5"
+        },
+        "radiusIncButton": {
+            "toolTipText": "Augmenter la taille des coins\r\nMaintenez Ctrl enfoncée pour augmenter de 5"
+        },
+        "radiusLabel": {
+            "text": "Taille des coins :"
+        },
+        "resamplingLabel": {
+            "text": "Échantillonnage :"
+        },
+        "selectionCombineMode": {
+            "exclude": "Soustraction\r\nMaintenez Alt enfoncée en dessinant avec le bouton gauche de la souris",
+            "intersect": "Intersection\r\nMaintenez Alt enfoncée en dessinant avec le bouton droit de la souris",
+            "replace": "Remplacer",
+            "union": "Ajouter (union)\r\nMaintenez Ctrl enfoncée en dessinant avec le bouton gauche de la souris",
+            "xor": "Inverser (« xor »)\r\nMaintenez Ctrl enfoncée en dessinant avec le bouton droit de la souris"
+        },
+        "selectionCombineModeLabel": {
+            "text": "Mode de sélection :"
+        },
+        "selectionDrawModeHeightLabel": {
+            "text": "Hauteur :"
+        },
+        "selectionDrawModeLabel": {
+            "text": "Mode de tracé :"
+        },
+        "selectionDrawModeWidthLabel": {
+            "text": "Largeur :"
+        },
+        "selectionRenderingQualitySplitButton": {
+            "toolTipText": "Qualité de la sélection"
+        },
+        "shapeDrawTypeButton": {
+            "toolTipText": "Mode de tracé / remplissage de la forme"
+        },
+        "spacingSlider": {
+            "decrementButton": {
+                "toolTipText": "Réduire l'espacement de 1 %\r\nMaintenez Ctrl enfoncée pour réduire de 5 %"
+            },
+            "incrementButton": {
+                "toolTipText": "Augmenter l'espacement de 1 %\r\nMaintenez Ctrl enfoncée pour augmenter de 5 %"
+            }
+        },
+        "toleranceAlphaModeSplitButton": {
+            "toolTipText": "Mode alpha de la tolérance\r\nConfigure la manière dont le canal alpha intervient dans la comparaison des pixels voisins.\r\nPrémultiplié (par défaut) : les pixels transparents sont considérés comme égaux même si les valeurs de leurs canaux de couleur diffèrent.\r\nDirect (classique) : les pixels transparents ne sont considérés comme égaux que si les valeurs de leurs canaux de couleur sont également égales."
+        },
+        "toleranceSlider": {
+            "decrementButton": {
+                "toolTipText": "Réduire la tolérance de 1 %\r\nMaintenez Ctrl enfoncée pour réduire de 5 %"
+            },
+            "incrementButton": {
+                "toolTipText": "Augmenter la tolérance de 1 %\r\nMaintenez Ctrl enfoncée pour augmenter de 5 %"
+            }
+        }
+    },
+    "toolConfigUI": {
+        "brushTypeDropDownButton": {
+            "toolTipText": "Type de pinceau\r\nCliquez pour ouvrir la liste"
+        },
+        "shapeTypeDropDownButton": {
+            "toolTipText": "Type de forme\r\nCliquez pour ouvrir la liste\r\nRaccourcis clavier : A (forme suivante), Maj+A (forme précédente)"
+        }
+    },
+    "toolGammaMode": {
+        "companded": "Ignorer le gamma\r\nLe rendu ignorera le gamma. La luminance ne sera pas correctement préservée.",
+        "linear": "Gamma corrigé\r\nLe rendu tiendra compte du gamma. La luminance sera préservée."
+    },
+    "toolsControl": {
+        "toolToolTip": {
+            "format": "{0}\r\nRaccourci clavier : {1}"
+        }
+    },
+    "toolStripChooser": {
+        "chooseToolButton": {
+            "text": "Outil :"
+        }
+    },
+    "transactedTool": {
+        "changed": {
+            "antialiasing": {
+                "historyMementoName": "Basculer l'anticrénelage"
+            },
+            "blendMode": {
+                "historyMementoName": "Modifier le mode de fusion"
+            },
+            "brush": {
+                "width": {
+                    "historyMementoName": "Modifier la taille du pinceau"
+                }
+            },
+            "brushFillTypeHatchStyle": {
+                "historyMementoName": "Modifier le remplissage"
+            },
+            "floodMode": {
+                "historyMementoName": "Modifier le mode de remplissage"
+            },
+            "gammaMode": {
+                "historyMementoName": "Modifier le mode gamma"
+            },
+            "moveToolInterpolationMode": {
+                "historyMementoName": "Modifier l'échantillonnage"
+            },
+            "pen": {
+                "dashStyle": {
+                    "historyMementoName": "Modifier le style de tirets"
+                },
+                "endCap": {
+                    "historyMementoName": "Modifier l'extrémité de fin"
+                },
+                "startCap": {
+                    "historyMementoName": "Modifier l'extrémité de début"
+                }
+            },
+            "primaryColorOrSecondaryColor": {
+                "historyMementoName": "Modifier la couleur"
+            },
+            "radius": {
+                "historyMementoName": "Modifier la taille des coins"
+            },
+            "sampleAllLayers": {
+                "historyMementoName": "Modifier l'échantillonnage"
+            },
+            "selectionCombineMode": {
+                "historyMementoName": "Modifier le mode de sélection"
+            },
+            "selectionRenderingQuality": {
+                "historyMementoName": "Modifier la qualité de la sélection"
+            },
+            "tolerance": {
+                "historyMementoName": "Modifier la tolérance"
+            },
+            "toleranceAlphaMode": {
+                "historyMementoName": "Modifier le mode alpha de la tolérance"
+            }
+        }
+    },
+    "trapezoidShape": {
+        "name": "Trapèze"
+    },
+    "turbulenceEffect": {
+        "blendMode": {
+            "text": "Mode de fusion :"
+        },
+        "name": "Turbulence",
+        "noise": {
+            "fractalSum": {
+                "text": "Somme fractale"
+            },
+            "text": "Bruit :",
+            "turbulence": {
+                "text": "Turbulence"
+            }
+        },
+        "octaves": {
+            "text": "Octaves"
+        },
+        "period": {
+            "text": "Période"
+        },
+        "seed": {
+            "button": {
+                "text": "Aléatoire"
+            }
+        },
+        "size": {
+            "text": "Taille"
+        }
+    },
+    "twistEffect": {
+        "antialias": {
+            "text": "Qualité"
+        },
+        "name": "Torsion",
+        "offset": {
+            "text": "Centre"
+        },
+        "twistAmount": {
+            "text": "Quantité / Direction"
+        },
+        "twistSize": {
+            "text": "Taille"
+        }
+    },
+    "twoAmountsConfigDialog": {
+        "reset": {
+            "text": "Réinitialiser"
+        }
+    },
+    "unfocusEffect": {
+        "configDialog": {
+            "amountLabel": "Rayon"
+        },
+        "name": "Défocalisation"
+    },
+    "unsavedChangesDialog": {
+        "cancelButton": {
+            "actionText": "Annuler",
+            "explanationText": "Revenir à Paint.NET"
+        },
+        "documentListHeader": {
+            "text": "Images"
+        },
+        "dontSaveButton": {
+            "actionText": "Ne pas enregistrer",
+            "explanationText": "Abandonner toutes les modifications non enregistrées, puis quitter."
+        },
+        "infoLabel": {
+            "text": "Les images ouvertes suivantes contiennent des modifications non enregistrées. Vous pouvez cliquer sur une miniature pour afficher l'image dans la fenêtre principale."
+        },
+        "saveButton": {
+            "actionText": "Enregistrer",
+            "explanationText": "Enregistrer les images de la liste ci-dessus, puis quitter."
+        },
+        "text": "Modifications non enregistrées"
+    },
+    "untitled": {
+        "friendlyName": "Sans titre"
+    },
+    "updatePromptTaskDialog": {
+        "auxButtonText": "Plus d'informations",
+        "cancelTB": {
+            "actionText": "Ne pas installer (déconseillé)",
+            "descriptionText": "N'installe pas la mise à jour maintenant. Paint.NET vous le proposera à nouveau dans quelques jours."
+        },
+        "installNowTB": {
+            "actionText": "Installer maintenant",
+            "descriptionText": "La mise à jour sera téléchargée et installée immédiatement. Vous ne pourrez pas utiliser Paint.NET tant que l'opération ne sera pas terminée."
+        },
+        "installOnExitTB": {
+            "actionText": "Installer à la fermeture",
+            "descriptionText": "La mise à jour sera téléchargée en arrière-plan, puis installée lorsque vous quitterez Paint.NET."
+        },
+        "introText": "Une mise à jour de Paint.NET est disponible. Il est fortement recommandé de l'installer dès que possible.",
+        "title": "Mises à jour de Paint.NET"
+    },
+    "updates": {
+        "checkingState": {
+            "genericError": "Une erreur s'est produite lors de la recherche de mises à jour."
+        },
+        "downloadingState": {
+            "genericError": "Une erreur s'est produite lors du téléchargement de la mise à jour."
+        },
+        "extractingState": {
+            "genericError": "Une erreur s'est produite lors de la décompression du téléchargement."
+        }
+    },
+    "updatesDialog": {
+        "betaWarningLabel": {
+            "text": "REMARQUE : il s'agit d'une version préliminaire (bêta). Elle peut être instable."
+        },
+        "closeButton": {
+            "text": "Fermer"
+        },
+        "continueButton": {
+            "text": {
+                "abortedState": "",
+                "checkingState": "Recherche",
+                "doneState": "Terminé",
+                "downloadingState": "Téléchargement",
+                "errorState": "",
+                "extractingState": "Extraction",
+                "installingState": "Installation",
+                "readyToCheckState": "Vérifier maintenant",
+                "readyToInstallState": "OK",
+                "startupState": "Initialisation",
+                "updateAvailableState": "Installer"
+            }
+        },
+        "currentVersionHeader": {
+            "text": "Version actuellement installée"
+        },
+        "infoLabel": {
+            "text": "Une version plus récente de Paint.NET est disponible. Vous pouvez cliquer sur le bouton Installer pour la télécharger et l'installer, ou cliquer sur Fermer pour qu'un rappel vous soit proposé dans quelques jours."
+        },
+        "infoText": {
+            "text": {
+                "abortedState": "L'outil de mise à jour a été interrompu.",
+                "checkingState": "Paint.NET recherche actuellement la disponibilité d'une version plus récente.",
+                "doneState": "Aucune mise à jour n'est actuellement disponible.",
+                "downloadingState": "La mise à jour de Paint.NET est en cours de téléchargement.",
+                "errorState": {
+                    "format": "Une erreur s'est produite lors de la recherche de mises à jour.\r\n\r\n{0}"
+                },
+                "extractingState": "La mise à jour a été téléchargée et est en cours d'extraction et de vérification.",
+                "installingState": "Installation de la mise à jour en cours !",
+                "readyToCheckState": "Paint.NET est prêt à rechercher des mises à jour.",
+                "readyToInstallState": {
+                    "text": "Paint.NET doit se fermer pour installer la mise à jour. Après avoir cliqué sur OK, il vous sera demandé d'enregistrer vos modifications si nécessaire.",
+                    "installOnExit": "Paint.NET va maintenant installer la mise à jour."
+                },
+                "startupState": "Le système de mises à jour de Paint.NET est en cours d'initialisation.",
+                "updateAvailableState": "Une version plus récente de Paint.NET est disponible. Vous pouvez cliquer sur le bouton Installer ci-dessous pour télécharger et installer la mise à jour."
+            }
+        },
+        "installButton": {
+            "text": "Installer"
+        },
+        "moreInfoLink": {
+            "text": "Plus d'informations"
+        },
+        "newVersionHeader": {
+            "text": "Nouvelle version"
+        },
+        "newVersionZipLabel": {
+            "text": "Téléchargement :"
+        },
+        "progressLabel": {
+            "text": {
+                "format": "{0}%"
+            }
+        },
+        "text": "Mises à jour de Paint.NET"
+    },
+    "utility": {
+        "sizeStringFromBytes": {
+            "bytesFormat": "{0} octets",
+            "gBFormat": "{0} Go",
+            "kBFormat": "{0} Ko",
+            "mBFormat": "{0} Mo"
+        }
+    },
+    "vignetteEffect": {
+        "configDialog": {
+            "centerLabel": "Centre",
+            "densityLabel": "Intensité",
+            "radiusLabel": "Rayon"
+        },
+        "name": "Vignettage"
+    },
+    "warnAboutFlattening": {
+        "cancelTB": {
+            "actionText": "Annuler",
+            "explanationText": "Annule l'enregistrement."
+        },
+        "flattenTB": {
+            "actionText": "Aplatir",
+            "explanationText": "L'image sera aplatie, puis enregistrée. Vous pourrez annuler l'opération d'aplatissement une fois l'enregistrement terminé."
+        },
+        "introText": "L'enregistrement dans ce format de fichier nécessite que l'image soit d'abord « aplatie », ce qui la réduit à un seul calque.",
+        "title": "Enregistrer"
+    },
+    "webPFileType": {
+        "forumLink_Description": "Discussion sur le forum",
+        "forumLink_DisplayName": "Plus d'informations",
+        "lossless_Description": "Sans perte",
+        "preset_Default_DisplayName": "Par défaut",
+        "preset_DisplayName": "Préréglage",
+        "preset_Drawing_DisplayName": "Dessin",
+        "preset_Icon_DisplayName": "Icône",
+        "preset_Photo_DisplayName": "Photo",
+        "preset_Picture_DisplayName": "Image",
+        "preset_Text_DisplayName": "Texte",
+        "quality_DisplayName": "Qualité"
+    },
+    "whichUserColor": {
+        "primary": "Principale",
+        "secondary": "Secondaire"
+    },
+    "wIA": {
+        "error": {
+            "enableMe": "Pour utiliser cette fonctionnalité, vous devez activer le service système Acquisition d'images Windows.",
+            "unableToLoad": "La bibliothèque Acquisition d'images Windows (WIA), « wiaaut.dll », n'est pas disponible. Consultez le fichier d'aide (menu Aide -> Documentation), dans la rubrique Foire aux questions, pour obtenir des informations de dépannage."
+        }
+    },
+    "workspaceOptionsConfigWidget": {
+        "drawGridToggleButton": {
+            "toolTipText": "Afficher la grille de pixels lorsque le zoom est élevé"
+        },
+        "rulersToggleButton": {
+            "toolTipText": "Règles"
+        },
+        "unitsLabel": {
+            "text": "Unités :"
+        }
+    },
+    "zoomBasis": {
+        "fitToWindow": "Fenêtre",
+        "scaleFactor": "Facteur",
+        "selection": "Sélection"
+    },
+    "zoomBlurEffect": {
+        "configDialog": {
+            "alphaExponent": "Focalisation",
+            "amountLabel": "Distance",
+            "offset": "Centre"
+        },
+        "name": "Flou de zoom"
+    },
+    "zoomConfigWidget": {
+        "error": {
+            "invalidNumber": "Nombre non valide",
+            "tooLarge": "Le zoom ne peut pas dépasser 6 400 %",
+            "tooSmall": "Le zoom doit être d'au moins 1 %"
+        },
+        "percentage": {
+            "format": "{0}%"
+        },
+        "zoomInButton": {
+            "toolTipText": "Zoom avant"
+        },
+        "zoomOutButton": {
+            "toolTipText": "Zoom arrière"
+        }
+    },
+    "zoomTool": {
+        "helpText": "Clic gauche pour zoomer, clic droit pour dézoomer, clic central pour faire glisser",
+        "name": "Zoom"
+    }
+}

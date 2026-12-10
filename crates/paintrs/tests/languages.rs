@@ -486,3 +486,31 @@ fn reload_scenario() {
         "pack removal preserves bundled UI glyph fallback"
     );
 }
+
+#[test]
+fn builtin_french_loads_without_asset_pack() {
+    let _restore = Restore(Some(i18n::with_global(|current| {
+        std::mem::replace(
+            current,
+            I18n::new(include_str!("../../../assets/lang/en.json")),
+        )
+    })));
+    let ctx = egui::Context::default();
+    let prefs = Prefs::default();
+    let mut settings = AppSettings::load(None);
+    assert!(
+        paintrs::language::available(&prefs).contains(&"fr".into()),
+        "French is a built-in locale"
+    );
+    settings.set("ui.language", json!("fr"));
+    paintrs::apply_language(&ctx, &prefs, &settings);
+    assert_eq!(i18n::language_code(), "fr");
+    assert_eq!(i18n::t("menu.file.text"), "Fichier");
+    assert_eq!(i18n::t("menu.layers.text"), "Calques");
+    assert_eq!(i18n::t("addNewBlankLayer.layerName.format"), "Calque {0}");
+    settings.set("ui.language", json!("auto"));
+    paintrs::language::apply_with_locale(&ctx, &prefs, &settings, "fr-FR");
+    assert_eq!(i18n::language_code(), "fr");
+    assert_eq!(i18n::culture_code(), "fr-FR");
+    assert_eq!(i18n::t("menu.edit.text"), "Édition");
+}

@@ -7,15 +7,25 @@ use egui::{Context, Id};
 use pdn_core::{i18n::I18n, settings::AppSettings};
 use serde_json::Value;
 
+/// Built-in locale dictionaries beyond English (`en` is the base `I18n` dictionary).
+const BUILTIN_DICTIONARIES: &[(&str, &str)] =
+    &[("fr", include_str!("../../../assets/lang/fr.json"))];
+
 #[derive(Clone)]
 struct Applied {
     preference: String,
     code: String,
 }
 
+fn builtin_locale(code: &str) -> bool {
+    code == "en" || BUILTIN_DICTIONARIES.iter().any(|(c, _)| *c == code)
+}
+
 /// Built-in, installed and persisted dictionaries contribute their locale codes.
 pub fn available(prefs: &Prefs) -> Vec<String> {
-    let mut codes = vec!["en".into()];
+    let mut codes: Vec<String> = std::iter::once("en".into())
+        .chain(BUILTIN_DICTIONARIES.iter().map(|(c, _)| (*c).into()))
+        .collect();
     if let Some(Value::Array(locales)) = prefs
         .get(LOCALES_KEY)
         .and_then(|s| serde_json::from_str(s).ok())
@@ -62,6 +72,9 @@ pub fn apply_with_locale(ctx: &Context, prefs: &Prefs, settings: &AppSettings, l
     let preference = settings.get_str("ui.language");
     let selected = pdn_core::i18n::resolve_language(preference, locale, &available(prefs));
     let mut dictionary = I18n::new(include_str!("../../../assets/lang/en.json"));
+    for (code, json) in BUILTIN_DICTIONARIES {
+        dictionary.add_pack_strings(code, json);
+    }
     let dictionaries = prefs
         .get(TRANSLATIONS_KEY)
         .and_then(|s| serde_json::from_str::<Value>(s).ok());
@@ -70,7 +83,7 @@ pub fn apply_with_locale(ctx: &Context, prefs: &Prefs, settings: &AppSettings, l
             dictionary.add_pack_strings(code, &data.to_string());
         }
     }
-    let code = if selected == "en"
+    let code = if builtin_locale(&selected)
         || dictionaries
             .as_ref()
             .and_then(|v| v.get(&selected))

@@ -87,7 +87,11 @@ pub(super) fn show(e: &mut EntryUi) {
         e.state.status = "UI font changed.".into();
     }
     let requested = e.cx.settings.get_str("ui.language").to_owned();
-    let mut languages = choices(&[("auto", "Automatic (browser language)"), ("en", "English")]);
+    let mut languages = choices(&[
+        ("auto", "Automatic (browser language)"),
+        ("en", "English"),
+        ("fr", "Français"),
+    ]);
     let mut codes = crate::language::available(e.cx.prefs);
     if let Some(manager) = e.cx.asset_library.as_deref() {
         codes.extend(manager.locales());
