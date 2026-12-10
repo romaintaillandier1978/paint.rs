@@ -47,6 +47,11 @@ impl Clock {
 pub struct PaintApp {
     #[cfg(not(target_arch = "wasm32"))]
     pub native_launch: Option<platform::launch::Bridge>,
+    /// MCP control socket server (native): drains onto `app` each frame.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub mcp_control: Option<platform::mcp_control::Server>,
+    #[cfg(not(target_arch = "wasm32"))]
+    mcp_bridge: platform::mcp_control::Bridge,
     /// Drag and drop on a Wayland window (winit has it only on X11).
     #[cfg(target_os = "linux")]
     pub wayland_dnd: Option<platform::wayland_dnd::Dnd>,
@@ -76,6 +81,21 @@ pub struct PaintApp {
 }
 
 impl PaintApp {
+    /// Starts the local MCP control socket (native). Safe to call once after `new`.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn start_mcp_control(&mut self, ctx: &egui::Context) {
+        self.mcp_bridge.attach(ctx);
+        if self.mcp_control.is_none() {
+            self.mcp_control = platform::mcp_control::Server::start(self.mcp_bridge.clone());
+        }
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    fn drain_mcp_control(&mut self) {
+        // Up to 8 ops per frame; enqueue already request_repaint()'s for the rest.
+        let _ = self.mcp_bridge.drain(&mut self.app, 8);
+    }
+
     /// The app `main` runs: also on the system clipboard (Task 28), which harnesses leave alone.
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let mut app = Self::new_with_policy(cc, default_policy());
@@ -247,6 +267,10 @@ impl PaintApp {
         Self {
             #[cfg(not(target_arch = "wasm32"))]
             native_launch: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            mcp_control: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            mcp_bridge: platform::mcp_control::Bridge::default(),
             #[cfg(target_os = "linux")]
             wayland_dnd: None,
             #[cfg(target_os = "macos")]
@@ -506,6 +530,7 @@ impl eframe::App for PaintApp {
         if let Some(bridge) = self.native_launch.clone() {
             bridge.deliver(self, ctx);
         }
+        self.drain_mcp_control();
         #[cfg(target_os = "macos")]
         platform::launch::macos::settle_canceled_quit();
     }
@@ -548,6 +573,8 @@ impl eframe::App for PaintApp {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        #[cfg(not(target_arch = "wasm32"))]
+        self.drain_mcp_control();
         kit::text::begin_frame(&ctx);
         let initial_buttons = self.app.mouse_buttons;
         self.apply_display_settings(&ctx);

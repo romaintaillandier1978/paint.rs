@@ -1,8 +1,8 @@
 # paint.rs MCP server
 
-The `paintrs-mcp` MCP server exposes the headless [`pdn-core`](crates/pdn-core) engine to an LLM through the [Model Context Protocol](https://modelcontextprotocol.io/) (**stdio** transport).
+The `paintrs-mcp` MCP server exposes [`pdn-core`](crates/pdn-core) to an LLM through the [Model Context Protocol](https://modelcontextprotocol.io/) (**stdio** transport).
 
-It does **not** drive the egui window (`paintrs`): an `AppWorkspace` session runs on a dedicated thread, independent of the GUI app.
+When the native `paintrs` GUI is already running, the MCP process **attaches** to it over a local control socket and mutates the same `AppWorkspace` — edits show up live in the window. If no GUI is listening, it falls back to a headless engine thread (previous behaviour). Set `PAINTRS_MCP_HEADLESS=1` to force headless even when the GUI is open.
 
 Current coverage: **P0 + P1** from the feasibility study (documents, editing, layers, image geometry, parametric effects, inspection, colors, canvas tools, text, content-aware / healing via tools).
 
@@ -181,8 +181,7 @@ You can sometimes replay an effect if you already know the final JSON token (`ef
 - Zoom / grid / rulers / History–Layers–Colors egui panels
 - App settings (keyboard, themes, icon packs, UI fonts)
 - Print, DnD, OS tablet pressure (pressure **can** be simulated via `pen` events in `tool_stroke`)
-- Sync with an already-open GUI instance
-- Web / wasm MCP build
+- Web / wasm MCP build / GUI attach
 
 ### Still `NotWired` / UI-only action registry entries
 
@@ -199,33 +198,34 @@ The Fade dialog (blend the last effect) has no dedicated MCP tool; `menu.edit.fa
 ```
 LLM client  --stdio MCP-->  paintrs-mcp
                               |
-                              v
-                         Session (channel)
-                              |
-                              v
-                    thread « paintrs-mcp-engine »
-                              |
-                              v
-                        AppWorkspace (pdn-core)
-                         /    |     \
-                   action  effects  tools/IO
+                    +---------+---------+
+                    |                   |
+              GUI socket?            else
+                    |                   |
+                    v                   v
+           paint.rs mcp-control   headless thread
+           (UI-thread drain)      AppWorkspace
+                    |
+                    v
+              PaintApp.app  --AppEvent-->  canvas
 ```
 
-Headless helpers: [`pdn_core::automation`](crates/pdn-core/src/automation.rs) (`drive_stroke`, open/save path, preview PNG, auto-rasterize).
-
-Impact on existing code: **low** — new crate + public `automation` module; no coupling to the egui shell.
+Shared ops: [`pdn_core::control`](crates/pdn-core/src/control) (`dispatch`). Helpers: [`pdn_core::automation`](crates/pdn-core/src/automation.rs). GUI host: [`paintrs::platform::mcp_control`](crates/paintrs/src/platform/mcp_control).
 
 ## LLM limits
 
 - Without `inspect_preview`, spatial tools stay “blind”.
 - Effects with `File` / `PluginCanvas` controls or .NET host buttons are not fully operable.
 - Without `--features sam`, Object Selection stays on the non-SAM segmenter (GrabCut per settings).
-- One session per MCP process; not multi-user.
+- One MCP client at a time on the GUI control socket; not multi-user.
+- GUI attach is native-only (no wasm).
 
 ## Development
 
 ```sh
-cargo test -p pdn-core automation
+cargo test -p pdn-core control
 cargo test -p paintrs-mcp
+cargo test -p paintrs mcp_control
 cargo run -p paintrs-mcp
 ```
+

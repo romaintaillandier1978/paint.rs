@@ -1,35 +1,43 @@
-//! Thread-owned `AppWorkspace`: tools hold `Rc`-bearing state, so the engine lives on one
-//! dedicated worker and MCP handlers talk to it through a channel.
-use pdn_core::action::{self, ActionOutcome, UiRequest};
+//! MCP session: either a local headless `AppWorkspace` thread, or a remote attach to a running
+//! `paintrs` GUI over the local control socket.
+use crate::remote;
 use pdn_core::app::AppWorkspace;
-use pdn_core::automation::{
-    self, StrokeEvent, active_document_snapshot, color_hex, confirm_pending_ui, drive_stroke,
-    ensure_document, parse_color, preview_png, set_text_layer,
-};
-use pdn_core::document::layer::BlendMode;
-use pdn_core::document::text_layer::{self, TextSpec};
-use pdn_core::effect::{self, Control, EffectDef};
-use pdn_core::fonts::FontPolicy;
-use pdn_core::history::functions;
-use pdn_core::io::ops::{self, Anchor, CanvasFill, Transform};
-use pdn_core::pixel::mask::SelectionQuality;
-use pdn_core::resample::{Gamma, ResizeMode};
-use pdn_core::tool::text::TextSettings;
-use pdn_core::tool::types::ToolType;
+use pdn_core::automation::{StrokeEvent, ensure_document};
+use pdn_core::control;
 use serde_json::{Value, json};
-use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::{Arc, Mutex};
 use std::thread;
 
 type Job = Box<dyn FnOnce(&mut AppWorkspace) + Send>;
 
+enum Backend {
+    Local { tx: Sender<Job> },
+    Remote { stream: Mutex<remote::Stream> },
+}
+
 #[derive(Clone)]
 pub struct Session {
-    tx: Sender<Job>,
+    backend: Arc<Backend>,
+    next_id: Arc<AtomicU64>,
 }
 
 impl Session {
     pub fn new() -> Self {
+        let force_headless = std::env::var_os("PAINTRS_MCP_HEADLESS").is_some();
+        if !force_headless
+            && let Ok(stream) = remote::try_connect()
+        {
+            tracing::info!("attached to running paint.rs GUI");
+            return Self {
+                backend: Arc::new(Backend::Remote {
+                    stream: Mutex::new(stream),
+                }),
+                next_id: Arc::new(AtomicU64::new(1)),
+            };
+        }
+        tracing::info!("no GUI control socket; starting headless engine");
         let (tx, rx): (Sender<Job>, Receiver<Job>) = mpsc::channel();
         thread::Builder::new()
             .name("paintrs-mcp-engine".into())
@@ -41,336 +49,108 @@ impl Session {
                 }
             })
             .expect("spawn paint.rs MCP engine thread");
-        Self { tx }
+        Self {
+            backend: Arc::new(Backend::Local { tx }),
+            next_id: Arc::new(AtomicU64::new(1)),
+        }
     }
 
-    pub fn call<R, F>(&self, f: F) -> R
+    pub fn is_remote(&self) -> bool {
+        matches!(*self.backend, Backend::Remote { .. })
+    }
+
+    fn call_local<R, F>(&self, tx: &Sender<Job>, f: F) -> R
     where
         R: Send + 'static,
         F: FnOnce(&mut AppWorkspace) -> R + Send + 'static,
     {
         let (rtx, rrx) = mpsc::channel();
-        self.tx
-            .send(Box::new(move |app| {
-                let _ = rtx.send(f(app));
-            }))
-            .expect("MCP engine thread alive");
+        tx.send(Box::new(move |app| {
+            let _ = rtx.send(f(app));
+        }))
+        .expect("MCP engine thread alive");
         rrx.recv().expect("MCP engine reply")
     }
 
-    fn ok_json<F>(&self, f: F) -> Result<String, String>
-    where
-        F: FnOnce(&mut AppWorkspace) -> Result<Value, String> + Send + 'static,
-    {
-        self.call(f).map(|v| v.to_string())
+    fn call_op(&self, op: &str, params: Value) -> Result<String, String> {
+        match &*self.backend {
+            Backend::Local { tx } => {
+                let op = op.to_string();
+                self.call_local(tx, move |app| control::dispatch(app, &op, params))
+                    .map(|v| v.to_string())
+            }
+            Backend::Remote { stream } => {
+                let id = self.next_id.fetch_add(1, Ordering::Relaxed);
+                let mut guard = stream
+                    .lock()
+                    .map_err(|_| "control socket lock poisoned".to_string())?;
+                remote::call(&mut guard, id, op, params)
+            }
+        }
     }
 }
 
-fn snapshot_active(app: &AppWorkspace) -> Value {
-    app.active_ws()
-        .map(active_document_snapshot)
-        .unwrap_or(json!(null))
-}
-
-fn control_schema(c: &Control) -> Value {
-    match c {
-        Control::Range {
-            key,
-            label,
-            min,
-            max,
-            default,
-            step,
-            ..
-        } => json!({
-            "type": "range", "key": key, "label": label,
-            "min": min, "max": max, "default": default, "step": step
-        }),
-        Control::Checkbox { key, label, default } => {
-            json!({ "type": "checkbox", "key": key, "label": label, "default": default })
-        }
-        Control::Select {
-            key,
-            label,
-            default,
-            choices,
-        } => json!({
-            "type": "select", "key": key, "label": label, "default": default,
-            "choices": choices.iter().map(|(v, l)| json!({"value": v, "label": l})).collect::<Vec<_>>()
-        }),
-        Control::Curve { key, default } => {
-            json!({ "type": "curve", "key": key, "default": default })
-        }
-        Control::Color { key, label, default } => json!({
-            "type": "color", "key": key, "label": label,
-            "default": format!("{default:?}")
-        }),
-        Control::Text {
-            key,
-            label,
-            default,
-            max_len,
-            multiline,
-        } => json!({
-            "type": "text", "key": key, "label": label,
-            "default": default, "max_len": max_len, "multiline": multiline
-        }),
-        Control::Label { key, label, .. } => {
-            json!({ "type": "label", "key": key, "label": label })
-        }
-        Control::LayerSelect { key, label } => {
-            json!({ "type": "layer_select", "key": key, "label": label })
-        }
-        Control::FontSelect {
-            key,
-            label,
-            default,
-        } => json!({ "type": "font_select", "key": key, "label": label, "default": default }),
-        Control::File {
-            key,
-            label,
-            filters,
-            all_files,
-        } => json!({
-            "type": "file", "key": key, "label": label,
-            "filters": filters, "all_files": all_files
-        }),
-        Control::Button { key, label } => {
-            json!({ "type": "button", "key": key, "label": label })
-        }
-        Control::Value { key, .. } => json!({ "type": "value", "key": key }),
-        other => json!({ "type": "other", "debug": format!("{other:?}") }),
-    }
-}
-
-fn effect_summary(def: &EffectDef) -> Value {
-    json!({
-        "id": def.id,
-        "name": def.display_name(),
-        "category": format!("{:?}", def.category),
-        "action_id": def.action_id(),
-        "configurable": def.is_configurable(),
-        "provenance": format!("{:?}", effect::provenance_of(def.id)),
-    })
-}
-
-fn parse_resize_mode(mode: Option<&str>) -> Result<ResizeMode, String> {
-    match mode {
-        None => Ok(ResizeMode::Bicubic),
-        Some(v) => ResizeMode::from_value(v)
-            .ok_or_else(|| format!("unknown resize mode: {v}")),
-    }
-}
-
-fn parse_transform(id: &str) -> Result<Transform, String> {
-    Transform::from_key(id).ok_or_else(|| {
-        format!("unknown transform: {id} (flipHorizontal|flipVertical|rotate90CW|rotate90CCW|rotate180)")
-    })
-}
-
-fn parse_anchor(id: Option<&str>) -> Result<Anchor, String> {
-    match id {
-        None => Ok(Anchor::Middle),
-        Some(v) => Anchor::from_id(v).ok_or_else(|| format!("unknown anchor: {v}")),
-    }
-}
-
-fn parse_fill(id: Option<&str>) -> Result<CanvasFill, String> {
-    match id {
-        None => Ok(CanvasFill::Transparent),
-        Some(v) => CanvasFill::from_id(v).ok_or_else(|| format!("unknown fill: {v}")),
+impl Default for Session {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
 impl Session {
     pub fn document_new(&self, width: u32, height: u32, dpi: f64) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let i = app.create_blank_document_in_new_workspace(width, height, dpi, false);
-            Ok(json!({ "index": i, "document": active_document_snapshot(&app.documents[i]) }))
-        })
+        self.call_op("document_new", json!({ "width": width, "height": height, "dpi": dpi }))
     }
 
     pub fn document_open(&self, path: String) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let i = automation::open_path(app, Path::new(&path))?;
-            Ok(json!({ "index": i, "document": active_document_snapshot(&app.documents[i]) }))
-        })
+        self.call_op("document_open", json!({ "path": path }))
     }
 
     pub fn document_save(&self, path: Option<String>) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let path = match path {
-                Some(p) => PathBuf::from(p),
-                None => {
-                    let ws = app.active_ws().ok_or_else(|| "no active document".to_string())?;
-                    PathBuf::from(
-                        ws.file_path
-                            .clone()
-                            .ok_or_else(|| "no path: pass path= for Save As".to_string())?,
-                    )
-                }
-            };
-            automation::save_path(app, &path)?;
-            Ok(json!({ "saved": path.to_string_lossy(), "document": snapshot_active(app) }))
-        })
+        self.call_op("document_save", json!({ "path": path }))
     }
 
     pub fn document_close(&self, index: Option<usize>) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let i = index.or(app.active).ok_or_else(|| "no document".to_string())?;
-            if !app.close_document_workspace(i) {
-                return Err(format!("could not close document {i}"));
-            }
-            if app.active_ws().is_none() {
-                ensure_document(app, 800, 600, 96.0);
-            }
-            Ok(json!({ "closed": i, "active": app.active, "count": app.documents.len() }))
-        })
+        self.call_op("document_close", json!({ "index": index }))
     }
 
     pub fn document_list(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            let docs: Vec<Value> = app
-                .documents
-                .iter()
-                .enumerate()
-                .map(|(i, ws)| {
-                    json!({
-                        "index": i,
-                        "active": app.active == Some(i),
-                        "file_name": ws.file_name,
-                        "width": ws.document.width,
-                        "height": ws.document.height,
-                        "dirty": ws.dirty,
-                    })
-                })
-                .collect();
-            Ok(json!({ "documents": docs, "active": app.active }))
-        })
+        self.call_op("document_list", Value::Null)
     }
 
     pub fn document_activate(&self, index: usize) -> Result<String, String> {
-        self.ok_json(move |app| {
-            if index >= app.documents.len() {
-                return Err(format!("no document {index}"));
-            }
-            app.set_active_document_workspace(Some(index));
-            Ok(json!({ "active": index, "document": snapshot_active(app) }))
-        })
+        self.call_op("document_activate", json!({ "index": index }))
     }
 
     pub fn edit_perform(&self, action_id: String) -> Result<String, String> {
-        self.ok_json(move |app| {
-            confirm_pending_ui(app);
-            let outcome = action::perform(app, &action_id);
-            let note = match outcome {
-                ActionOutcome::Done => {
-                    confirm_pending_ui(app);
-                    "done".to_string()
-                }
-                ActionOutcome::Ui(UiRequest::EffectDialog(id) | UiRequest::EffectFinal(id)) => {
-                    let def = effect::find(&id).ok_or_else(|| format!("unknown effect {id}"))?;
-                    let values = effect::defaults(&def);
-                    let ok = effect::session::EffectSession::begin(app, def)
-                        .is_some_and(|s| s.commit(app, values));
-                    confirm_pending_ui(app);
-                    if ok {
-                        format!("applied effect {id} with defaults (dialog short-circuited)")
-                    } else {
-                        return Err(format!("failed to apply effect {id}"));
-                    }
-                }
-                ActionOutcome::Ui(other) => {
-                    format!(
-                        "action queued UI request {other:?} — use a dedicated MCP tool instead"
-                    )
-                }
-                ActionOutcome::NotWired(msg) => return Err(format!("not wired: {msg}")),
-            };
-            Ok(json!({ "action_id": action_id, "result": note, "document": snapshot_active(app) }))
-        })
+        self.call_op("edit_perform", json!({ "action_id": action_id }))
     }
 
     pub fn edit_undo(&self) -> Result<String, String> {
-        self.ok_json(|app| Ok(json!({ "undone": app.undo(), "document": snapshot_active(app) })))
+        self.call_op("edit_undo", Value::Null)
     }
 
     pub fn edit_redo(&self) -> Result<String, String> {
-        self.ok_json(|app| Ok(json!({ "redone": app.redo(), "document": snapshot_active(app) })))
+        self.call_op("edit_redo", Value::Null)
     }
 
     pub fn layer_list(&self) -> Result<String, String> {
-        self.ok_json(|app| Ok(snapshot_active(app)))
+        self.call_op("layer_list", Value::Null)
     }
 
     pub fn layer_add(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            confirm_pending_ui(app);
-            app.commit_tool_first(|app| {
-                let ws = app.active_ws_mut().ok_or_else(|| "no document".to_string())?;
-                ws.execute_function(functions::add_new_blank_layer);
-                Ok(json!({
-                    "active_layer": ws.active_layer,
-                    "document": active_document_snapshot(ws)
-                }))
-            })
-        })
+        self.call_op("layer_add", Value::Null)
     }
 
     pub fn layer_op(&self, op: String, index: Option<usize>) -> Result<String, String> {
-        self.ok_json(move |app| {
-            confirm_pending_ui(app);
-            if let Some(i) = index {
-                app.set_active_layer(i);
-            }
-            match op.as_str() {
-                "delete" | "duplicate" | "merge_down" => {
-                    let result: Result<(), String> = app.commit_tool_first(|app| {
-                        let ws = app.active_ws_mut().ok_or_else(|| "no document".to_string())?;
-                        match op.as_str() {
-                            "delete" => {
-                                ws.execute_function(functions::delete_layer);
-                            }
-                            "duplicate" => {
-                                ws.execute_function(functions::duplicate_layer);
-                            }
-                            _ => {
-                                ws.execute_function(functions::merge_layer_down);
-                            }
-                        }
-                        Ok(())
-                    });
-                    result?;
-                }
-                "rasterize_text" => {
-                    let i = app
-                        .active_ws()
-                        .map(|ws| index.unwrap_or(ws.active_layer))
-                        .ok_or_else(|| "no document".to_string())?;
-                    text_layer::rasterize(app, i);
-                }
-                other => return Err(format!("unknown layer op: {other}")),
-            }
-            Ok(json!({ "op": op, "document": snapshot_active(app) }))
-        })
+        self.call_op("layer_op", json!({ "op": op, "index": index }))
     }
 
     pub fn layer_set_active(&self, index: usize) -> Result<String, String> {
-        self.ok_json(move |app| {
-            app.set_active_layer(index);
-            Ok(json!({ "active_layer": index, "document": snapshot_active(app) }))
-        })
+        self.call_op("layer_set_active", json!({ "index": index }))
     }
 
     pub fn layer_reorder(&self, from: usize, to: usize) -> Result<String, String> {
-        self.ok_json(move |app| {
-            confirm_pending_ui(app);
-            app.commit_tool_first(|app| {
-                let ws = app.active_ws_mut().ok_or_else(|| "no document".to_string())?;
-                ws.execute_function(|t| functions::swap_layer(t, from, to));
-                Ok(json!({ "from": from, "to": to, "document": active_document_snapshot(ws) }))
-            })
-        })
+        self.call_op("layer_reorder", json!({ "from": from, "to": to }))
     }
 
     pub fn layer_set_properties(
@@ -381,30 +161,16 @@ impl Session {
         opacity: Option<u8>,
         blend_mode: Option<String>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            confirm_pending_ui(app);
-            let ws = app.active_ws_mut().ok_or_else(|| "no document".to_string())?;
-            let layer = ws
-                .document
-                .layers
-                .get_at_mut(index)
-                .ok_or_else(|| format!("no layer {index}"))?;
-            if let Some(n) = name {
-                layer.properties.name = n;
-            }
-            if let Some(v) = visible {
-                layer.properties.visible = v;
-            }
-            if let Some(o) = opacity {
-                layer.properties.opacity = o;
-            }
-            if let Some(b) = blend_mode {
-                layer.properties.blend_mode = BlendMode::from_value(&b);
-            }
-            ws.invalidate(None);
-            ws.set_dirty(true);
-            Ok(json!({ "index": index, "document": active_document_snapshot(ws) }))
-        })
+        self.call_op(
+            "layer_set_properties",
+            json!({
+                "index": index,
+                "name": name,
+                "visible": visible,
+                "opacity": opacity,
+                "blend_mode": blend_mode,
+            }),
+        )
     }
 
     pub fn image_resize(
@@ -415,21 +181,16 @@ impl Session {
         gamma_linear: Option<bool>,
         dpi: Option<f64>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let mode = parse_resize_mode(mode.as_deref())?;
-            let gamma = if gamma_linear.unwrap_or(true) {
-                Gamma::Linear
-            } else {
-                Gamma::Companded
-            };
-            let dpi = dpi.unwrap_or_else(|| {
-                app.active_ws()
-                    .map(|ws| ws.document.resolution)
-                    .unwrap_or(96.0)
-            });
-            automation::resize_image(app, width, height, mode, gamma, dpi)?;
-            Ok(json!({ "document": snapshot_active(app) }))
-        })
+        self.call_op(
+            "image_resize",
+            json!({
+                "width": width,
+                "height": height,
+                "mode": mode,
+                "gamma_linear": gamma_linear,
+                "dpi": dpi,
+            }),
+        )
     }
 
     pub fn image_canvas_size(
@@ -440,111 +201,48 @@ impl Session {
         fill: Option<String>,
         dpi: Option<f64>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let anchor = parse_anchor(anchor.as_deref())?;
-            let fill = parse_fill(fill.as_deref())?;
-            let dpi = dpi.unwrap_or_else(|| {
-                app.active_ws()
-                    .map(|ws| ws.document.resolution)
-                    .unwrap_or(96.0)
-            });
-            automation::change_canvas_size(app, width, height, anchor, fill, dpi)?;
-            Ok(json!({ "document": snapshot_active(app) }))
-        })
+        self.call_op(
+            "image_canvas_size",
+            json!({
+                "width": width,
+                "height": height,
+                "anchor": anchor,
+                "fill": fill,
+                "dpi": dpi,
+            }),
+        )
     }
 
     pub fn image_transform(&self, transform: String) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let t = parse_transform(&transform)?;
-            automation::transform_document(app, t)?;
-            Ok(json!({ "document": snapshot_active(app) }))
-        })
+        self.call_op("image_transform", json!({ "transform": transform }))
     }
 
     pub fn image_crop_to_selection(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            confirm_pending_ui(app);
-            let ok = ops::crop_to_selection(app);
-            Ok(json!({ "cropped": ok, "document": snapshot_active(app) }))
-        })
+        self.call_op("image_crop_to_selection", Value::Null)
     }
 
     pub fn image_flatten(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            confirm_pending_ui(app);
-            let ok = ops::flatten_document(app);
-            Ok(json!({ "flattened": ok, "document": snapshot_active(app) }))
-        })
+        self.call_op("image_flatten", Value::Null)
     }
 
     pub fn effect_list(&self, query: Option<String>) -> Result<String, String> {
-        self.ok_json(move |_app| {
-            let q = query.unwrap_or_default().to_ascii_lowercase();
-            let effects: Vec<Value> = effect::definitions()
-                .into_iter()
-                .filter(|d| {
-                    q.is_empty()
-                        || d.id.to_ascii_lowercase().contains(&q)
-                        || d.display_name().to_ascii_lowercase().contains(&q)
-                })
-                .map(|d| effect_summary(&d))
-                .collect();
-            Ok(json!({ "count": effects.len(), "effects": effects }))
-        })
+        self.call_op("effect_list", json!({ "query": query }))
     }
 
     pub fn effect_schema(&self, id: String) -> Result<String, String> {
-        self.ok_json(move |_app| {
-            let def = effect::find(&id).ok_or_else(|| format!("unknown effect: {id}"))?;
-            let controls: Vec<Value> = def.controls.iter().map(control_schema).collect();
-            let defaults = effect::defaults(&def);
-            Ok(json!({
-                "effect": effect_summary(&def),
-                "controls": controls,
-                "defaults": defaults,
-            }))
-        })
+        self.call_op("effect_schema", json!({ "id": id }))
     }
 
     pub fn effect_apply(&self, id: String, values: Option<Value>) -> Result<String, String> {
-        self.ok_json(move |app| {
-            confirm_pending_ui(app);
-            let def = effect::find(&id).ok_or_else(|| format!("unknown effect: {id}"))?;
-            let mut merged = effect::defaults(&def);
-            if let Some(Value::Object(map)) = values {
-                for (k, v) in map {
-                    merged.insert(k, v);
-                }
-            }
-            let ok = effect::session::EffectSession::begin(app, def)
-                .is_some_and(|s| s.commit(app, merged.clone()));
-            confirm_pending_ui(app);
-            if !ok {
-                return Err(format!("failed to apply effect {id}"));
-            }
-            Ok(json!({ "id": id, "values": merged, "document": snapshot_active(app) }))
-        })
+        self.call_op("effect_apply", json!({ "id": id, "values": values }))
     }
 
     pub fn effect_repeat(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            confirm_pending_ui(app);
-            let ok = effect::session::repeat_last(app);
-            Ok(json!({ "repeated": ok, "document": snapshot_active(app) }))
-        })
+        self.call_op("effect_repeat", Value::Null)
     }
 
     pub fn inspect_state(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            Ok(json!({
-                "active": app.active,
-                "document_count": app.documents.len(),
-                "tool": app.tool_type.map(|t| t.id()),
-                "primary": color_hex(app.primary_color),
-                "secondary": color_hex(app.secondary_color),
-                "document": snapshot_active(app),
-            }))
-        })
+        self.call_op("inspect_state", Value::Null)
     }
 
     pub fn inspect_preview(
@@ -552,27 +250,14 @@ impl Session {
         layer: Option<usize>,
         max_side: Option<u32>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let max_side = max_side.unwrap_or(512);
-            let png = preview_png(app, layer, max_side)?;
-            let b64 = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, &png);
-            Ok(json!({
-                "mime": "image/png",
-                "max_side": max_side,
-                "layer": layer,
-                "base64": b64,
-                "bytes": png.len(),
-            }))
-        })
+        self.call_op(
+            "inspect_preview",
+            json!({ "layer": layer, "max_side": max_side }),
+        )
     }
 
     pub fn color_get(&self) -> Result<String, String> {
-        self.ok_json(|app| {
-            Ok(json!({
-                "primary": color_hex(app.primary_color),
-                "secondary": color_hex(app.secondary_color),
-            }))
-        })
+        self.call_op("color_get", Value::Null)
     }
 
     pub fn color_set(
@@ -581,67 +266,22 @@ impl Session {
         secondary: Option<String>,
         swap: Option<bool>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            if swap.unwrap_or(false) {
-                app.swap_colors();
-            }
-            let primary = match primary {
-                Some(h) => parse_color(&h)?,
-                None => app.primary_color,
-            };
-            let secondary = match secondary {
-                Some(h) => parse_color(&h)?,
-                None => app.secondary_color,
-            };
-            app.set_colors(primary, secondary);
-            Ok(json!({
-                "primary": color_hex(app.primary_color),
-                "secondary": color_hex(app.secondary_color),
-            }))
-        })
+        self.call_op(
+            "color_set",
+            json!({ "primary": primary, "secondary": secondary, "swap": swap }),
+        )
     }
 
     pub fn tool_list(&self) -> Result<String, String> {
-        self.ok_json(|_app| {
-            let tools: Vec<Value> = ToolType::VALUES
-                .iter()
-                .map(|t| {
-                    json!({
-                        "id": t.id(),
-                        "extra": t.is_extra(),
-                    })
-                })
-                .collect();
-            Ok(json!({ "tools": tools }))
-        })
+        self.call_op("tool_list", Value::Null)
     }
 
     pub fn tool_select(&self, tool_id: String) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let tool =
-                ToolType::from_id(&tool_id).ok_or_else(|| format!("unknown tool: {tool_id}"))?;
-            app.set_active_tool_from_type(tool);
-            Ok(json!({ "tool": tool.id() }))
-        })
+        self.call_op("tool_select", json!({ "tool_id": tool_id }))
     }
 
     pub fn tool_get_settings(&self, tool_id: Option<String>) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let tool = match tool_id {
-                Some(id) => {
-                    ToolType::from_id(&id).ok_or_else(|| format!("unknown tool: {id}"))?
-                }
-                None => app
-                    .tool_type
-                    .ok_or_else(|| "no active tool".to_string())?,
-            };
-            let defs = pdn_core::tool::types::option_definitions(tool, &app.tool_settings);
-            let mut settings = serde_json::Map::new();
-            for d in &defs {
-                settings.insert(d.key.to_string(), app.tool_settings.get(tool, d.key));
-            }
-            Ok(json!({ "tool": tool.id(), "settings": settings }))
-        })
+        self.call_op("tool_get_settings", json!({ "tool_id": tool_id }))
     }
 
     pub fn tool_set_settings(
@@ -649,23 +289,10 @@ impl Session {
         tool_id: Option<String>,
         settings: Value,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let tool = match tool_id {
-                Some(id) => {
-                    ToolType::from_id(&id).ok_or_else(|| format!("unknown tool: {id}"))?
-                }
-                None => app
-                    .tool_type
-                    .ok_or_else(|| "no active tool".to_string())?,
-            };
-            let Value::Object(map) = settings else {
-                return Err("settings must be a JSON object".into());
-            };
-            for (k, v) in map {
-                app.update_tool_setting(tool, &k, v);
-            }
-            Ok(json!({ "tool": tool.id(), "ok": true }))
-        })
+        self.call_op(
+            "tool_set_settings",
+            json!({ "tool_id": tool_id, "settings": settings }),
+        )
     }
 
     pub fn tool_stroke(
@@ -673,22 +300,31 @@ impl Session {
         tool_id: Option<String>,
         events: Vec<StrokeEvent>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let tool = match tool_id {
-                Some(id) => {
-                    ToolType::from_id(&id).ok_or_else(|| format!("unknown tool: {id}"))?
+        let events: Vec<Value> = events
+            .into_iter()
+            .map(|e| match e {
+                StrokeEvent::Down { x, y, button, mods } => {
+                    json!({ "kind": "down", "x": x, "y": y, "button": button, "mods": mods })
                 }
-                None => app
-                    .tool_type
-                    .ok_or_else(|| "no active tool — pass tool_id".to_string())?,
-            };
-            drive_stroke(app, tool, &events)?;
-            Ok(json!({
-                "tool": tool.id(),
-                "events": events.len(),
-                "document": snapshot_active(app)
-            }))
-        })
+                StrokeEvent::Move { x, y } => json!({ "kind": "move", "x": x, "y": y }),
+                StrokeEvent::Up { x, y, button } => {
+                    json!({ "kind": "up", "x": x, "y": y, "button": button })
+                }
+                StrokeEvent::Pen {
+                    phase,
+                    x,
+                    y,
+                    pressure,
+                } => json!({ "kind": "pen", "phase": phase, "x": x, "y": y, "pressure": pressure }),
+                StrokeEvent::Key { combo } => json!({ "kind": "key", "combo": combo }),
+                StrokeEvent::Wait { ms } => json!({ "kind": "wait", "ms": ms }),
+                StrokeEvent::Commit => json!({ "kind": "commit" }),
+            })
+            .collect();
+        self.call_op(
+            "tool_stroke",
+            json!({ "tool_id": tool_id, "events": events }),
+        )
     }
 
     pub fn text_create(
@@ -699,37 +335,16 @@ impl Session {
         color: Option<String>,
         editable: Option<bool>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            if editable.unwrap_or(true) {
-                app.update_tool_setting(ToolType::Text, "editableText", json!(true));
-            }
-            let color = match color {
-                Some(h) => {
-                    let c = parse_color(&h)?;
-                    [c.red, c.green, c.blue, c.alpha]
-                }
-                None => {
-                    let c = app.primary_color;
-                    [c.red, c.green, c.blue, c.alpha]
-                }
-            };
-            let dpi = app
-                .active_ws()
-                .map(|ws| ws.document.resolution)
-                .unwrap_or(96.0);
-            let spec = TextSpec {
-                text,
-                settings: TextSettings::from_tool_settings(
-                    &app.tool_settings,
-                    FontPolicy::Bundled,
-                ),
-                origin: (x, y),
-                color,
-                dpi,
-            };
-            let index = set_text_layer(app, None, spec)?;
-            Ok(json!({ "layer": index, "document": snapshot_active(app) }))
-        })
+        self.call_op(
+            "text_create",
+            json!({
+                "text": text,
+                "x": x,
+                "y": y,
+                "color": color,
+                "editable": editable,
+            }),
+        )
     }
 
     pub fn text_update(
@@ -740,70 +355,24 @@ impl Session {
         y: Option<f64>,
         color: Option<String>,
     ) -> Result<String, String> {
-        self.ok_json(move |app| {
-            let mut spec = app
-                .active_ws()
-                .and_then(|ws| ws.document.layers.get_at(layer))
-                .and_then(|l| l.text.clone())
-                .ok_or_else(|| format!("layer {layer} is not a text layer"))?;
-            if let Some(t) = text {
-                spec.text = t;
-            }
-            if let (Some(x), Some(y)) = (x, y) {
-                spec.origin = (x, y);
-            } else if let Some(x) = x {
-                spec.origin.0 = x;
-            } else if let Some(y) = y {
-                spec.origin.1 = y;
-            }
-            if let Some(h) = color {
-                let c = parse_color(&h)?;
-                spec.color = [c.red, c.green, c.blue, c.alpha];
-            }
-            let index = set_text_layer(app, Some(layer), spec)?;
-            Ok(json!({ "layer": index, "document": snapshot_active(app) }))
-        })
+        self.call_op(
+            "text_update",
+            json!({
+                "layer": layer,
+                "text": text,
+                "x": x,
+                "y": y,
+                "color": color,
+            }),
+        )
     }
 
     pub fn content_aware_fill(&self, values: Option<Value>) -> Result<String, String> {
-        self.effect_apply("contentAwareFill".into(), values)
+        self.call_op("content_aware_fill", json!({ "values": values }))
     }
 
     pub fn selection_op(&self, op: String) -> Result<String, String> {
-        self.ok_json(move |app| {
-            confirm_pending_ui(app);
-            let quality = SelectionQuality::from_value(&app.tool_settings.rendering_quality);
-            let fill_px = {
-                let c = app.primary_color;
-                [c.red, c.green, c.blue, c.alpha]
-            };
-            app.commit_tool_first(|app| {
-                let ws = app.active_ws_mut().ok_or_else(|| "no document".to_string())?;
-                match op.as_str() {
-                    "select_all" => {
-                        ws.execute_function(functions::select_all);
-                    }
-                    "deselect" => {
-                        ws.execute_function(functions::deselect);
-                    }
-                    "invert" => {
-                        ws.execute_function(|t| functions::invert_selection(t, quality));
-                    }
-                    "erase" => {
-                        ws.execute_function(|t| functions::erase_selection(t, quality));
-                    }
-                    "fill" => {
-                        ws.execute_function(|t| functions::fill_selection(t, fill_px, quality));
-                    }
-                    other => {
-                        return Err(format!(
-                            "unknown selection op: {other} (select_all|deselect|invert|erase|fill)"
-                        ));
-                    }
-                }
-                Ok(json!({ "op": op, "document": active_document_snapshot(ws) }))
-            })
-        })
+        self.call_op("selection_op", json!({ "op": op }))
     }
 }
 
@@ -814,6 +383,8 @@ mod tests {
 
     #[test]
     fn session_new_paint_and_preview() {
+        // SAFETY: test-only env to avoid attaching to a developer's open GUI.
+        unsafe { std::env::set_var("PAINTRS_MCP_HEADLESS", "1") };
         let s = Session::new();
         s.document_new(64, 48, 96.0).unwrap();
         s.color_set(Some("#FF0000".into()), None, None).unwrap();

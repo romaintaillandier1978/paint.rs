@@ -1,9 +1,9 @@
 //! Process-owned native launch queue and single-instance IPC. Port of desktop/main.js:133–190.
 //! R114/R116/R130: callbacks enqueue only; PaintApp retains Task50 file and Task45 close ownership.
 #[cfg(unix)]
-mod unix;
+pub(crate) mod unix;
 #[cfg(windows)]
-mod windows;
+pub(crate) mod windows;
 mod wire;
 #[cfg(unix)]
 use unix as os;
@@ -27,6 +27,18 @@ use std::{
 };
 const DEADLINE: Duration = Duration::from_secs(2);
 const RETRIES: Duration = Duration::from_secs(5);
+
+/// User-private IPC directory (launch socket and MCP control endpoint).
+pub fn ipc_directory() -> io::Result<PathBuf> {
+    os::private_directory()
+}
+
+/// Applies OS-specific listener ACLs (same policy as single-instance launch).
+pub fn secure_listener(
+    options: ListenerOptions<'_>,
+) -> io::Result<ListenerOptions<'_>> {
+    os::secure_listener(options)
+}
 
 #[derive(Default)]
 struct Pending {

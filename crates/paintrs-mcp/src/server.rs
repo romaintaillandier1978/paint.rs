@@ -502,7 +502,7 @@ impl ServerHandler for PaintServer {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_instructions(
-                "paint.rs MCP (P0/P1): headless document editing. Prefer inspect_preview after spatial tools. See MCP.md for supported vs unsupported features.",
+                "paint.rs MCP (P0/P1): attaches to a running paint.rs GUI when available, otherwise headless. Prefer inspect_preview after spatial tools. See MCP.md.",
             )
     }
 }

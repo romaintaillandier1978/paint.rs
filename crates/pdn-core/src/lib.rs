@@ -4,6 +4,7 @@
 pub mod action;
 pub mod app;
 pub mod automation;
+pub mod control;
 pub mod canvas;
 pub mod document;
 pub mod effect;

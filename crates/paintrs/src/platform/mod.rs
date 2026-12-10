@@ -372,6 +372,8 @@ pub mod plugins;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod launch;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod mcp_control;
 #[cfg(target_os = "linux")]
 pub mod portal_save;
 #[cfg(target_arch = "wasm32")]

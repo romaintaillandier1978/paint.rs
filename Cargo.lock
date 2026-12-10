@@ -3697,6 +3697,8 @@ version = "0.8.0"
 dependencies = [
  "anyhow",
  "base64",
+ "interprocess",
+ "libc",
  "pdn-core",
  "rmcp",
  "serde",

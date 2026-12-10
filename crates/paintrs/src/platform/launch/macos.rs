@@ -335,6 +335,7 @@ pub fn run(bridge: Bridge, options: fn() -> eframe::NativeOptions) -> eframe::Re
                 super::super::tablet::install_macos(&app.shell.canvas_view.pen.stylus);
             delivery.attach(&cc.egui_ctx);
             app.native_launch = Some(delivery);
+            app.start_mcp_control(&cc.egui_ctx);
             Ok(Box::new(app))
         }),
         &event_loop,
