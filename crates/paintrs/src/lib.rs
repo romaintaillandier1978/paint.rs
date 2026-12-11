@@ -81,12 +81,22 @@ pub struct PaintApp {
 }
 
 impl PaintApp {
-    /// Starts the local MCP control socket (native). Safe to call once after `new`.
+    /// Whether the local MCP control socket is listening (native).
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn start_mcp_control(&mut self, ctx: &egui::Context) {
+    pub fn mcp_control_enabled(&self) -> bool {
+        self.mcp_control.is_some()
+    }
+
+    /// Starts or stops the local MCP control socket used by `paintrs-mcp`.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn set_mcp_control_enabled(&mut self, ctx: &egui::Context, enabled: bool) {
         self.mcp_bridge.attach(ctx);
-        if self.mcp_control.is_none() {
-            self.mcp_control = platform::mcp_control::Server::start(self.mcp_bridge.clone());
+        if enabled {
+            if self.mcp_control.is_none() {
+                self.mcp_control = platform::mcp_control::Server::start(self.mcp_bridge.clone());
+            }
+        } else {
+            self.mcp_control = None;
         }
     }
 
@@ -847,6 +857,10 @@ impl eframe::App for PaintApp {
         }
         self.advance_drop_batches(&ctx);
         let modal = modal || self.shell.dialogs.is_open() || platform::files::busy();
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.shell.mcp_enabled = self.mcp_control_enabled();
+        }
         let (shell, app, settings) = (&mut self.shell, &mut self.app, &mut self.settings);
         if modal {
             // The dialog takes the capture: a stroke held under it ends as a release (§8.11).
@@ -862,6 +876,13 @@ impl eframe::App for PaintApp {
                 &self.shortcuts,
                 initial_buttons,
             );
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if self.shell.mcp_toggle_clicked {
+            let enable = !self.mcp_control_enabled();
+            self.set_mcp_control_enabled(&ctx, enable);
+            self.shell.mcp_enabled = self.mcp_control_enabled();
+            self.shell.mcp_toggle_clicked = false;
         }
         let mut cx = dialogs::DialogCx {
             app: &mut self.app,

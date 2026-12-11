@@ -1,11 +1,14 @@
 //! MCP session: either a local headless `AppWorkspace` thread, or a remote attach to a running
 //! `paintrs` GUI over the local control socket.
+//!
+//! When the GUI control socket appears later (user enables MCP in the window), a headless session
+//! promotes itself to remote on the next tool call — unless `PAINTRS_MCP_HEADLESS` is set.
 use crate::remote;
 use pdn_core::app::AppWorkspace;
 use pdn_core::automation::{StrokeEvent, ensure_document};
 use pdn_core::control;
 use serde_json::{Value, json};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -19,8 +22,9 @@ enum Backend {
 
 #[derive(Clone)]
 pub struct Session {
-    backend: Arc<Backend>,
+    backend: Arc<Mutex<Backend>>,
     next_id: Arc<AtomicU64>,
+    force_headless: Arc<AtomicBool>,
 }
 
 impl Session {
@@ -31,10 +35,11 @@ impl Session {
         {
             tracing::info!("attached to running paint.rs GUI");
             return Self {
-                backend: Arc::new(Backend::Remote {
+                backend: Arc::new(Mutex::new(Backend::Remote {
                     stream: Mutex::new(stream),
-                }),
+                })),
                 next_id: Arc::new(AtomicU64::new(1)),
+                force_headless: Arc::new(AtomicBool::new(false)),
             };
         }
         tracing::info!("no GUI control socket; starting headless engine");
@@ -50,13 +55,37 @@ impl Session {
             })
             .expect("spawn paint.rs MCP engine thread");
         Self {
-            backend: Arc::new(Backend::Local { tx }),
+            backend: Arc::new(Mutex::new(Backend::Local { tx })),
             next_id: Arc::new(AtomicU64::new(1)),
+            force_headless: Arc::new(AtomicBool::new(force_headless)),
         }
     }
 
     pub fn is_remote(&self) -> bool {
-        matches!(*self.backend, Backend::Remote { .. })
+        self.backend
+            .lock()
+            .map(|b| matches!(*b, Backend::Remote { .. }))
+            .unwrap_or(false)
+    }
+
+    /// If still headless and a GUI control socket is up, switch to remote for live edits.
+    fn promote_if_gui_ready(&self) {
+        if self.force_headless.load(Ordering::Relaxed) {
+            return;
+        }
+        let Ok(mut backend) = self.backend.lock() else {
+            return;
+        };
+        if matches!(*backend, Backend::Remote { .. }) {
+            return;
+        }
+        let Ok(stream) = remote::try_connect() else {
+            return;
+        };
+        tracing::info!("attached to running paint.rs GUI");
+        *backend = Backend::Remote {
+            stream: Mutex::new(stream),
+        };
     }
 
     fn call_local<R, F>(&self, tx: &Sender<Job>, f: F) -> R
@@ -73,10 +102,17 @@ impl Session {
     }
 
     fn call_op(&self, op: &str, params: Value) -> Result<String, String> {
-        match &*self.backend {
+        self.promote_if_gui_ready();
+        let backend = self
+            .backend
+            .lock()
+            .map_err(|_| "MCP session lock poisoned".to_string())?;
+        match &*backend {
             Backend::Local { tx } => {
                 let op = op.to_string();
-                self.call_local(tx, move |app| control::dispatch(app, &op, params))
+                let tx = tx.clone();
+                drop(backend);
+                self.call_local(&tx, move |app| control::dispatch(app, &op, params))
                     .map(|v| v.to_string())
             }
             Backend::Remote { stream } => {
@@ -84,7 +120,32 @@ impl Session {
                 let mut guard = stream
                     .lock()
                     .map_err(|_| "control socket lock poisoned".to_string())?;
-                remote::call(&mut guard, id, op, params)
+                let result = remote::call(&mut guard, id, op, params.clone());
+                drop(guard);
+                drop(backend);
+                // Socket died (GUI quit / MCP toggled off): try one reconnect.
+                if result.is_err()
+                    && !self.force_headless.load(Ordering::Relaxed)
+                    && let Ok(stream) = remote::try_connect()
+                {
+                    if let Ok(mut backend) = self.backend.lock() {
+                        *backend = Backend::Remote {
+                            stream: Mutex::new(stream),
+                        };
+                    }
+                    let id = self.next_id.fetch_add(1, Ordering::Relaxed);
+                    let backend = self
+                        .backend
+                        .lock()
+                        .map_err(|_| "MCP session lock poisoned".to_string())?;
+                    if let Backend::Remote { stream } = &*backend {
+                        let mut guard = stream
+                            .lock()
+                            .map_err(|_| "control socket lock poisoned".to_string())?;
+                        return remote::call(&mut guard, id, op, params);
+                    }
+                }
+                result
             }
         }
     }

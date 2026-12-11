@@ -366,6 +366,9 @@ pub const SETTINGS_MENU_PADDING: f32 = 1.0;
 pub const SETTINGS_MENU_GAP: f32 = 1.0;
 pub const SETTINGS_ICON_ITEM: f32 = 16.0 + 2.0 * 2.0 + 2.0 * MENU_ITEM_BORDER;
 pub const SETTINGS_ICON: f32 = 16.0;
+/// Native MCP control toggle in `#settingsMenu` (left of Settings): fixed width so the strip
+/// does not jump when the label switches between on/off.
+pub const SETTINGS_MCP_TOGGLE_WIDTH: f32 = 78.0;
 pub const SETTINGS_SEPARATOR: (f32, f32, f32) = (16.0, 6.0, 1.0); // height, margin x, margin-bottom
 /// css/header.css `#commonMenu { zoom: var(--pdn-ui-scale); height: 26px; margin-left: 3px;
 /// margin-top: 2px }` (rule 1: `--pdn-ui-scale: 1`; here `margin-top: 1px`, the rnd(s) gap under

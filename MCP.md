@@ -2,7 +2,7 @@
 
 The `paintrs-mcp` MCP server exposes [`pdn-core`](crates/pdn-core) to an LLM through the [Model Context Protocol](https://modelcontextprotocol.io/) (**stdio** transport).
 
-When the native `paintrs` GUI is already running, the MCP process **attaches** to it over a local control socket and mutates the same `AppWorkspace` — edits show up live in the window. If no GUI is listening, it falls back to a headless engine thread (previous behaviour). Set `PAINTRS_MCP_HEADLESS=1` to force headless even when the GUI is open.
+When the native `paintrs` GUI has **MCP on** (title-bar toggle left of Settings), the MCP process **attaches** to it over a local control socket and mutates the same `AppWorkspace` — edits show up live in the window. If the socket appears after `paintrs-mcp` started headless, the next tool call promotes to the GUI. If no GUI is listening, it uses a headless engine thread. Set `PAINTRS_MCP_HEADLESS=1` to force headless even when the GUI is open.
 
 Current coverage: **P0 + P1** from the feasibility study (documents, editing, layers, image geometry, parametric effects, inspection, colors, canvas tools, text, content-aware / healing via tools).
 
@@ -32,6 +32,8 @@ cargo build -p paintrs-mcp --release --features sam
 ```
 
 Logs go to **stderr**; stdout is reserved for MCP JSON-RPC.
+
+Each tool advertises MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) so clients can apply `writes` / approval policies. Inspect/list/schema getters are `readOnlyHint: true`; pixel and filesystem mutations are not.
 
 ## Usage principles for an LLM
 

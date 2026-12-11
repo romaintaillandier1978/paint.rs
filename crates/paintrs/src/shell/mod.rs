@@ -339,6 +339,12 @@ pub struct Shell {
     pub clipboard: crate::platform::Clipboard,
     /// From File's last successful pick, for its next dialog and Repeat (R156, BB27).
     pub file_source: crate::dialogs::effect_config::FileSource,
+    /// Native: whether the MCP control socket is listening (set by `PaintApp` each frame).
+    #[cfg(not(target_arch = "wasm32"))]
+    pub mcp_enabled: bool,
+    /// Native: the settings-menu MCP toggle was clicked this frame.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub mcp_toggle_clicked: bool,
     #[cfg(target_arch = "wasm32")]
     pub(crate) web_paste: Option<(crate::platform::ImageReadRequest, PasteKind, Option<u64>)>,
     #[cfg(target_arch = "wasm32")]
@@ -466,12 +472,22 @@ impl Shell {
         if let Some(id) = common_menu::show(ui, layout.common_menu, app) {
             self.run_action(&ctx, app, settings, id);
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.mcp_toggle_clicked = false;
+        }
         let strip = settings_menu::show(
             ui,
             layout.settings_menu,
             settings,
             self.menus.open == Some(OpenMenu::Help),
+            #[cfg(not(target_arch = "wasm32"))]
+            self.mcp_enabled,
         );
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.mcp_toggle_clicked = strip.mcp_toggled;
+        }
         // DropMenuItem: a click opens it, or closes it again; MainMenu.onDropMenuHovered: while a
         // main menu is open, entering another item opens that one instead. Not while a button is
         // down: a tap moves and presses in one frame, and its press must close the open menu (an
@@ -1759,6 +1775,10 @@ mod tests {
         let r = |r: Rect| [r.min.x, r.min.y, r.width(), r.height()];
         assert_eq!(r(l.title_bar), [0.0, 0.0, 1280.0, 30.0]);
         assert_eq!(r(l.main_menu), [3.0, 2.0, 360.26563, 27.0]);
+        // Native builds add the MCP control toggle (72 + gap) left of Settings.
+        #[cfg(not(target_arch = "wasm32"))]
+        assert_eq!(r(l.settings_menu), [1046.0, 3.0, 232.0, 24.0]);
+        #[cfg(target_arch = "wasm32")]
         assert_eq!(r(l.settings_menu), [1125.0, 3.0, 153.0, 24.0]);
         assert_eq!(r(l.common_menu), [3.0, 31.0, 330.0, 26.0]);
         assert_eq!(r(l.tool_menu), [2.0, 57.0, 1276.0, 27.0]);

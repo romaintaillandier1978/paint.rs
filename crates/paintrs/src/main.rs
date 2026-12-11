@@ -47,7 +47,6 @@ fn main() -> std::process::ExitCode {
                             paintrs::platform::wayland_dnd::Dnd::start(window, &cc.egui_ctx);
                     }
                     app.native_launch = Some(bridge);
-                    app.start_mcp_control(&cc.egui_ctx);
                     Ok(Box::new(app))
                 }),
             )
