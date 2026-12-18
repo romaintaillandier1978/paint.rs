@@ -250,7 +250,7 @@ fn single_layer(image: ImageData, dpi: Option<f64>) -> PdnDocument {
     }
 }
 
-fn decode_path(path: &Path) -> Result<(PdnDocument, &'static str), String> {
+pub(crate) fn decode_path(path: &Path) -> Result<(PdnDocument, &'static str), String> {
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
     let name = path
         .file_name()
@@ -519,6 +519,7 @@ pub fn active_document_snapshot(ws: &DocumentWorkspace) -> Value {
         })
         .collect();
     serde_json::json!({
+        "id": ws.document.id,
         "width": ws.document.width,
         "height": ws.document.height,
         "dpi": ws.document.resolution,

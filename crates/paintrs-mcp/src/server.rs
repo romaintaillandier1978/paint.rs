@@ -1,15 +1,84 @@
 //! MCP tool surface for P0/P1 paint.rs operations.
 use crate::session::Session;
 use pdn_core::automation::StrokeEvent;
+use pdn_core::control::PAINT_BATCH_MAX_OPS;
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{ServerCapabilities, ServerConfig};
+use rmcp::schemars::{self, JsonSchema, Schema, SchemaGenerator, json_schema};
 use rmcp::{
-    ServerHandler, ServiceExt, schemars, tool, tool_handler, tool_router, transport::stdio,
+    ServerHandler, ServiceExt, tool, tool_handler, tool_router, transport::stdio,
 };
-use serde::Deserialize;
+use serde::de::Error;
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
+use std::borrow::Cow;
 use std::sync::Arc;
+
+/// JSON object with dynamic string keys.
+///
+/// `serde_json::Value`'s schemars impl is the bare boolean `true`, which ChatGPT Work
+/// rejects as `invalid_tool_schema`. This wrapper advertises an explicit object schema
+/// while still deserializing to a map the engine understands.
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct JsonDict(pub serde_json::Map<String, Value>);
+
+impl From<JsonDict> for Value {
+    fn from(value: JsonDict) -> Self {
+        Value::Object(value.0)
+    }
+}
+
+impl<'de> Deserialize<'de> for JsonDict {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = Value::deserialize(deserializer)?;
+        match value {
+            Value::Object(map) => Ok(Self(map)),
+            other => Err(D::Error::custom(format!(
+                "expected a JSON object, got {}",
+                json_value_kind(&other)
+            ))),
+        }
+    }
+}
+
+impl JsonSchema for JsonDict {
+    /// Inline into property schemas so `tools/list` does not hide the object behind `$ref`
+    /// (and so clients see `type: "object"` at `properties.settings` / `properties.values`).
+    fn inline_schema() -> bool {
+        true
+    }
+
+    fn schema_name() -> Cow<'static, str> {
+        "JsonDict".into()
+    }
+
+    fn schema_id() -> Cow<'static, str> {
+        "paintrs_mcp::JsonDict".into()
+    }
+
+    fn json_schema(_generator: &mut SchemaGenerator) -> Schema {
+        // `additionalProperties: {}` (empty schema) allows any JSON value per key
+        // without emitting a bare boolean schema node.
+        json_schema!({
+            "type": "object",
+            "additionalProperties": {},
+            "description": "JSON object with dynamic string keys (engine settings / effect values)"
+        })
+    }
+}
+
+fn json_value_kind(value: &Value) -> &'static str {
+    match value {
+        Value::Null => "null",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "array",
+        Value::Object(_) => "object",
+    }
+}
+
 
 fn map_result(s: Result<String, String>) -> String {
     match s {
@@ -154,7 +223,7 @@ struct EffectIdParams {
 struct EffectApplyParams {
     id: String,
     #[schemars(description = "JSON object of control values; omitted keys keep defaults")]
-    values: Option<Value>,
+    values: Option<JsonDict>,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -186,7 +255,8 @@ struct ToolSettingsGetParams {
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct ToolSettingsSetParams {
     tool_id: Option<String>,
-    settings: Value,
+    #[schemars(description = "JSON object of tool setting key/value pairs")]
+    settings: JsonDict,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -252,7 +322,7 @@ fn to_stroke_events(events: Vec<StrokeEventParam>) -> Result<Vec<StrokeEvent>, S
         .collect()
 }
 
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
 struct TextCreateParams {
     text: String,
     x: f64,
@@ -262,7 +332,7 @@ struct TextCreateParams {
     editable: Option<bool>,
 }
 
-#[derive(Debug, Deserialize, schemars::JsonSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
 struct TextUpdateParams {
     layer: usize,
     text: Option<String>,
@@ -273,13 +343,139 @@ struct TextUpdateParams {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct ValuesParams {
-    values: Option<Value>,
+    #[schemars(description = "JSON object of effect control values; omitted keys keep defaults")]
+    values: Option<JsonDict>,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct SelectionOpParams {
     #[schemars(description = "select_all|deselect|invert|erase|fill")]
     op: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+struct LayerImportParams {
+    /// Absolute local image path. Alternatively set source_document.
+    path: Option<String>,
+    /// Open document index instead of path. Defaults to its composite.
+    source_document: Option<usize>,
+    /// Copy only this layer from source_document, including transparency.
+    source_layer: Option<usize>,
+    /// contain (default), cover, exact, original (clip), stretch.
+    fit: Option<String>,
+    /// topLeft|top|topRight|left|middle|right|bottomLeft|bottom|bottomRight
+    anchor: Option<String>,
+    name: Option<String>,
+    opacity: Option<u8>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+struct LayerReplaceParams {
+    index: usize,
+    /// Absolute local image path. Alternatively set source_document.
+    path: Option<String>,
+    /// Open document index instead of path. Defaults to its composite.
+    source_document: Option<usize>,
+    /// Copy only this layer from source_document, including transparency.
+    source_layer: Option<usize>,
+    /// contain (default), cover, exact, original (clip), stretch.
+    fit: Option<String>,
+    /// topLeft|top|topRight|left|middle|right|bottomLeft|bottom|bottomRight
+    anchor: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+struct LayerExportParams {
+    index: usize,
+    /// Absolute output path, new PNG only.
+    path: String,
+}
+
+/// One typed step inside [`PaintServer::paint_batch`].
+///
+/// The `op` discriminant is part of the submitted arguments so approval UIs show the plan.
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+#[serde(tag = "op")]
+enum BatchOperation {
+    #[serde(rename = "image_transform")]
+    ImageTransform {
+        #[schemars(description = "flipHorizontal|flipVertical|rotate90CW|rotate90CCW|rotate180")]
+        transform: String,
+    },
+    #[serde(rename = "image_resize")]
+    ImageResize {
+        width: u32,
+        height: u32,
+        #[schemars(
+            description = "adaptiveHighQuality|cubic|cubicSmooth|linear|linearLowQuality|lanczos3|fant|nearestNeighbor"
+        )]
+        mode: Option<String>,
+        gamma_linear: Option<bool>,
+        dpi: Option<f64>,
+    },
+    #[serde(rename = "image_canvas_size")]
+    ImageCanvasSize {
+        width: u32,
+        height: u32,
+        #[schemars(
+            description = "topLeft|top|topRight|left|middle|right|bottomLeft|bottom|bottomRight"
+        )]
+        anchor: Option<String>,
+        #[schemars(description = "transparent|primary|secondary|white|black")]
+        fill: Option<String>,
+        dpi: Option<f64>,
+    },
+    #[serde(rename = "layer_import")]
+    LayerImport(LayerImportParams),
+    #[serde(rename = "layer_replace")]
+    LayerReplace(LayerReplaceParams),
+    #[serde(rename = "text_create")]
+    TextCreate(TextCreateParams),
+    #[serde(rename = "text_update")]
+    TextUpdate(TextUpdateParams),
+    #[serde(rename = "layer_add")]
+    LayerAdd,
+    #[serde(rename = "layer_op")]
+    LayerOp {
+        #[schemars(description = "delete|duplicate|merge_down|rasterize_text")]
+        action: String,
+        index: Option<usize>,
+    },
+    #[serde(rename = "layer_set_active")]
+    LayerSetActive { index: usize },
+    #[serde(rename = "layer_reorder")]
+    LayerReorder { from: usize, to: usize },
+    #[serde(rename = "layer_set_properties")]
+    LayerSetProperties {
+        index: usize,
+        name: Option<String>,
+        visible: Option<bool>,
+        opacity: Option<u8>,
+        #[schemars(description = "Blend mode id, e.g. normal, multiply, overlay")]
+        blend_mode: Option<String>,
+    },
+    #[serde(rename = "effect_apply")]
+    EffectApply {
+        #[schemars(description = "Effect id, e.g. invertColorsEffect")]
+        id: String,
+        #[schemars(description = "JSON object of control values; omitted keys keep defaults")]
+        values: Option<JsonDict>,
+    },
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+struct PaintBatchParams {
+    /// Pass document.id from inspection to reject a tab switch during generation.
+    expected_document_id: Option<u64>,
+    #[schemars(
+        description = "Ordered list of typed ops (max 32). Visible in approval args. Local image reads allowed. No document open/save/close or nested batch."
+    )]
+    operations: Vec<BatchOperation>,
+    #[schemars(description = "If true, include a final PNG preview (same shape as inspect_preview)")]
+    preview: Option<bool>,
+    preview_layer: Option<usize>,
+    #[schemars(description = "Max side in pixels for the PNG preview (default 512, 0 = full)")]
+    preview_max_side: Option<u32>,
 }
 
 #[tool_router]
@@ -621,7 +817,10 @@ impl PaintServer {
         )
     )]
     fn effect_apply(&self, Parameters(p): Parameters<EffectApplyParams>) -> String {
-        map_result(self.session.effect_apply(p.id, p.values))
+        map_result(
+            self.session
+                .effect_apply(p.id, p.values.map(Value::from)),
+        )
     }
 
     #[tool(
@@ -649,11 +848,14 @@ impl PaintServer {
         )
     )]
     fn content_aware_fill(&self, Parameters(p): Parameters<ValuesParams>) -> String {
-        map_result(self.session.content_aware_fill(p.values))
+        map_result(
+            self.session
+                .content_aware_fill(p.values.map(Value::from)),
+        )
     }
 
     #[tool(
-        description = "JSON snapshot of session state (document, tool, colors)",
+        description = "Session backend (gui/headless), document id, layers, tool and colors",
         annotations(
             title = "Inspect state",
             read_only_hint = true,
@@ -665,7 +867,7 @@ impl PaintServer {
     }
 
     #[tool(
-        description = "PNG preview of the composite (or a layer) as base64",
+        description = "Session state plus PNG preview of the composite (or a layer) as base64",
         annotations(
             title = "Inspect preview",
             read_only_hint = true,
@@ -751,7 +953,86 @@ impl PaintServer {
         )
     )]
     fn tool_set_settings(&self, Parameters(p): Parameters<ToolSettingsSetParams>) -> String {
-        map_result(self.session.tool_set_settings(p.tool_id, p.settings))
+        map_result(
+            self.session
+                .tool_set_settings(p.tool_id, Value::from(p.settings)),
+        )
+    }
+
+    #[tool(
+        description = "Insert a local image or another document as a new layer above the active layer. Preserves canvas and selection. Use paint_batch for a preview in the same call.",
+        annotations(
+            title = "Layer import",
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = false
+        )
+    )]
+    fn layer_import(&self, Parameters(p): Parameters<LayerImportParams>) -> String {
+        map_result(self.session.layer_import(serde_json::json!(p)))
+    }
+
+    #[tool(
+        description = "Replace all pixels of one raster layer, keeping its properties. Ignores selection. Undoable.",
+        annotations(
+            title = "Layer replace",
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = false
+        )
+    )]
+    fn layer_replace(&self, Parameters(p): Parameters<LayerReplaceParams>) -> String {
+        map_result(self.session.layer_replace(serde_json::json!(p)))
+    }
+
+    #[tool(
+        description = "Write an isolated full-size layer to a new PNG without changing the document or overwriting files.",
+        annotations(
+            title = "Layer export",
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = false
+        )
+    )]
+    fn layer_export(&self, Parameters(p): Parameters<LayerExportParams>) -> String {
+        map_result(self.session.layer_export(serde_json::json!(p)))
+    }
+
+    #[tool(
+        description = "Run an ordered, bounded batch of typed retouch ops (transforms, resize/canvas, layers including layer_import/replace, text_create/update, effect_apply) on the active document in one MCP call. Validates the whole list before mutating. Stops if the active document changes, MCP control drops, or a step fails; returns completed steps, error_index, and known final state. Local image reads allowed. No document open/save/close or nested batch. Each successful step has its own undo history entry (no compound undo group). Do not retry after a connection error without re-checking state — a partial write may have already applied.",
+        annotations(
+            title = "Batch retouch",
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = false
+        )
+    )]
+    fn paint_batch(&self, Parameters(p): Parameters<PaintBatchParams>) -> String {
+        if p.operations.len() > PAINT_BATCH_MAX_OPS {
+            return map_result(Err(format!(
+                "paint_batch accepts at most {PAINT_BATCH_MAX_OPS} operations, got {}",
+                p.operations.len()
+            )));
+        }
+        if p.operations.is_empty() {
+            return map_result(Err(
+                "paint_batch requires a non-empty operations list".into()
+            ));
+        }
+        match serde_json::to_value(&p.operations) {
+            Ok(operations) => map_result(self.session.paint_batch_for_document(
+                p.expected_document_id,
+                operations,
+                p.preview,
+                p.preview_layer,
+                p.preview_max_side,
+            )),
+            Err(e) => map_result(Err(format!("failed to encode batch operations: {e}"))),
+        }
     }
 
     #[tool(
@@ -811,7 +1092,7 @@ impl ServerHandler for PaintServer {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_instructions(
-                "paint.rs MCP (P0/P1): attaches to a running paint.rs GUI when its title-bar MCP switch is on; otherwise headless. Prefer inspect_state then inspect_preview after spatial tools. Read-only tools are annotated readOnlyHint=true; pixel/file mutations are not. Do not retry a write after a connection error without re-checking state.",
+                "paint.rs MCP (P0/P1): attaches to a running paint.rs GUI when its title-bar MCP switch is on; otherwise headless. inspect_preview includes state. Use paint_batch with preview=true for edits in one call. Import generated files with layer_import (absolute path, fit=contain), never clipboard or document_open. Pass expected_document_id from inspect_state when generating. Import before deleting old layers. Read-only tools are annotated readOnlyHint=true; pixel/file mutations are not. Do not retry a write after a connection error without re-checking state.",
             )
     }
 }
@@ -821,4 +1102,137 @@ pub async fn serve_stdio() -> anyhow::Result<()> {
     let service = server.serve(stdio()).await?;
     service.waiting().await?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rmcp::handler::server::common::schema_for_input;
+    use serde_json::json;
+
+    fn property_schema<'a>(root: &'a Value, name: &str) -> &'a Value {
+        root.get("properties")
+            .and_then(|p| p.get(name))
+            .unwrap_or_else(|| panic!("missing property schema for {name}"))
+    }
+
+    fn schema_contains_bare_boolean(node: &Value) -> bool {
+        match node {
+            Value::Bool(_) => true,
+            Value::Array(items) => items.iter().any(schema_contains_bare_boolean),
+            Value::Object(map) => map.values().any(schema_contains_bare_boolean),
+            _ => false,
+        }
+    }
+
+    #[test]
+    fn tool_settings_and_values_schemas_are_objects_not_bare_booleans() {
+        let settings = serde_json::Value::Object(
+            (*schema_for_input::<ToolSettingsSetParams>().unwrap()).clone(),
+        );
+        let values = serde_json::Value::Object((*schema_for_input::<ValuesParams>().unwrap()).clone());
+        let effect = serde_json::Value::Object(
+            (*schema_for_input::<EffectApplyParams>().unwrap()).clone(),
+        );
+
+        for (label, root, prop) in [
+            ("tool_set_settings", &settings, "settings"),
+            ("content_aware_fill", &values, "values"),
+            ("effect_apply", &effect, "values"),
+        ] {
+            let schema = property_schema(root, prop);
+            assert!(
+                !matches!(schema, Value::Bool(_)),
+                "{label}.{prop} must not be a bare boolean schema, got {schema}"
+            );
+            let type_includes_object = match schema.get("type") {
+                Some(Value::String(t)) => t == "object",
+                // Option<T> may advertise ["object","null"] under draft 2020-12.
+                Some(Value::Array(items)) => {
+                    items.iter().any(|t| t.as_str() == Some("object"))
+                }
+                _ => false,
+            };
+            assert!(
+                type_includes_object,
+                "{label}.{prop} should include type=object, got {schema}"
+            );
+            // Nested schema nodes must also avoid bare booleans (ChatGPT Work).
+            assert!(
+                !schema_contains_bare_boolean(schema),
+                "{label}.{prop} still embeds a bare boolean: {schema}"
+            );
+        }
+    }
+
+    #[test]
+    fn json_dict_deserializes_objects_and_rejects_scalars() {
+        let ok: JsonDict = serde_json::from_value(json!({ "brushWidth": 12, "aa": true })).unwrap();
+        assert_eq!(ok.0.get("brushWidth"), Some(&json!(12)));
+        assert!(serde_json::from_value::<JsonDict>(json!(true)).is_err());
+        assert!(serde_json::from_value::<JsonDict>(json!("x")).is_err());
+        let params: ToolSettingsSetParams = serde_json::from_value(json!({
+            "tool_id": "paintBrushTool",
+            "settings": { "brushWidth": 8 }
+        }))
+        .unwrap();
+        assert_eq!(params.settings.0["brushWidth"], 8);
+        let effect: EffectApplyParams = serde_json::from_value(json!({
+            "id": "invertColorsEffect",
+            "values": { "amount": 1 }
+        }))
+        .unwrap();
+        assert_eq!(effect.values.unwrap().0["amount"], 1);
+        let caf: ValuesParams = serde_json::from_value(json!({ "values": null })).unwrap();
+        assert!(caf.values.is_none());
+    }
+
+    #[test]
+    fn tools_list_advertises_paint_batch_and_fixed_schemas() {
+        let tools = PaintServer::tool_router().list_all();
+        let names: Vec<&str> = tools.iter().map(|t| t.name.as_ref()).collect();
+        assert!(names.contains(&"paint_batch"));
+        for name in ["layer_import", "layer_replace", "layer_export"] {
+            assert!(names.contains(&name));
+        }
+        assert!(names.contains(&"tool_set_settings"));
+        assert!(names.contains(&"content_aware_fill"));
+
+        let settings_tool = tools
+            .iter()
+            .find(|t| t.name == "tool_set_settings")
+            .expect("tool_set_settings");
+        let settings_schema = Value::Object((*settings_tool.input_schema).clone());
+        let settings_prop = property_schema(&settings_schema, "settings");
+        assert!(!matches!(settings_prop, Value::Bool(_)));
+        assert_eq!(settings_prop["type"], "object");
+
+        let batch = tools
+            .iter()
+            .find(|t| t.name == "paint_batch")
+            .expect("paint_batch");
+        assert_eq!(batch.annotations.as_ref().unwrap().destructive_hint, Some(true));
+        assert_eq!(batch.annotations.as_ref().unwrap().read_only_hint, Some(false));
+        let batch_schema = Value::Object((*batch.input_schema).clone());
+        assert!(batch_schema["properties"].get("operations").is_some());
+    }
+
+    #[test]
+    fn paint_batch_params_keep_operations_visible() {
+        let params: PaintBatchParams = serde_json::from_value(json!({
+            "operations": [
+                { "op": "image_transform", "transform": "flipHorizontal" },
+                { "op": "layer_op", "action": "duplicate" },
+                { "op": "effect_apply", "id": "invertColorsEffect", "values": {} }
+            ],
+            "preview": true,
+            "preview_max_side": 64
+        }))
+        .unwrap();
+        assert_eq!(params.operations.len(), 3);
+        let encoded = serde_json::to_value(&params.operations).unwrap();
+        assert_eq!(encoded[0]["op"], "image_transform");
+        assert_eq!(encoded[1]["action"], "duplicate");
+        assert_eq!(encoded[2]["id"], "invertColorsEffect");
+    }
 }

@@ -1,5 +1,6 @@
 //! Shared document-control ops for the MCP server and the GUI attach socket.
 //! Callers pass a mutable [`AppWorkspace`]; wire framing lives in [`wire`].
+mod images;
 pub mod wire;
 
 use crate::action::{self, ActionOutcome, UiRequest};
@@ -372,6 +373,12 @@ pub fn layer_add(app: &mut AppWorkspace) -> Result<Value, String> {
 
 pub fn layer_op(app: &mut AppWorkspace, op: &str, index: Option<usize>) -> Result<Value, String> {
     confirm_pending_ui(app);
+    let ws = app.active_ws().ok_or("no document")?;
+    let target = index.unwrap_or(ws.active_layer);
+    if target >= ws.document.layers.size() || (op == "delete" && ws.document.layers.size() == 1)
+        || (op == "merge_down" && target == 0) {
+        return Err(format!("invalid target {target} for {op}"));
+    }
     if let Some(i) = index {
         app.set_active_layer(i);
     }
@@ -407,6 +414,9 @@ pub fn layer_op(app: &mut AppWorkspace, op: &str, index: Option<usize>) -> Resul
 }
 
 pub fn layer_set_active(app: &mut AppWorkspace, index: usize) -> Result<Value, String> {
+    if app.active_ws().and_then(|ws| ws.document.layers.get_at(index)).is_none() {
+        return Err(format!("no layer {index}"));
+    }
     app.set_active_layer(index);
     Ok(json!({ "active_layer": index, "document": snapshot_active(app) }))
 }
@@ -514,8 +524,7 @@ pub fn image_flatten(app: &mut AppWorkspace) -> Result<Value, String> {
 
 pub fn effect_list(query: Option<&str>) -> Result<Value, String> {
     let q = query.unwrap_or("").to_ascii_lowercase();
-    let effects: Vec<Value> = effect::definitions()
-        .into_iter()
+    let effects: Vec<Value> = effect::all()
         .filter(|d| {
             q.is_empty()
                 || d.id.to_ascii_lowercase().contains(&q)
@@ -550,8 +559,21 @@ pub fn effect_apply(
             merged.insert(k, v);
         }
     }
-    let ok = effect::session::EffectSession::begin(app, def)
-        .is_some_and(|s| s.commit(app, merged.clone()));
+    let image = match id {
+        "bbFillFromFile" => Some(images::load(
+            merged.get("file").and_then(Value::as_str).ok_or("missing values.file")?
+        )?),
+        "bbFillFromClipboard" | "bbPasteAlpha" => {
+            return Err("clipboard image unavailable over MCP; use layer_import or bbFillFromFile".into());
+        }
+        _ => None,
+    };
+    let ok = effect::session::EffectSession::begin(app, def).is_some_and(|mut s| {
+        if let Some(img) = image {
+            s.set_image(Some(std::sync::Arc::new(img)));
+        }
+        s.commit(app, merged.clone())
+    });
     confirm_pending_ui(app);
     if !ok {
         return Err(format!("failed to apply effect {id}"));
@@ -586,6 +608,7 @@ pub fn inspect_preview(
     use base64::Engine as _;
     let b64 = base64::engine::general_purpose::STANDARD.encode(&png);
     Ok(json!({
+        "state": inspect_state(app)?,
         "mime": "image/png",
         "max_side": max_side,
         "layer": layer,
@@ -765,6 +788,281 @@ pub fn content_aware_fill(app: &mut AppWorkspace, values: Option<Value>) -> Resu
     effect_apply(app, "contentAwareFill", values)
 }
 
+/// Upper bound on `paint_batch` operations (first-lot surface).
+pub const PAINT_BATCH_MAX_OPS: usize = 32;
+
+fn batch_op_name(map: &serde_json::Map<String, Value>) -> Result<String, String> {
+    req_string(map, "op")
+}
+
+fn validate_batch_values_field(
+    map: &serde_json::Map<String, Value>,
+    index: usize,
+) -> Result<(), String> {
+    match map.get("values") {
+        None | Some(Value::Null) => Ok(()),
+        Some(Value::Object(_)) => Ok(()),
+        Some(_) => Err(format!(
+            "operations[{index}].values must be a JSON object when present"
+        )),
+    }
+}
+
+fn validate_batch_operation(op: &Value, index: usize) -> Result<(), String> {
+    let map = op.as_object().ok_or_else(|| {
+        format!("operations[{index}] must be a JSON object with an \"op\" field")
+    })?;
+    let kind = batch_op_name(map)?;
+    match kind.as_str() {
+        "image_transform" => {
+            parse_transform(&req_string(map, "transform")?)?;
+        }
+        "image_resize" => {
+            let width = req_u32(map, "width")?;
+            let height = req_u32(map, "height")?;
+            if width == 0 || height == 0 {
+                return Err(format!(
+                    "operations[{index}]: width and height must be non-zero"
+                ));
+            }
+            parse_resize_mode(opt_string(map, "mode")?.as_deref())?;
+            let _ = opt_bool(map, "gamma_linear")?;
+            let _ = opt_f64(map, "dpi")?;
+        }
+        "image_canvas_size" => {
+            let width = req_u32(map, "width")?;
+            let height = req_u32(map, "height")?;
+            if width == 0 || height == 0 {
+                return Err(format!(
+                    "operations[{index}]: width and height must be non-zero"
+                ));
+            }
+            parse_anchor(opt_string(map, "anchor")?.as_deref())?;
+            parse_fill(opt_string(map, "fill")?.as_deref())?;
+            let _ = opt_f64(map, "dpi")?;
+        }
+        "layer_import" | "layer_replace" => images::validate(&kind, map)?,
+        "text_create" | "text_update" => {
+            if kind == "text_create" {
+                req_string(map, "text")?;
+                req_f64(map, "x")?;
+                req_f64(map, "y")?;
+                opt_bool(map, "editable")?;
+            } else {
+                req_usize(map, "layer")?;
+                opt_string(map, "text")?;
+                opt_f64(map, "x")?;
+                opt_f64(map, "y")?;
+            }
+            if let Some(c) = opt_string(map, "color")? {
+                parse_color(&c)?;
+            }
+        }
+        "layer_add" => {}
+        "layer_op" => {
+            // `op` is the batch discriminant; the layer action lives in `action`.
+            let action = req_string(map, "action")?;
+            match action.as_str() {
+                "delete" | "duplicate" | "merge_down" | "rasterize_text" => {}
+                other => {
+                    return Err(format!(
+                        "operations[{index}]: unknown layer action: {other}"
+                    ));
+                }
+            }
+            let _ = opt_usize(map, "index")?;
+        }
+        "layer_set_active" => {
+            let _ = req_usize(map, "index")?;
+        }
+        "layer_reorder" => {
+            let _ = req_usize(map, "from")?;
+            let _ = req_usize(map, "to")?;
+        }
+        "layer_set_properties" => {
+            let _ = req_usize(map, "index")?;
+            let _ = opt_string(map, "name")?;
+            let _ = opt_bool(map, "visible")?;
+            let _ = opt_u32(map, "opacity")?;
+            let _ = opt_string(map, "blend_mode")?;
+        }
+        "effect_apply" => {
+            let id = req_string(map, "id")?;
+            effect::find(&id).ok_or_else(|| format!("operations[{index}]: unknown effect: {id}"))?;
+            validate_batch_values_field(map, index)?;
+        }
+        "paint_batch" => {
+            return Err("paint_batch cannot nest another paint_batch".into());
+        }
+        other => {
+            return Err(format!(
+                "operations[{index}]: unsupported or disallowed batch op \"{other}\" \
+                 (first lot: image_transform, image_resize, image_canvas_size, layer_*, effect_apply)"
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn run_batch_operation(app: &mut AppWorkspace, map: &serde_json::Map<String, Value>) -> Result<Value, String> {
+    let kind = batch_op_name(map)?;
+    match kind.as_str() {
+        "image_transform" => image_transform(app, &req_string(map, "transform")?),
+        "image_resize" => image_resize(
+            app,
+            req_u32(map, "width")?,
+            req_u32(map, "height")?,
+            opt_string(map, "mode")?.as_deref(),
+            opt_bool(map, "gamma_linear")?,
+            opt_f64(map, "dpi")?,
+        ),
+        "image_canvas_size" => image_canvas_size(
+            app,
+            req_u32(map, "width")?,
+            req_u32(map, "height")?,
+            opt_string(map, "anchor")?.as_deref(),
+            opt_string(map, "fill")?.as_deref(),
+            opt_f64(map, "dpi")?,
+        ),
+        "text_create" | "text_update" => dispatch(app, &kind, Value::Object(map.clone())),
+        "layer_add" => layer_add(app),
+        "layer_op" => {
+            layer_op(app, &req_string(map, "action")?, opt_usize(map, "index")?)
+        }
+        "layer_set_active" => layer_set_active(app, req_usize(map, "index")?),
+        "layer_reorder" => layer_reorder(app, req_usize(map, "from")?, req_usize(map, "to")?),
+        "layer_set_properties" => {
+            let opacity = opt_u32(map, "opacity")?.map(|o| o.min(255) as u8);
+            layer_set_properties(
+                app,
+                req_usize(map, "index")?,
+                opt_string(map, "name")?,
+                opt_bool(map, "visible")?,
+                opacity,
+                opt_string(map, "blend_mode")?,
+            )
+        }
+        "effect_apply" => effect_apply(
+            app,
+            &req_string(map, "id")?,
+            map.get("values").cloned(),
+        ),
+        other => Err(format!("unsupported batch op: {other}")),
+    }
+}
+
+/// Runs an ordered, bounded list of typed document ops after full validation.
+///
+/// Stops if the active document index changes or a step fails. Does not include
+/// document open/save/close or arbitrary commands. Each successful step keeps its own undo history
+/// entry (same as the unitary control op); there is no compound undo group.
+pub fn paint_batch(
+    app: &mut AppWorkspace,
+    operations: &[Value],
+    preview: bool,
+    preview_layer: Option<usize>,
+    preview_max_side: Option<u32>,
+) -> Result<Value, String> {
+    if operations.len() > PAINT_BATCH_MAX_OPS {
+        return Err(format!(
+            "paint_batch accepts at most {PAINT_BATCH_MAX_OPS} operations, got {}",
+            operations.len()
+        ));
+    }
+    if operations.is_empty() {
+        return Err("paint_batch requires a non-empty operations list".into());
+    }
+    for (i, op) in operations.iter().enumerate() {
+        validate_batch_operation(op, i)?;
+    }
+
+    let target = app
+        .active
+        .ok_or_else(|| "paint_batch requires an active document".to_string())?;
+
+    // Decode external layers before any destructive steps. Never read a file twice.
+    let mut prepared = Vec::with_capacity(operations.len());
+    let mut bytes = 0usize;
+    for op in operations {
+        let image = match (op["op"].as_str(), op["path"].as_str()) {
+            (Some("layer_import" | "layer_replace"), Some(path)) => {
+                let img = images::load(path)?;
+                bytes = bytes.saturating_add(img.data.len());
+                if bytes > 512 << 20 {
+                    return Err("batch image inputs exceed 512 MiB decoded".into());
+                }
+                Some(img)
+            }
+            _ => None,
+        };
+        prepared.push(image);
+    }
+    let mut completed = Vec::new();
+    for (i, op) in operations.iter().enumerate() {
+        if app.active != Some(target) {
+            return Ok(json!({
+                "ok": false,
+                "completed": completed,
+                "error_index": i,
+                "error": format!(
+                    "active document changed during batch (expected index {target}, got {:?})",
+                    app.active
+                ),
+                "active": app.active,
+                "document": snapshot_active(app),
+                "preview": Value::Null,
+                "undo_note": "Completed steps each have their own history entry; undo them one at a time. No automatic retry after an uncertain write.",
+            }));
+        }
+        let map = op
+            .as_object()
+            .ok_or_else(|| format!("operations[{i}] must be an object"))?;
+        let op_name = batch_op_name(map)?;
+        let outcome = match op_name.as_str() {
+            "layer_import" | "layer_replace" => images::transfer(app, &op_name, map, prepared[i].take()),
+            _ => run_batch_operation(app, map),
+        };
+        match outcome {
+            Ok(result) => {
+                completed.push(json!({
+                    "index": i,
+                    "op": op_name,
+                    "result": result,
+                }));
+            }
+            Err(error) => {
+                return Ok(json!({
+                    "ok": false,
+                    "completed": completed,
+                    "error_index": i,
+                    "error": error,
+                    "active": app.active,
+                    "document": snapshot_active(app),
+                    "preview": Value::Null,
+                    "undo_note": "Completed steps each have their own history entry; undo them one at a time. No automatic retry after an uncertain write.",
+                }));
+            }
+        }
+    }
+
+    let preview_value = if preview {
+        Some(inspect_preview(app, preview_layer, preview_max_side)?)
+    } else {
+        None
+    };
+
+    Ok(json!({
+        "ok": true,
+        "completed": completed,
+        "error_index": Value::Null,
+        "error": Value::Null,
+        "active": app.active,
+        "document": snapshot_active(app),
+        "preview": preview_value,
+        "undo_note": "Each completed step has its own history entry (same as the unitary tool). Undo reverses them one at a time; paint_batch does not create a single compound undo group.",
+    }))
+}
+
 pub fn selection_op(app: &mut AppWorkspace, op: &str) -> Result<Value, String> {
     confirm_pending_ui(app);
     let quality = SelectionQuality::from_value(&app.tool_settings.rendering_quality);
@@ -839,6 +1137,8 @@ pub fn dispatch(app: &mut AppWorkspace, op: &str, params: Value) -> Result<Value
         "edit_redo" => edit_redo(app),
         "selection_op" => selection_op(app, &req_string(map.unwrap(), "op")?),
         "layer_list" => layer_list(app),
+        "layer_import" | "layer_replace" => images::transfer(app, op, map.unwrap(), None),
+        "layer_export" => images::export(app, map.unwrap()),
         "layer_add" => layer_add(app),
         "layer_op" => {
             let map = map.unwrap();
@@ -963,6 +1263,27 @@ pub fn dispatch(app: &mut AppWorkspace, op: &str, params: Value) -> Result<Value
                 opt_string(map, "color")?,
             )
         }
+        "paint_batch" => {
+            let map = map.unwrap();
+            if let Some(expected) = map.get("expected_document_id").filter(|v| !v.is_null()) {
+                let id = expected.as_u64().ok_or("invalid expected_document_id")?;
+                if app.active_ws().map(|ws| ws.document.id) != Some(id) {
+                    return Err("active document changed; inspect_state before editing".into());
+                }
+            }
+            let operations = map
+                .get("operations")
+                .and_then(|v| v.as_array())
+                .ok_or_else(|| "missing operations array".to_string())?;
+            let preview = opt_bool(map, "preview")?.unwrap_or(false);
+            paint_batch(
+                app,
+                operations,
+                preview,
+                opt_usize(map, "preview_layer")?,
+                opt_u32(map, "preview_max_side")?,
+            )
+        }
         other => Err(format!("unknown control op: {other}")),
     }
 }
@@ -996,5 +1317,85 @@ mod tests {
         .unwrap();
         let preview = dispatch(&mut app, "inspect_preview", json!({ "max_side": 32 })).unwrap();
         assert_eq!(preview["mime"], "image/png");
+    }
+
+    #[test]
+    fn paint_batch_runs_ordered_ops_with_preview() {
+        let mut app = fresh_doc(64, 48, None);
+        let out = dispatch(
+            &mut app,
+            "paint_batch",
+            json!({
+                "operations": [
+                    { "op": "image_transform", "transform": "rotate180" },
+                    { "op": "image_resize", "width": 32, "height": 24 },
+                    { "op": "layer_add" },
+                    { "op": "effect_apply", "id": "invertColorsEffect" }
+                ],
+                "preview": true,
+                "preview_max_side": 32
+            }),
+        )
+        .unwrap();
+        assert_eq!(out["ok"], true);
+        assert_eq!(out["completed"].as_array().unwrap().len(), 4);
+        assert_eq!(out["document"]["width"], 32);
+        assert_eq!(out["document"]["height"], 24);
+        assert_eq!(out["preview"]["mime"], "image/png");
+        assert!(out["preview"]["base64"].as_str().unwrap().len() > 8);
+    }
+
+    #[test]
+    fn paint_batch_rejects_invalid_params_before_mutation() {
+        let mut app = fresh_doc(40, 40, None);
+        let before = snapshot_active(&app);
+        let err = dispatch(
+            &mut app,
+            "paint_batch",
+            json!({
+                "operations": [
+                    { "op": "image_transform", "transform": "rotate180" },
+                    { "op": "document_save", "path": "/tmp/x.png" }
+                ]
+            }),
+        )
+        .unwrap_err();
+        assert!(err.contains("unsupported") || err.contains("disallowed"));
+        assert_eq!(snapshot_active(&app), before);
+    }
+
+    #[test]
+    fn paint_batch_reports_partial_failure() {
+        let mut app = fresh_doc(40, 40, None);
+        let out = dispatch(
+            &mut app,
+            "paint_batch",
+            json!({
+                "operations": [
+                    { "op": "image_transform", "transform": "flipHorizontal" },
+                    { "op": "layer_set_properties", "index": 99, "name": "missing" }
+                ]
+            }),
+        )
+        .unwrap();
+        assert_eq!(out["ok"], false);
+        assert_eq!(out["error_index"], 1);
+        assert_eq!(out["completed"].as_array().unwrap().len(), 1);
+        assert!(out["document"].is_object());
+        assert!(out["error"].as_str().unwrap().contains("layer"));
+    }
+
+    #[test]
+    fn paint_batch_requires_active_document() {
+        let mut app = AppWorkspace::default();
+        let err = paint_batch(
+            &mut app,
+            &[json!({ "op": "layer_add" })],
+            false,
+            None,
+            None,
+        )
+        .unwrap_err();
+        assert!(err.contains("active document"));
     }
 }

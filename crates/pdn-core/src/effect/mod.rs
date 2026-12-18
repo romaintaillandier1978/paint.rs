@@ -698,7 +698,7 @@ pub fn rotate_zoom() -> EffectDef {
 }
 
 /// The adjustments, the Effects-menu effects, the plugin effects, the Extras, then Rotate/Zoom.
-fn all() -> impl Iterator<Item = EffectDef> {
+pub(crate) fn all() -> impl Iterator<Item = EffectDef> {
     definitions()
         .into_iter()
         .chain(effects())

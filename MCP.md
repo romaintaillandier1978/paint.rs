@@ -35,6 +35,8 @@ Logs go to **stderr**; stdout is reserved for MCP JSON-RPC.
 
 Each tool advertises MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) so clients can apply `writes` / approval policies. Inspect/list/schema getters are `readOnlyHint: true`; pixel and filesystem mutations are not.
 
+JSON object parameters (`tool_set_settings.settings`, `effect_apply.values`, `content_aware_fill.values`) are advertised as explicit `type: "object"` schemas with dynamic keys (not schemars’ bare-boolean `true` for `serde_json::Value`), so strict clients such as ChatGPT Work accept `tools/list`.
+
 ## Usage principles for an LLM
 
 1. Call `inspect_state` to learn the active document, layers, tool, and colors.
@@ -42,6 +44,7 @@ Each tool advertises MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idem
 3. For an effect: `effect_schema`, then `effect_apply` with a JSON values object.
 4. Tool ids are `ToolType` ids (`paintBrushTool`, `healingBrushTool`, …) — see `tool_list`.
 5. `tool_stroke` coordinates are **canvas pixels at 100% zoom** (origin at the document’s top-left).
+6. When several transforms / resizes / layer / effect steps can share one approval, prefer **`paint_batch`** over repeated unitary calls (ChatGPT Work validates per call).
 
 ---
 
@@ -67,7 +70,7 @@ Each tool advertises MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idem
 | `edit_perform` | Action registry (`menu.edit.selectAll`, cut/copy/paste ids, …). `EffectDialog` requests are short-circuited with **defaults** |
 | `selection_op` | `select_all`, `deselect`, `invert`, `erase`, `fill` (primary color) |
 
-Clipboard: the engine’s **internal** clipboard only. No OS clipboard sync.
+Clipboard actions requiring the GUI are not a reliable image transfer. Use layer_import with source_document instead.
 
 ### Layers
 
@@ -75,10 +78,42 @@ Clipboard: the engine’s **internal** clipboard only. No OS clipboard sync.
 |---|---|
 | `layer_list` | Layer metadata |
 | `layer_add` | New blank layer |
+| `layer_import` | Insert a file or open document above the active layer and activate the result |
+| `layer_replace` | Replace the pixels of raster layer `index`, preserving its properties |
+| `layer_export` | Export layer `index` to an absolute, new PNG `path`, without saving the document |
 | `layer_op` | `delete`, `duplicate`, `merge_down`, `rasterize_text` |
 | `layer_set_active` | Active layer |
 | `layer_reorder` | Swap indices |
 | `layer_set_properties` | name, visible, opacity, blend_mode |
+
+### Generated images and transfers
+
+Use an absolute local `path` or `source_document` (open tab index, optionally `source_layer` for raw pixels).
+Import and replace preserve the canvas and selection and operate on the full layer.
+Layered files are composited. Import accepts `name` and `opacity` (0–255).
+The default `fit` is `contain` (proportional, transparent padding). Use `cover` for proportional cropping,
+`original` for unscaled placement with clipping, `stretch` for independent scaling, or `exact` to reject a size mismatch.
+The nine canvas anchors are supported via `anchor` (default `middle`).
+Each transfer supports undo. Export does not overwrite existing files.
+
+After generation, pass the inspected `document.id` as `expected_document_id` to guard against a tab switch.
+For a background and two unwanted layers at 1 and 2, import first above the top layer.
+This keeps the originals intact if decoding or resizing fails. One `paint_batch` call can include the final preview.
+The client controls approvals.
+
+```json
+{
+  "expected_document_id": 42,
+  "operations": [
+    {"op":"layer_set_active","index":2},
+    {"op":"layer_import","path":"/tmp/chat.png","name":"Chat","fit":"contain"},
+    {"op":"layer_op","action":"delete","index":2},
+    {"op":"layer_op","action":"delete","index":1},
+    {"op":"layer_set_active","index":1}
+  ],
+  "preview":true
+}
+```
 
 ### Image (geometry)
 
@@ -90,6 +125,45 @@ Clipboard: the engine’s **internal** clipboard only. No OS clipboard sync.
 | `image_crop_to_selection` | Crop to selection |
 | `image_flatten` | Flatten |
 
+### Batch retouch
+
+| MCP tool | Role |
+|---|---|
+| `paint_batch` | Ordered, bounded list (max 32) of typed ops on the **active** document in one MCP call |
+
+Supported ops (unitary tools remain available):
+
+- `image_transform`, `image_resize`, `image_canvas_size`
+- `layer_add`, `layer_op` (field `action`: `delete` \| `duplicate` \| `merge_down` \| `rasterize_text`), `layer_set_active`, `layer_reorder`, `layer_set_properties`
+- `layer_import`, `layer_replace`, `text_create`, `text_update`, `effect_apply`
+
+Not in this lot: nested `paint_batch`, file open/save/close, strokes, selection, layer export, arbitrary `edit_perform`.
+
+Behaviour:
+
+1. Checks operation syntax and decodes layer file inputs before editing (512 MiB total decoded). Document-dependent checks run at each step. A batch is not atomic.
+2. Keeps the same session/document; stops if the active document index changes, MCP control is cut, or a step fails.
+3. Response includes `ok`, `completed` (finished steps), `error_index` / `error` on failure, `document` / `active` as the known final state, and optional `preview` in the same shape as `inspect_preview` when `preview: true`.
+4. **No automatic retry** after a broken control socket (a partial write may already have applied). Re-check with `inspect_state` before continuing.
+5. Annotations: `destructiveHint=true`, `readOnlyHint=false` (pixel-mutating; data-loss risk).
+
+**Undo:** history is the same as for individual calls. Layer activation and property changes do not create undo entries. There is **no** compound undo group for the batch. Undo/redo reverse completed steps one at a time; failed or skipped steps leave no entry.
+
+Example (one approval for four edits):
+
+```json
+{
+  "operations": [
+    { "op": "image_transform", "transform": "rotate180" },
+    { "op": "image_resize", "width": 512, "height": 384 },
+    { "op": "layer_add" },
+    { "op": "effect_apply", "id": "invertColorsEffect", "values": {} }
+  ],
+  "preview": true,
+  "preview_max_side": 512
+}
+```
+
 ### Parametric effects / adjustments
 
 | MCP tool | Role |
@@ -100,14 +174,16 @@ Clipboard: the engine’s **internal** clipboard only. No OS clipboard sync.
 | `effect_repeat` | Repeat the last successful effect |
 | `content_aware_fill` | Shortcut to `contentAwareFill` (selection required) |
 
+`effect_list` uses the full lookup catalog. For `bbFillFromFile`, pass an absolute path in `values.file`. Clipboard-dependent effects return an explicit error.
+
 Covers **built-in** effects / adjustments (Paint.NET, PhotoCraft Extra, BoltBait-inspired, forum) whose `Control` schema can be exposed as JSON (sliders, checkbox, select, curve, color, text, …).
 
 ### Inspection (LLM feedback)
 
 | MCP tool | Role |
 |---|---|
-| `inspect_state` | JSON session state |
-| `inspect_preview` | Composite or layer PNG, base64 (`max_side`, default 512) |
+| `inspect_state` | JSON session state including `backend` (gui/headless) and `document.id` |
+| `inspect_preview` | State plus composite or layer PNG, base64 (`max_side`, default 512) |
 
 ### Colors
 
@@ -230,4 +306,18 @@ cargo test -p paintrs-mcp
 cargo test -p paintrs mcp_control
 cargo run -p paintrs-mcp
 ```
+
+### Deploy the local plugin binary
+
+On macOS, `scripts/install-local-mcp.sh` builds both binaries and refreshes the installed local plugin and matching cache. Use `--built` to reuse release builds. Restart the GUI from `target/release/paintrs` too, as the attached GUI executes the control operations.
+
+For manual installation, after `cargo build --locked --release -p paintrs -p paintrs-mcp`, replace the binary the local Codex/ChatGPT plugin launches (do **not** edit Codex approval settings or history sync to pick up this change):
+
+```sh
+cp -f target/release/paintrs-mcp ~/.agents/plugins/paintrs-mcp/bin/paintrs-mcp
+# If a versioned Codex plugin cache is in use, refresh it the same way, e.g.:
+# cp -f target/release/paintrs-mcp ~/.codex/plugins/cache/rtaillandier-local/paintrs-mcp/<version>/bin/paintrs-mcp
+```
+
+Then restart the MCP client (ChatGPT Work / Codex) so it reloads `tools/list`.
 
